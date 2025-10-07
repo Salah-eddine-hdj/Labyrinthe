@@ -1,0 +1,48 @@
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
+
+public class NiveauLibre {
+
+    public static Scene getScene(Stage primaryStage, Scene scene, int largeur, int hauteur, double pourcentMur) {
+
+        VBox vBox = new VBox(20);
+
+        Labyrinthe lab = new Labyrinthe(largeur, hauteur, pourcentMur);
+        lab.genererLabyrinthe();
+
+        GridPane grid = new GridPane();
+
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                Rectangle rect = new Rectangle(40, 40); // Chaque case du labyrinthe fait du 40px sur 40px
+
+                char c = lab.labyrinthe[i][j];
+
+                switch (c) { // Pour chaque case on affiche se qu'elle est (Joueur, Sortie, Mur)
+                    case 'J': rect.setFill(Color.BLUE); break;
+                    case 'S': rect.setFill(Color.GREEN); break;
+                    case 'C': rect.setFill(Color.BEIGE); break;
+                    case 'M': rect.setFill(Color.DARKGRAY); break;
+                    case '.': rect.setFill(Color.LIGHTGRAY); break;
+                }
+                grid.add(rect, j, i); // On ajoute la case à la matrice
+            }
+        }
+
+        Button retourBtn = new Button("Retour");
+
+        // Bouton de retour au creation de niveau libre
+        retourBtn.setOnAction(e ->
+                primaryStage.setScene(scene)
+        );
+
+        vBox.getChildren().addAll(grid, retourBtn);
+
+        return new Scene(vBox, 1920, 1000);
+    }
+}
