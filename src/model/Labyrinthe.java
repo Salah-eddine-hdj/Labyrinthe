@@ -11,7 +11,7 @@ public class Labyrinthe {
 
     public char[][] labyrinthe;
     public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la vue percue par le joueur
-
+    private List<LabyrintheObservateur> observateurs = new ArrayList<>();
     // Elements du labyrinthe
     private final char JOUEUR = 'J';
     private final char SORTIE = 'S';
