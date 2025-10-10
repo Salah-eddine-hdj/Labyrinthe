@@ -1,6 +1,4 @@
-package Vue;
-
-import Modele.Labyrinthe;
+package view;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -8,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import model.Labyrinthe;
 
 public class Menu extends Application {
 

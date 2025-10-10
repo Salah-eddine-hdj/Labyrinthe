@@ -1,6 +1,5 @@
-package Vue;
+package view;
 
-import Modele.Labyrinthe;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
@@ -8,6 +7,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import model.Labyrinthe;
 
 public class NiveauLibre {
 
@@ -16,7 +16,7 @@ public class NiveauLibre {
         VBox vBox = new VBox(20);
 
         Labyrinthe lab = new Labyrinthe(largeur, hauteur, pourcentMur);
-        lab.genererLabyrinthe();
+        lab.generate();
 
         GridPane grid = new GridPane();
 
@@ -27,11 +27,21 @@ public class NiveauLibre {
                 char c = lab.labyrinthe[i][j];
 
                 switch (c) { // Pour chaque case on affiche se qu'elle est (Joueur, Sortie, Mur)
-                    case 'J': rect.setFill(Color.BLUE); break;
-                    case 'S': rect.setFill(Color.GREEN); break;
-                    case 'C': rect.setFill(Color.BEIGE); break;
-                    case 'M': rect.setFill(Color.DARKGRAY); break;
-                    case '.': rect.setFill(Color.LIGHTGRAY); break;
+                    case 'J':
+                        rect.setFill(Color.BLUE);
+                        break;
+                    case 'S':
+                        rect.setFill(Color.GREEN);
+                        break;
+                    case 'C':
+                        rect.setFill(Color.BEIGE);
+                        break;
+                    case 'M':
+                        rect.setFill(Color.DARKGRAY);
+                        break;
+                    case '.':
+                        rect.setFill(Color.LIGHTGRAY);
+                        break;
                 }
                 grid.add(rect, j, i); // On ajoute la case à la matrice
             }
@@ -40,9 +50,7 @@ public class NiveauLibre {
         Button retourBtn = new Button("Retour");
 
         // Bouton de retour au creation de niveau libre
-        retourBtn.setOnAction(e ->
-                primaryStage.setScene(scene)
-        );
+        retourBtn.setOnAction(e -> primaryStage.setScene(scene));
 
         vBox.getChildren().addAll(grid, retourBtn);
 
