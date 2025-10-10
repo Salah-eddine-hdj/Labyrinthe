@@ -8,4 +8,4 @@ javac -cp "$(find lib -name "*.jar" | tr "\n" ":")":bin/ -d bin/ $(find src -nam
 
 Lancer le programme :
 
-java --module-path ./lib --add-modules javafx.controls,javafx.fxml -cp bin Vue.Menu
+java --module-path ./lib --add-modules javafx.controls,javafx.fxml -cp bin view.Menu
