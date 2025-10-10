@@ -7,6 +7,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import model.Cells;
 import model.Labyrinthe;
 
 public class NiveauLibre {
@@ -24,22 +25,22 @@ public class NiveauLibre {
             for (int j = 0; j < largeur; j++) {
                 Rectangle rect = new Rectangle(40, 40); // Chaque case du labyrinthe fait du 40px sur 40px
 
-                char c = lab.labyrinthe[i][j];
+                Cells c = lab.labyrinthe[i][j];
 
-                switch (c) { // Pour chaque case on affiche se qu'elle est (Joueur, Sortie, Mur)
-                    case 'J':
+                switch (c.getType()) { // Pour chaque case on affiche se qu'elle est (Joueur, Sortie, Mur)
+                    case JOUEUR:
                         rect.setFill(Color.BLUE);
                         break;
-                    case 'S':
+                    case SORTIE:
                         rect.setFill(Color.GREEN);
                         break;
-                    case 'C':
+                    case CHEMIN:
                         rect.setFill(Color.BEIGE);
                         break;
-                    case 'M':
+                    case MUR:
                         rect.setFill(Color.DARKGRAY);
                         break;
-                    case '.':
+                    case VIDE:
                         rect.setFill(Color.LIGHTGRAY);
                         break;
                 }

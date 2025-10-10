@@ -9,15 +9,15 @@ public class Labyrinthe {
     public double poucentMur;
     public int distanceMinimale;
 
-    public char[][] labyrinthe;
+    public Cells[][] labyrinthe;
     public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la vue percue par le joueur
     private List<LabyrintheObservateur> observateurs = new ArrayList<>();
     // Elements du labyrinthe
-    private final char JOUEUR = 'J';
-    private final char SORTIE = 'S';
-    private final char CHEMIN = 'C';
-    private final char MUR = 'M';
-    private final char VIDE = '.';
+    // private final char JOUEUR = 'J';
+    // private final char SORTIE = 'S';
+    // private final char CHEMIN = 'C';
+    // private final char MUR = 'M';
+    // private final char VIDE = '.';
 
     private Random rand = new Random();
 
@@ -26,7 +26,7 @@ public class Labyrinthe {
         this.hauteur = h;
         this.distanceMinimale = (l + h) / 2 - 1; // A tester
         this.poucentMur = pMur;
-        this.labyrinthe = new char[hauteur][largeur];
+        this.labyrinthe = new Cells[hauteur][largeur];
         init();
     }
 
@@ -48,7 +48,7 @@ public class Labyrinthe {
     private void init() {
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                labyrinthe[i][j] = VIDE; // Rempli chaque ligne de vide '.'
+                labyrinthe[i][j] = new Cells(i, j);
             }
         }
         notifierObservateurs();
@@ -59,10 +59,12 @@ public class Labyrinthe {
 
         int jx = rand.nextInt(hauteur);
         int jy = rand.nextInt(largeur);
-        labyrinthe[jx][jy] = JOUEUR; // Place le joueur aleatoirement
+        labyrinthe[jx][jy] = new Cells(jx, jy);
+        labyrinthe[jx][jy].setJoueur(true);
 
         int[] sortie = chooseExit(jx, jy);
-        labyrinthe[sortie[0]][sortie[1]] = SORTIE; // Place la sortie a une distance minimale du joueur
+        labyrinthe[sortie[0]][sortie[1]] = new Cells(jx, jy);
+        labyrinthe[sortie[0]][sortie[1]].setExit(true);
 
         // Genere un chemin entre le joueur et la sortie
         if (distanceMinimale <= 4)
@@ -102,7 +104,7 @@ public class Labyrinthe {
 
                 int dist = diffX + diffY;
 
-                if (dist >= distanceMinimale && labyrinthe[x][y] == VIDE) {
+                if (dist >= distanceMinimale && labyrinthe[x][y].canAccess()) {
                     sortiesPossibles.add(new int[] { x, y });
                 }
             }
@@ -148,8 +150,9 @@ public class Labyrinthe {
                     x += dx;
             }
 
-            if (labyrinthe[x][y] == VIDE) { // On marque la case que si elle est vide
-                labyrinthe[x][y] = CHEMIN;
+            if (labyrinthe[x][y].canAccess()) { // On marque la case que si elle est vide
+                labyrinthe[x][y] = new Cells(x, y);
+                labyrinthe[x][y].setPath(true);
             }
         }
         notifierObservateurs();
@@ -165,7 +168,13 @@ public class Labyrinthe {
         StringBuilder str = new StringBuilder();
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                char ch = labyrinthe[i][j];
+                char ch = labyrinthe[i][j].isWall() ? '#' : ' ';
+                if (labyrinthe[i][j].isJoueur())
+                    ch = 'J';
+                else if (labyrinthe[i][j].isExit())
+                    ch = 'S';
+                else if (labyrinthe[i][j].isPath())
+                    ch = '.';
                 System.out.print(ch + " ");
                 // str.append(ch).append(" ");
             }
@@ -181,4 +190,5 @@ public class Labyrinthe {
         lab.generate();
         lab.display();
     }
+
 }
