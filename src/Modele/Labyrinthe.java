@@ -21,6 +21,8 @@ public class Labyrinthe {
 
     private Random rand = new Random();
 
+    List<LabyrintheObservateur> observateurs = new ArrayList<>();
+
 
     public Labyrinthe(int l, int h, double pMur) {
         this.largeur = l;
@@ -31,6 +33,20 @@ public class Labyrinthe {
         initialiserVide();
     }
 
+    public void ajouterObservateur(LabyrintheObservateur obs) {
+        observateurs.add(obs);
+    }
+
+    public void supprimerObservateur(LabyrintheObservateur obs) {
+        observateurs.remove(obs);
+    }
+
+    private void notifierObservateurs() {
+        for (LabyrintheObservateur obs : observateurs) {
+            obs.update(this);
+        }
+    }
+
     // Initialise le labyrinthe vide
     private void initialiserVide() {
         for (int i = 0; i < hauteur; i++) {
@@ -38,6 +54,7 @@ public class Labyrinthe {
                 labyrinthe[i][j] = VIDE; // Rempli chaque ligne de vide '.'
             }
         }
+        notifierObservateurs();
     }
 
     // Génére le labyrinthe
@@ -67,6 +84,7 @@ public class Labyrinthe {
                 genererChemin(P2x, P2y, sortie[0], sortie[1]);
             }
         }
+        notifierObservateurs();
     }
 
     // Choisit une case pour la sortie à distance minimale du joueur
@@ -126,6 +144,7 @@ public class Labyrinthe {
                 labyrinthe[x][y] = CHEMIN;
             }
         }
+        notifierObservateurs();
     }
 
     // Affiche le labyrinthe
