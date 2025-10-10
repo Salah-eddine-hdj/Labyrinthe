@@ -41,15 +41,15 @@ public class Menu extends Application {
         // Création de la scène
         Scene scene = new Scene(vbox, 1920, 1000); // 1920 par 1080p
 
-        // Action du bouton Vue.ModeLibre
+        // Action du bouton ModeLibre
         modeLibreBtn.setOnAction(e ->
             primaryStage.setScene(ModeLibre.getScene(primaryStage, scene))// Redirige vers le mode libre
         );
-        // Action du bouton Vue.ModeHistoire
+        // Action du bouton ModeHistoire
         modeHistoireBtn.setOnAction(e ->
             primaryStage.setScene(ModeHistoire.getScene(primaryStage, scene))// Redirige vers le mode histoire
         );
-        // Action du bouton Vue.Options
+        // Action du bouton Options
         optionsBtn.setOnAction(e ->
                 primaryStage.setScene(Options.getScene(primaryStage, scene))// Redirige vers les options
         );
@@ -60,7 +60,7 @@ public class Menu extends Application {
         //#endregion
 
         // Paramétrage de la fenêtre
-        primaryStage.setTitle("Vue.Menu Principal");
+        primaryStage.setTitle("Menu Principal");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
