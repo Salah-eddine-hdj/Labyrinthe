@@ -19,7 +19,7 @@ public class Options {
                 primaryStage.setScene(scene)
         );
 
-        vBox.getChildren().addAll(new Button("Vue.Options du jeu"), retourBtn);
+        vBox.getChildren().addAll(new Button("Options du jeu"), retourBtn);
 
         return new Scene(vBox, 1920, 1000);
     }

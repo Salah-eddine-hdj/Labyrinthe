@@ -19,7 +19,7 @@ public class Menu extends Application {
         // Création des boutons
         Button modeLibreBtn = new Button("Mode libre");
         Button modeHistoireBtn = new Button("Mode histoire");
-        Button optionsBtn = new Button("Vue.Options");
+        Button optionsBtn = new Button("Options");
         Button quitterBtn = new Button("Quitter");
 
         // Style des boutons
