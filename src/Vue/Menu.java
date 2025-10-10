@@ -1,3 +1,7 @@
+package Vue;
+
+import Modele.Labyrinthe;
+
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -15,7 +19,7 @@ public class Menu extends Application {
         // Création des boutons
         Button modeLibreBtn = new Button("Mode libre");
         Button modeHistoireBtn = new Button("Mode histoire");
-        Button optionsBtn = new Button("Options");
+        Button optionsBtn = new Button("Vue.Options");
         Button quitterBtn = new Button("Quitter");
 
         // Style des boutons
@@ -37,15 +41,15 @@ public class Menu extends Application {
         // Création de la scène
         Scene scene = new Scene(vbox, 1920, 1000); // 1920 par 1080p
 
-        // Action du bouton ModeLibre
+        // Action du bouton Vue.ModeLibre
         modeLibreBtn.setOnAction(e ->
             primaryStage.setScene(ModeLibre.getScene(primaryStage, scene))// Redirige vers le mode libre
         );
-        // Action du bouton ModeHistoire
+        // Action du bouton Vue.ModeHistoire
         modeHistoireBtn.setOnAction(e ->
             primaryStage.setScene(ModeHistoire.getScene(primaryStage, scene))// Redirige vers le mode histoire
         );
-        // Action du bouton Options
+        // Action du bouton Vue.Options
         optionsBtn.setOnAction(e ->
                 primaryStage.setScene(Options.getScene(primaryStage, scene))// Redirige vers les options
         );
@@ -56,7 +60,7 @@ public class Menu extends Application {
         //#endregion
 
         // Paramétrage de la fenêtre
-        primaryStage.setTitle("Menu Principal");
+        primaryStage.setTitle("Vue.Menu Principal");
         primaryStage.setScene(scene);
         primaryStage.show();
     }

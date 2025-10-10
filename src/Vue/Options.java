@@ -1,3 +1,5 @@
+package Vue;
+
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
@@ -17,7 +19,7 @@ public class Options {
                 primaryStage.setScene(scene)
         );
 
-        vBox.getChildren().addAll(new Button("Options du jeu"), retourBtn);
+        vBox.getChildren().addAll(new Button("Vue.Options du jeu"), retourBtn);
 
         return new Scene(vBox, 1920, 1000);
     }
