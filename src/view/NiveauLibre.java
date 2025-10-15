@@ -9,54 +9,73 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import model.Cells;
 import model.Labyrinthe;
+import model.LabyrintheObservateur;
 
-public class NiveauLibre {
+public class NiveauLibre implements LabyrintheObservateur {
 
-    public static Scene getScene(Stage primaryStage, Scene scene, int largeur, int hauteur, double pourcentMur) {
+    private Labyrinthe lab;
+    private GridPane grid;
+    private Scene scene;
+    private Stage stage;
+
+    public NiveauLibre(Stage primaryStage, Scene previousScene, int largeur, int hauteur, double pourcentMur) {
 
         VBox vBox = new VBox(20);
 
-        Labyrinthe lab = new Labyrinthe(largeur, hauteur, pourcentMur);
+        // --- Initialisation de la grille AVANT tout ---
+        grid = new GridPane();
+
+        // --- Création du modèle ---
+        lab = new Labyrinthe(largeur, hauteur, pourcentMur);
+
+        // S'abonner AVANT la génération
+        lab.ajouterObservateur(this);
+
+        // Maintenant que tout est prêt, on génère
         lab.generate();
 
-        GridPane grid = new GridPane();
-        System.out.println(lab);
-        for (int i = 0; i < hauteur; i++) {
-            for (int j = 0; j < largeur; j++) {
-                Rectangle rect = new Rectangle(40, 40); // Chaque case du labyrinthe fait du 40px sur 40px
+        // --- Premier affichage (au cas où generate ne notifie pas) ---
+        update(lab);
 
-                Cells c = lab.getCell(i, j);
-                switch (c.getType()) { // Pour chaque case on affiche se qu'elle est (Joueur, Sortie, Mur)
-                    case JOUEUR:
-                        rect.setFill(Color.BLUE);
-                        break;
-                    case SORTIE:
-                        rect.setFill(Color.GREEN);
-                        break;
-                    case CHEMIN:
-                        rect.setFill(Color.BEIGE);
-                        break;
-                    case MUR:
-                        rect.setFill(Color.DARKGRAY);
-                        break;
-                    case VIDE:
-                        rect.setFill(Color.LIGHTGRAY);
-                        break;
-                    default:
-                        rect.setFill(Color.LIGHTGRAY);
-                        break;
-                }
-                grid.add(rect, j, i); // On ajoute la case à la matrice
-            }
-        }
-
+        // --- Bouton de retour ---
         Button retourBtn = new Button("Retour");
-
-        // Bouton de retour au creation de niveau libre
-        retourBtn.setOnAction(e -> primaryStage.setScene(scene));
+        retourBtn.setOnAction(e -> {
+            lab.supprimerObservateur(this);
+            primaryStage.setScene(previousScene);
+        });
 
         vBox.getChildren().addAll(grid, retourBtn);
 
-        return new Scene(vBox, 1920, 1000);
+        scene = new Scene(vBox, 1920, 1000);
+    }
+
+    public Scene getScene() {
+        return scene;
+    }
+
+    @Override
+    public void update(Labyrinthe lab) {
+        grid.getChildren().clear();
+
+        int hauteur = lab.getHauteur();
+        int largeur = lab.getLargeur();
+
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                Rectangle rect = new Rectangle(40, 40);
+                Cells c = lab.getCell(i, j);
+
+                switch (c.getType()) {
+                    case JOUEUR -> rect.setFill(Color.BLUE);
+                    case SORTIE -> rect.setFill(Color.GREEN);
+                    case CHEMIN -> rect.setFill(Color.BEIGE);
+                    case MUR -> rect.setFill(Color.DARKGRAY);
+                    case VIDE -> rect.setFill(Color.LIGHTGRAY);
+                    default -> rect.setFill(Color.LIGHTGRAY);
+                }
+
+                grid.add(rect, j, i);
+            }
+        }
     }
 }

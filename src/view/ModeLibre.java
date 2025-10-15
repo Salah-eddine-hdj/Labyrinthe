@@ -35,7 +35,8 @@ public class ModeLibre{
                 int hauteur = Integer.parseInt(hauteurField.getText());
                 double pourcentMur = 0.5;// rajouter le pourcentage de mur
 
-                primaryStage.setScene(NiveauLibre.getScene(primaryStage, scene, largeur, hauteur, pourcentMur));// Redirige vers le niveau libre
+                NiveauLibre niveauLibre = new NiveauLibre(primaryStage, scene, largeur, hauteur, pourcentMur);
+                primaryStage.setScene(niveauLibre.getScene());// Redirige vers le niveau libre
             }
             catch (NumberFormatException ex) { // En cas de saisie incorrecte :
 
