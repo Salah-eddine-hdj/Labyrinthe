@@ -15,12 +15,6 @@ public class Labyrinthe {
     // public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la
     // vue percue par le joueur
     private List<LabyrintheObservateur> observateurs = new ArrayList<>();
-    // Elements du labyrinthe
-    // private final char JOUEUR = 'J';
-    // private final char SORTIE = 'S';
-    // private final char CHEMIN = 'C';
-    // private final char MUR = 'M';
-    // private final char VIDE = '.';
 
     private Random rand = new Random();
 
@@ -31,6 +25,22 @@ public class Labyrinthe {
         this.poucentMur = pMur;
         this.labyrinthe = new Cells[hauteur][largeur];
         init();
+    }
+
+    public Cells[][] getCells() {
+        return labyrinthe;
+    }
+
+    public int getLargeur() {
+        return largeur;
+    }
+
+    public int getHauteur() {
+        return hauteur;
+    }
+
+    public int getCellCount() {
+        return largeur * hauteur;
     }
 
     public void ajouterObservateur(LabyrintheObservateur obs) {

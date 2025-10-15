@@ -50,4 +50,12 @@ public class Cells {
     public CellType getType() {
         return this.type;
     }
+
+    public boolean isEmpty() {
+        return this.type == CellType.VIDE;
+    }
+
+    public boolean isAvailableForWall() {
+        return this.type != CellType.MUR && this.type != CellType.JOUEUR && this.type != CellType.SORTIE;
+    }
 }
