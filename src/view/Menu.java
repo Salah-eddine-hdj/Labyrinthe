@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Labyrinthe;
+import controller.MenuController;
 
 public class Menu extends Application {
 
@@ -21,6 +22,9 @@ public class Menu extends Application {
         Button modeHistoireBtn = new Button("Mode histoire");
         Button optionsBtn = new Button("Options");
         Button quitterBtn = new Button("Quitter");
+
+        //Creation du controller
+        MenuController controller = new MenuController(primaryStage);
 
         // Style des boutons
         modeLibreBtn.setPrefWidth(200); // 200px de largeur
@@ -42,20 +46,20 @@ public class Menu extends Application {
         Scene scene = new Scene(vbox, 1920, 1000); // 1920 par 1080p
 
         // Action du bouton ModeLibre
-        modeLibreBtn.setOnAction(e ->
-            primaryStage.setScene(ModeLibre.getScene(primaryStage, scene))// Redirige vers le mode libre
-        );
+        modeLibreBtn.setOnAction(e ->{
+            controller.gererModeLibre();// Redirige vers le mode libre
+        });
         // Action du bouton ModeHistoire
-        modeHistoireBtn.setOnAction(e ->
-            primaryStage.setScene(ModeHistoire.getScene(primaryStage, scene))// Redirige vers le mode histoire
-        );
+        modeHistoireBtn.setOnAction(e ->{
+            controller.gererModeHistoire();// Redirige vers le mode histoire
+        });
         // Action du bouton Options
-        optionsBtn.setOnAction(e ->
-                primaryStage.setScene(Options.getScene(primaryStage, scene))// Redirige vers les options
-        );
+        optionsBtn.setOnAction(e ->{
+                controller.gererOptions(); // Redirige vers les options
+        });
         // Action du bouton quitter
         quitterBtn.setOnAction(e -> {
-            primaryStage.close();
+            controller.gererQuitter(); 
         });
         //#endregion
 
