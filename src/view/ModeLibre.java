@@ -1,5 +1,6 @@
 package view;
 
+import controller.GameController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -9,11 +10,11 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import view.NiveauLibre;
+import model.Labyrinthe;
 
-public class ModeLibre{
+public class ModeLibre {
 
-    public static Scene getScene(Stage primaryStage, Scene scene) {
+    public static Scene getScene(Stage primaryStage, Scene menuScene) {
 
         Label hauteurLabel = new Label("Hauteur :");
         TextField hauteurField = new TextField();
@@ -28,31 +29,37 @@ public class ModeLibre{
         Button validerButton = new Button("Créer le labyrinthe");
         Button retourBtn = new Button("Retour au menu");
 
-        // Bouton de validation de création du labyrinthe
         validerButton.setOnAction(e -> {
             try {
                 int largeur = Integer.parseInt(largeurField.getText());
                 int hauteur = Integer.parseInt(hauteurField.getText());
-                double pourcentMur = 0.5;// rajouter le pourcentage de mur
+                double pourcentMur = 0.3;
+                
+                // 1. Créer le Modèle
+                Labyrinthe labyrinthe = new Labyrinthe(largeur, hauteur, pourcentMur);
+                
+                // 2. Créer le Contrôleur
+                GameController controller = new GameController(labyrinthe);
+                
+                // 3. Démarrer la génération
+                controller.demarerPartie();
 
-                NiveauLibre niveauLibre = new NiveauLibre(primaryStage, scene, largeur, hauteur, pourcentMur);
-                primaryStage.setScene(niveauLibre.getScene());// Redirige vers le niveau libre
+                // 4. Passage à la scène de jeu (menuScene est accessible ici)
+                primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller)); // <-- UTILISE menuScene
+
             }
-            catch (NumberFormatException ex) { // En cas de saisie incorrecte :
-
+            catch (NumberFormatException ex) {
                 Label erreurLabel = new Label("Veuillez entrer des nombres valides !");
                 erreurLabel.setTextFill(Color.RED);
 
-                if (!vBox.getChildren().contains(erreurLabel)) { // Ajoute l'erreur à la VBox
+                if (!vBox.getChildren().contains(erreurLabel)) {
                     vBox.getChildren().add(erreurLabel);
                 }
             }
         });
 
-        // Bouton de retour au menu
         retourBtn.setOnAction(e ->
-                primaryStage.setScene(scene)
-        );
+                primaryStage.setScene(menuScene));
 
         hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField);
         vBox.getChildren().addAll(validerButton, retourBtn);
