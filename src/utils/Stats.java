@@ -13,4 +13,7 @@ public class Stats {
         return count;
     }
 
+    public static int pourcentToNumber(Labyrinthe labyrinthe, double pourcent) {
+        return (int) (labyrinthe.getCellCount() * pourcent);
+    }
 }
