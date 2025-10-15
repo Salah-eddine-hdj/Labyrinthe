@@ -156,7 +156,8 @@ public class Labyrinthe {
                     x += dx;
             }
 
-            if (labyrinthe[x][y].canAccess() && !labyrinthe[x][y].isExit()) { // On marque la case que si elle est vide
+            if (labyrinthe[x][y].canAccess() && labyrinthe[x][y].getType() == CellType.VIDE) { // On marque la case que
+                                                                                               // si elle est vide
                 labyrinthe[x][y] = new Cells(x, y);
                 labyrinthe[x][y].setPath(true);
             }
