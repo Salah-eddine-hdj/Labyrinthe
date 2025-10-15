@@ -24,7 +24,7 @@ public class Cells {
     }
 
     public boolean isExit() {
-        return type == CellType.SORTIE;
+        return this.type == CellType.SORTIE;
     }
 
     public boolean canAccess() {

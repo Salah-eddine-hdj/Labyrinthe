@@ -2,15 +2,18 @@ package model;
 
 import java.util.*;
 
+import javafx.scene.control.Cell;
+
 public class Labyrinthe {
 
-    public int largeur;
-    public int hauteur;
-    public double poucentMur;
-    public int distanceMinimale;
+    private int largeur;
+    private int hauteur;
+    private double poucentMur;
+    private int distanceMinimale;
 
-    public Cells[][] labyrinthe;
-    public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la vue percue par le joueur
+    private Cells[][] labyrinthe;
+    // public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la
+    // vue percue par le joueur
     private List<LabyrintheObservateur> observateurs = new ArrayList<>();
     // Elements du labyrinthe
     // private final char JOUEUR = 'J';
@@ -64,7 +67,10 @@ public class Labyrinthe {
 
         int[] sortie = chooseExit(jx, jy);
         labyrinthe[sortie[0]][sortie[1]] = new Cells(jx, jy);
+        System.out.println("Sortie choisie en : " + sortie[0] + " " + sortie[1]);
         labyrinthe[sortie[0]][sortie[1]].setExit(true);
+        System.out.println(
+                "Is exit ? in  " + sortie[0] + " " + sortie[1] + " : " + labyrinthe[sortie[0]][sortie[1]].isExit());
 
         // Genere un chemin entre le joueur et la sortie
         if (distanceMinimale <= 4)
@@ -150,7 +156,7 @@ public class Labyrinthe {
                     x += dx;
             }
 
-            if (labyrinthe[x][y].canAccess()) { // On marque la case que si elle est vide
+            if (labyrinthe[x][y].canAccess() && !labyrinthe[x][y].isExit()) { // On marque la case que si elle est vide
                 labyrinthe[x][y] = new Cells(x, y);
                 labyrinthe[x][y].setPath(true);
             }
@@ -175,8 +181,8 @@ public class Labyrinthe {
                     ch = 'S';
                 else if (labyrinthe[i][j].isPath())
                     ch = '.';
-                System.out.print(ch + " ");
-                // str.append(ch).append(" ");
+                // System.out.print(ch + " ");
+                str.append(ch).append(" ");
             }
             // System.out.println();
             str.append("\n");
@@ -191,4 +197,7 @@ public class Labyrinthe {
         lab.display();
     }
 
+    public Cells getCell(int x, int y) {
+        return labyrinthe[x][y];
+    }
 }

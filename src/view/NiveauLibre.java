@@ -20,13 +20,12 @@ public class NiveauLibre {
         lab.generate();
 
         GridPane grid = new GridPane();
-
+        System.out.println(lab);
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
                 Rectangle rect = new Rectangle(40, 40); // Chaque case du labyrinthe fait du 40px sur 40px
 
-                Cells c = lab.labyrinthe[i][j];
-
+                Cells c = lab.getCell(i, j);
                 switch (c.getType()) { // Pour chaque case on affiche se qu'elle est (Joueur, Sortie, Mur)
                     case JOUEUR:
                         rect.setFill(Color.BLUE);
@@ -41,6 +40,9 @@ public class NiveauLibre {
                         rect.setFill(Color.DARKGRAY);
                         break;
                     case VIDE:
+                        rect.setFill(Color.LIGHTGRAY);
+                        break;
+                    default:
                         rect.setFill(Color.LIGHTGRAY);
                         break;
                 }
