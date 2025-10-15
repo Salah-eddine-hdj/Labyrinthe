@@ -74,7 +74,7 @@ public class NiveauLibre implements LabyrintheObservateur {
                     case JOUEUR -> rect.setFill(Color.BLUE);
                     case SORTIE -> rect.setFill(Color.GREEN);
                     case CHEMIN -> rect.setFill(Color.BEIGE);
-                    case MUR -> rect.setFill(Color.DARKGRAY);
+                    case MUR -> rect.setFill(Color.RED);
                     case VIDE -> rect.setFill(Color.LIGHTGRAY);
                     default -> rect.setFill(Color.LIGHTGRAY);
                 }

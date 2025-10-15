@@ -3,6 +3,7 @@ package model;
 import java.util.*;
 
 import javafx.scene.control.Cell;
+import utils.Stats;
 
 public class Labyrinthe {
 
@@ -99,6 +100,16 @@ public class Labyrinthe {
                 generatePath(P2x, P2y, sortie[0], sortie[1]);
             }
         }
+        this.ajoutMurs(Stats.pourcentToNumber(this,0.5)); // pourcentage par défault à 40%
+
+        for (int i = 0; i < this.hauteur; i++) {
+            for (int j = 0; j < this.largeur; j++) {
+                if (this.getCell(i, j).getType() == CellType.VIDE) {
+                   this.getCell(i,j).setPath(true);
+                }
+            }
+        }
+
         notifierObservateurs();
     }
 
