@@ -1,0 +1,76 @@
+package controller;
+
+import java.util.*;
+import model.*;
+import view.*;
+
+
+public class GameController {
+    
+        private Labyrinthe labyrinthe;
+
+        public GameController(Labyrinthe labyrinthe) {
+            this.labyrinthe = labyrinthe;
+        }
+
+        public void demarerPartie() {
+            labyrinthe.generate();
+        }
+
+        public void renitialiserPartie(int largeur, int hauteur, double murs) {
+            this.labyrinthe = new Labyrinthe(largeur, hauteur, murs);
+            labyrinthe.generate();
+        }
+
+        public void deplacerJoueur(String direction) {
+            int joueurX = -1;
+            int joueurY = -1;
+
+            
+            for (int i = 0; i < labyrinthe.getHauteur(); i++) {
+                for (int j = 0; j < labyrinthe.getLargeur(); j++) {
+                    if (labyrinthe.getCell(i, j).isJoueur()) {
+                        joueurX = i;
+                        joueurY = j;
+                        break;
+                    }
+                }
+            }
+
+            if (joueurX == -1) return; 
+
+            int nx = joueurX;
+            int ny = joueurY;
+
+
+        if (direction.toUpperCase().equals("HAUT")) {
+            nx--;
+        } else if (direction.toUpperCase().equals("BAS")) {
+            nx++;
+        } else if (direction.toUpperCase().equals("GAUCHE")) {
+            ny--;
+        } else if (direction.toUpperCase().equals("DROITE")) {
+            ny++;
+        } else {
+            throw new IllegalArgumentException("Direction de déplacement non valide : " + direction);
+        }
+
+            if (nx < 0 || ny < 0 || nx >= labyrinthe.getHauteur() || ny >= labyrinthe.getLargeur())
+                return; 
+
+            Cells cible = labyrinthe.getCell(nx, ny);
+            if (cible.canAccess()) {
+                
+                labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
+                cible.setJoueur(true);
+
+                
+                if (cible.isExit()) {
+                    System.out.println(" Le joueur a atteint la sortie !");
+                }
+
+                labyrinthe.ajouterObservateur(l -> {});
+            }
+        }
+    
+    }
