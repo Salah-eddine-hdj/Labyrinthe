@@ -201,6 +201,26 @@ public class Labyrinthe {
         return str.toString();
     }
 
+    // Ajout de murs sur le labyrinthe
+    public void ajoutMurs(int nbrMurs) {
+
+        List<Cells> positionsLibres = new ArrayList<>();
+
+        for (int i = 0; i < this.hauteur; i++) {
+            for (int j = 0; j < this.largeur; j++) {
+                if (this.getCell(i, j).getType() == CellType.VIDE) {
+                    positionsLibres.add(this.getCell(i, j));
+                }
+            }
+        }
+
+        Collections.shuffle(positionsLibres);
+
+        for (int i = 0; i < nbrMurs && i < positionsLibres.size(); i++) {
+            positionsLibres.get(i).setWall(true);
+        }
+    }
+
     // --- MAIN pour tester ---
     public static void main(String[] args) {
         Labyrinthe lab = new Labyrinthe(10, 10, 0.3);
