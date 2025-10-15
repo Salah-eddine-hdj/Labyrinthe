@@ -21,23 +21,14 @@ public class NiveauLibre implements LabyrintheObservateur {
     public NiveauLibre(Stage primaryStage, Scene previousScene, int largeur, int hauteur, double pourcentMur) {
 
         VBox vBox = new VBox(20);
-
-        // --- Initialisation de la grille AVANT tout ---
         grid = new GridPane();
 
-        // --- Création du modèle ---
         lab = new Labyrinthe(largeur, hauteur, pourcentMur);
-
-        // S'abonner AVANT la génération
         lab.ajouterObservateur(this);
-
-        // Maintenant que tout est prêt, on génère
         lab.generate();
 
-        // --- Premier affichage (au cas où generate ne notifie pas) ---
         update(lab);
 
-        // --- Bouton de retour ---
         Button retourBtn = new Button("Retour");
         retourBtn.setOnAction(e -> {
             lab.supprimerObservateur(this);
