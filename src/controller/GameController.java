@@ -43,17 +43,17 @@ public class GameController {
             int ny = joueurY;
 
 
-        if (direction.toUpperCase().equals("HAUT")) {
-            nx--;
-        } else if (direction.toUpperCase().equals("BAS")) {
-            nx++;
-        } else if (direction.toUpperCase().equals("GAUCHE")) {
-            ny--;
-        } else if (direction.toUpperCase().equals("DROITE")) {
-            ny++;
-        } else {
-            throw new IllegalArgumentException("Direction de déplacement non valide : " + direction);
-        }
+            if (direction.toUpperCase().equals("HAUT")) {
+                nx--;
+            } else if (direction.toUpperCase().equals("BAS")) {
+                nx++;
+            } else if (direction.toUpperCase().equals("GAUCHE")) {
+                ny--;
+            } else if (direction.toUpperCase().equals("DROITE")) {
+                ny++;
+            } else {
+                throw new IllegalArgumentException("Direction de déplacement non valide : " + direction);
+            }
 
             if (nx < 0 || ny < 0 || nx >= labyrinthe.getHauteur() || ny >= labyrinthe.getLargeur())
                 return; 
