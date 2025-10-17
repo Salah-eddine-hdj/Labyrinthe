@@ -59,6 +59,8 @@ public class GameController {
                 return; 
 
             Cells cible = labyrinthe.getCell(nx, ny);
+
+            System.out.println("Tentative de déplacement vers : (" + nx + ", " + ny + "). Accessible : " + cible.canAccess()); // test de débug;
             if (cible.canAccess()) {
                 
                 labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
@@ -70,6 +72,8 @@ public class GameController {
                 }
 
                 labyrinthe.ajouterObservateur(l -> {});
+                labyrinthe.notifierObservateurs();
+
             }
         }
     

@@ -87,8 +87,10 @@ public class NiveauLibre implements LabyrintheObservateur {
     // Gestionnaire des touches clavier
     private void handleKeyPress(KeyEvent event) {
         String direction = null;
+        System.out.println("Touche pressée : " + event.getCode()); // Test de débug 
         
         switch (event.getCode()) {
+            
             case UP, Z -> direction = "HAUT";
             case DOWN, S -> direction = "BAS";
             case LEFT, Q -> direction = "GAUCHE";

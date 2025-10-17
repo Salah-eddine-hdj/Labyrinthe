@@ -52,11 +52,11 @@ public class Labyrinthe {
         observateurs.remove(obs);
     }
 
-    private void notifierObservateurs() {
-        for (LabyrintheObservateur obs : observateurs) {
-            obs.update(this);
-        }
+    public void notifierObservateurs() {
+    for (LabyrintheObservateur obs : observateurs) {
+        obs.update(this); 
     }
+}
 
     // Initialise le labyrinthe vide
     private void init() {
