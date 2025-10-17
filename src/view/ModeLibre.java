@@ -18,8 +18,12 @@ public class ModeLibre {
 
         Label hauteurLabel = new Label("Hauteur :");
         TextField hauteurField = new TextField();
-        Label largeurLabel = new Label("Largeur :");
+        Label largeurLabel = new Label("Largeurs :");
         TextField largeurField = new TextField();
+        Label pourcentMurLabel = new Label("Pourcentage de murs (ex: 0.3) :");
+        TextField pourcentMurField = new TextField();
+                
+
 
         HBox hBox = new HBox(10);
         VBox vBox = new VBox(20, hBox);
@@ -33,19 +37,19 @@ public class ModeLibre {
             try {
                 int largeur = Integer.parseInt(largeurField.getText());
                 int hauteur = Integer.parseInt(hauteurField.getText());
-                double pourcentMur = 0.3;
-                
-                // 1. Créer le Modèle
+                double pourcentMur = Double.parseDouble(pourcentMurField.getText());
+
+                if (pourcentMur < 0 || pourcentMur > 1) {
+                    throw new NumberFormatException("Le pourcentage doit être entre 0 et 1.");
+                }
+               
                 Labyrinthe labyrinthe = new Labyrinthe(largeur, hauteur, pourcentMur);
                 
-                // 2. Créer le Contrôleur
                 GameController controller = new GameController(labyrinthe);
                 
-                // 3. Démarrer la génération
                 controller.demarerPartie();
 
-                // 4. Passage à la scène de jeu (menuScene est accessible ici)
-                primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller)); // <-- UTILISE menuScene
+                primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller)); 
 
             }
             catch (NumberFormatException ex) {
@@ -61,7 +65,7 @@ public class ModeLibre {
         retourBtn.setOnAction(e ->
                 primaryStage.setScene(menuScene));
 
-        hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField);
+        hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField, pourcentMurLabel, pourcentMurField);
         vBox.getChildren().addAll(validerButton, retourBtn);
 
         return new Scene(vBox, 1920, 1000);

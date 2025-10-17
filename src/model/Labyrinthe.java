@@ -9,7 +9,7 @@ public class Labyrinthe {
 
     private int largeur;
     private int hauteur;
-    private double poucentMur;
+    private double pourcentMur;
     private int distanceMinimale;
 
     private Cells[][] labyrinthe;
@@ -23,7 +23,7 @@ public class Labyrinthe {
         this.largeur = l;
         this.hauteur = h;
         this.distanceMinimale = (l + h) / 2 - 1; // A tester
-        this.poucentMur = pMur;
+        this.pourcentMur = pMur;
         this.labyrinthe = new Cells[hauteur][largeur];
         init();
     }
@@ -100,7 +100,7 @@ public class Labyrinthe {
                 generatePath(P2x, P2y, sortie[0], sortie[1]);
             }
         }
-        this.ajoutMurs(Stats.pourcentToNumber(this,0.5)); // pourcentage par défault à 40%
+        this.ajoutMurs(Stats.pourcentToNumber(this,pourcentMur)); 
 
         for (int i = 0; i < this.hauteur; i++) {
             for (int j = 0; j < this.largeur; j++) {
