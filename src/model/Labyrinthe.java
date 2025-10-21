@@ -104,6 +104,10 @@ public class Labyrinthe {
 
         for (int i = 0; i < this.hauteur; i++) {
             for (int j = 0; j < this.largeur; j++) {
+                /* If si on veut mettre des bordures dans le lab 
+                if((i == 0 || j == 0 || i==this.hauteur -1 || j==this.largeur -1)&& !this.getCell(i,j).isExit()){
+                    this.getCell(i,j).setWall(true);
+                }*/
                 if (this.getCell(i, j).getType() == CellType.VIDE) {
                    this.getCell(i,j).setPath(true);
                 }
