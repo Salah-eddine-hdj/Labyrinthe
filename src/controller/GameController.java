@@ -71,6 +71,7 @@ public class GameController {
             cible.setJoueur(true);
 
             if (cible.isExit()) {
+                // Le joueur a atteint la sortie (faudra faire un truc propre)
                 System.out.println(" Le joueur a atteint la sortie !");
             }
 
