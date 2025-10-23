@@ -16,9 +16,7 @@ public class ModeHistoire {
         Button niveau1 = new Button("Niveau 1");
 
         // Bouton de retour au menu
-        retourBtn.setOnAction(e ->
-                primaryStage.setScene(scene)
-        );
+        retourBtn.setOnAction(e -> primaryStage.setScene(scene));
 
         vbox.getChildren().addAll(niveau1, retourBtn);
 
