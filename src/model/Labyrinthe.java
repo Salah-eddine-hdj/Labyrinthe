@@ -11,6 +11,8 @@ public class Labyrinthe {
     private int hauteur;
     private double pourcentMur;
     private int distanceMinimale;
+    private int joueurX;
+    private int joueurY;
 
     private Cells[][] labyrinthe;
     // public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la
@@ -26,6 +28,41 @@ public class Labyrinthe {
         this.pourcentMur = pMur;
         this.labyrinthe = new Cells[hauteur][largeur];
         init();
+    }
+
+    public Labyrinthe(char[][] tableau) {
+        this.hauteur = tableau.length;
+        this.largeur = tableau[0].length;
+        this.distanceMinimale = (tableau[0].length + tableau.length) / 2 - 1;
+        labyrinthe = new Cells[hauteur][largeur];
+
+        for (int y = 0; y < hauteur; y++) {
+            for (int x = 0; x < largeur; x++) {
+                Cells cell = new Cells(x, y);
+                char c = tableau[y][x];
+
+                switch (c) {
+                    case '#':
+                        cell.setWall(true);
+                        break;
+                    case 'S':
+                        cell.setExit(true);
+                        break;
+                    case 'J':
+                        cell.setJoueur(true);
+                        joueurX = x;
+                        joueurY = y;
+                        break;
+                    case '.':
+                        cell.setPath(true);
+                        break;
+                    default:
+                        break;
+                }
+                labyrinthe[y][x] = cell;
+            }
+        }
+        notifierObservateurs();
     }
 
     public Cells[][] getCells() {
@@ -71,13 +108,13 @@ public class Labyrinthe {
     // Génére le labyrinthe
     public void generate() {
 
-        int jx = rand.nextInt(hauteur);
-        int jy = rand.nextInt(largeur);
-        labyrinthe[jx][jy] = new Cells(jx, jy);
-        labyrinthe[jx][jy].setJoueur(true);
+        joueurX = rand.nextInt(hauteur);
+        joueurY = rand.nextInt(largeur);
+        labyrinthe[joueurX][joueurY] = new Cells(joueurX, joueurY);
+        labyrinthe[joueurX][joueurY].setJoueur(true);
 
-        int[] sortie = chooseExit(jx, jy);
-        labyrinthe[sortie[0]][sortie[1]] = new Cells(jx, jy);
+        int[] sortie = chooseExit(joueurX, joueurY);
+        labyrinthe[sortie[0]][sortie[1]] = new Cells(joueurX, joueurY);
         System.out.println("Sortie choisie en : " + sortie[0] + " " + sortie[1]);
         labyrinthe[sortie[0]][sortie[1]].setExit(true);
         System.out.println(
@@ -85,11 +122,11 @@ public class Labyrinthe {
 
         // Genere un chemin entre le joueur et la sortie
         if (distanceMinimale <= 4)
-            generatePath(jx, jy, sortie[0], sortie[1]);
+            generatePath(joueurX, joueurY, sortie[0], sortie[1]);
         else {
             int P1x = rand.nextInt(hauteur);
             int P1y = rand.nextInt(largeur);
-            generatePath(jx, jy, P1x, P1y);
+            generatePath(joueurX, joueurY, P1x, P1y);
 
             if (distanceMinimale <= 6) {
                 generatePath(P1x, P1y, sortie[0], sortie[1]);
