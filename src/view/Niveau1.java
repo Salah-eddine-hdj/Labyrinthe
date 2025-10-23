@@ -103,7 +103,7 @@ public class Niveau1 implements LabyrintheObservateur {
 
         if (direction != null) {
             try {
-                controller.deplacerJoueur(direction);
+                controller.deplacerJoueur(event.getCode());
             } catch (IllegalArgumentException e) {
                 // Ignore l'erreur, le mouvement est juste annulé.
             }
