@@ -1,8 +1,9 @@
 package view;
 
-import controller.GameController; 
+import controller.GameController;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -52,7 +53,7 @@ public class NiveauLibre implements LabyrintheObservateur {
         vBox.getChildren().addAll(grid, retourBtn);
 
         Scene scene = new Scene(vBox, 1920, 1000);
-        
+
         scene.setOnKeyPressed(this::handleKeyPress);
 
         return scene;
@@ -73,8 +74,8 @@ public class NiveauLibre implements LabyrintheObservateur {
                 switch (c.getType()) {
                     case JOUEUR -> rect.setFill(Color.BLUE);
                     case SORTIE -> rect.setFill(Color.GREEN);
-                    case CHEMIN -> rect.setFill(Color.BEIGE);
-                    case MUR -> rect.setFill(Color.RED);
+                    case CHEMIN -> rect.setFill(Color.LIGHTGRAY);
+                    case MUR -> rect.setFill(Color.BLACK);
                     case VIDE -> rect.setFill(Color.LIGHTGRAY);
                     default -> rect.setFill(Color.LIGHTGRAY);
                 }
@@ -83,19 +84,21 @@ public class NiveauLibre implements LabyrintheObservateur {
             }
         }
     }
-    
+
     // Gestionnaire des touches clavier
     private void handleKeyPress(KeyEvent event) {
-        String direction = null;
-        System.out.println("Touche pressée : " + event.getCode()); // Test de débug 
-        
+        KeyCode direction = null;
+        System.out.println("Touche pressée : " + event.getCode()); // Test de débug
+
         switch (event.getCode()) {
-            
-            case UP, Z -> direction = "HAUT";
-            case DOWN, S -> direction = "BAS";
-            case LEFT, Q -> direction = "GAUCHE";
-            case RIGHT, D -> direction = "DROITE";
-            default -> { return; }
+
+            case UP, Z -> direction = KeyCode.UP;
+            case DOWN, S -> direction = KeyCode.DOWN;
+            case LEFT, Q -> direction = KeyCode.LEFT;
+            case RIGHT, D -> direction = KeyCode.RIGHT;
+            default -> {
+                return;
+            }
         }
 
         if (direction != null) {

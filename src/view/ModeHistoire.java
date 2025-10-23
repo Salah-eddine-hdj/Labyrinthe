@@ -42,9 +42,7 @@ public class ModeHistoire {
         });
 
         // Bouton de retour au menu
-        retourBtn.setOnAction(e ->
-                primaryStage.setScene(scene)
-        );
+        retourBtn.setOnAction(e -> primaryStage.setScene(scene));
 
         vbox.getChildren().addAll(niveau1, retourBtn);
 

@@ -20,10 +20,8 @@ public class ModeLibre {
         TextField hauteurField = new TextField();
         Label largeurLabel = new Label("Largeurs :");
         TextField largeurField = new TextField();
-        Label pourcentMurLabel = new Label("Pourcentage de murs (ex: 0.3) :");
+        Label pourcentMurLabel = new Label("Pourcentage de murs (ex: 100%) :");
         TextField pourcentMurField = new TextField();
-                
-
 
         HBox hBox = new HBox(10);
         VBox vBox = new VBox(20, hBox);
@@ -37,22 +35,21 @@ public class ModeLibre {
             try {
                 int largeur = Integer.parseInt(largeurField.getText());
                 int hauteur = Integer.parseInt(hauteurField.getText());
-                double pourcentMur = Double.parseDouble(pourcentMurField.getText());
+                double pourcentMur = Double.parseDouble(pourcentMurField.getText().replace("%", "").replace(",", "."));
 
-                if (pourcentMur < 0 || pourcentMur > 1) {
-                    throw new NumberFormatException("Le pourcentage doit être entre 0 et 1.");
+                if (pourcentMur <= 0 || pourcentMur >= 100) {
+                    throw new NumberFormatException("Le pourcentage doit être entre 0 et 100%.");
                 }
-               
-                Labyrinthe labyrinthe = new Labyrinthe(largeur, hauteur, pourcentMur);
-                
+
+                Labyrinthe labyrinthe = new Labyrinthe(largeur, hauteur, pourcentMur / 100.0);
+
                 GameController controller = new GameController(labyrinthe);
-                
+
                 controller.demarerPartie();
 
-                primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller)); 
+                primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller));
 
-            }
-            catch (NumberFormatException ex) {
+            } catch (NumberFormatException ex) {
                 Label erreurLabel = new Label("Veuillez entrer des nombres valides !");
                 erreurLabel.setTextFill(Color.RED);
 
@@ -62,10 +59,10 @@ public class ModeLibre {
             }
         });
 
-        retourBtn.setOnAction(e ->
-                primaryStage.setScene(menuScene));
+        retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));
 
-        hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField, pourcentMurLabel, pourcentMurField);
+        hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField, pourcentMurLabel,
+                pourcentMurField);
         vBox.getChildren().addAll(validerButton, retourBtn);
 
         return new Scene(vBox, 1920, 1000);
