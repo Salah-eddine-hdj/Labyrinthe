@@ -68,12 +68,11 @@ public class GameController {
         if (cible.canAccess()) {
 
             labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
-            cible.setJoueur(true);
-
             if (cible.isExit()) {
                 // Le joueur a atteint la sortie (faudra faire un truc propre)
                 System.out.println(" Le joueur a atteint la sortie !");
             }
+            cible.setJoueur(true);
 
             labyrinthe.ajouterObservateur(l -> {
             });
