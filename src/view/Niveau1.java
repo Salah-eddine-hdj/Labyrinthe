@@ -3,6 +3,7 @@ package view;
 import controller.GameController;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Menu;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -21,7 +22,7 @@ public class Niveau1 implements LabyrintheObservateur {
     private Stage stage;
     private Scene menuScene;
 
-    // Méthode Statique de Factory (appelée par ModeLibre)
+    // Méthode Statique (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {
         Niveau1 niveau1 = new Niveau1(primaryStage, previousScene, lab, ctrl);
         return niveau1.createScene();
@@ -53,11 +54,10 @@ public class Niveau1 implements LabyrintheObservateur {
 
         Scene scene = new Scene(vBox, 1920, 1000);
 
-        scene.setOnKeyPressed(this::handleKeyPress);
+        scene.setOnKeyPressed(controller::handleKeyPress);
 
         return scene;
     }
-
 
     @Override
     public void update(Labyrinthe lab) {
@@ -81,31 +81,6 @@ public class Niveau1 implements LabyrintheObservateur {
                 }
 
                 grid.add(rect, j, i);
-            }
-        }
-    }
-
-    // Gestionnaire des touches clavier
-    private void handleKeyPress(KeyEvent event) {
-        String direction = null;
-        System.out.println("Touche pressée : " + event.getCode()); // Test de débug
-
-        switch (event.getCode()) {
-
-            case UP, Z -> direction = "HAUT";
-            case DOWN, S -> direction = "BAS";
-            case LEFT, Q -> direction = "GAUCHE";
-            case RIGHT, D -> direction = "DROITE";
-            default -> {
-                return;
-            }
-        }
-
-        if (direction != null) {
-            try {
-                controller.deplacerJoueur(event.getCode());
-            } catch (IllegalArgumentException e) {
-                // Ignore l'erreur, le mouvement est juste annulé.
             }
         }
     }

@@ -5,6 +5,7 @@ import java.util.*;
 
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import model.*;
 import view.*;
@@ -16,7 +17,7 @@ public class GameController {
     private Labyrinthe labyrinthe;
     private LabyrintheObservateur view;
     private boolean modeHistoire;
-    private Stage primaryStage ;
+    private Stage primaryStage;
     private Scene menuScene;
 
     public GameController(Labyrinthe labyrinthe) {
@@ -25,7 +26,6 @@ public class GameController {
         this.primaryStage = null;
         this.menuScene = null;
     }
-
 
     public GameController(Labyrinthe labyrinthe, Stage primaryStage, Scene menuScene, boolean modeHistoire) {
         this.labyrinthe = labyrinthe;
@@ -129,4 +129,26 @@ public class GameController {
         }
     }
 
+    public void handleKeyPress(KeyEvent event) {
+        KeyCode direction = null;
+        System.out.println("Touche pressée : " + event.getCode()); // Test de débug
+
+        switch (event.getCode()) {
+            case UP, Z -> direction = KeyCode.UP;
+            case DOWN, S -> direction = KeyCode.DOWN;
+            case LEFT, Q -> direction = KeyCode.LEFT;
+            case RIGHT, D -> direction = KeyCode.RIGHT;
+            default -> {
+                return;
+            }
+        }
+
+        if (direction != null) {
+            try {
+                this.deplacerJoueur(direction);
+            } catch (IllegalArgumentException e) {
+                // Ignore l'erreur, le mouvement est juste annulé.
+            }
+        }
+    }
 }

@@ -57,7 +57,7 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         Scene scene = new Scene(vBox, 1920, 1000);
 
-        scene.setOnKeyPressed(this::handleKeyPress);
+        scene.setOnKeyPressed(controller::handleKeyPress);
 
         return scene;
     }
@@ -84,32 +84,6 @@ public class NiveauLibre implements LabyrintheObservateur {
                 }
 
                 grid.add(rect, j, i);
-            }
-        }
-    }
-
-
-    // Gestionnaire des touches clavier
-    private void handleKeyPress(KeyEvent event) {
-        KeyCode direction = null;
-        System.out.println("Touche pressée : " + event.getCode()); // Test de débug
-
-        switch (event.getCode()) {
-
-            case UP, Z -> direction = KeyCode.UP;
-            case DOWN, S -> direction = KeyCode.DOWN;
-            case LEFT, Q -> direction = KeyCode.LEFT;
-            case RIGHT, D -> direction = KeyCode.RIGHT;
-            default -> {
-                return;
-            }
-        }
-
-        if (direction != null) {
-            try {
-                controller.deplacerJoueur(direction);
-            } catch (IllegalArgumentException e) {
-                // Ignore l'erreur, le mouvement est juste annulé.
             }
         }
     }
