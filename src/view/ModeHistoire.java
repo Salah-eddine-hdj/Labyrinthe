@@ -21,10 +21,16 @@ public class ModeHistoire {
     public static Scene getScene(Stage primaryStage, Scene scene) {
 
         VBox vbox = new VBox(20);
+        HBox hBox = new HBox(10);
+        Label name = new Label("Nom du joueur :");
+        TextField nameField = new TextField();
+
         vbox.setAlignment(javafx.geometry.Pos.CENTER);
 
         Button retourBtn = new Button("Retour au menu");
         Button niveau1 = new Button("Niveau 1");
+        Button creerBtn = new Button("Créer");
+        Button chargerBtn = new Button("Charger");
 
         // Bouton d'acces au niveau 1
         niveau1.setOnAction(e -> {
@@ -54,8 +60,13 @@ public class ModeHistoire {
 
         // Bouton de retour au menu
         retourBtn.setOnAction(e -> primaryStage.setScene(scene));
+      //  hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField, pourcentMurLabel,
+        //        pourcentMurField);
+       // creerBtn.setOnAction(//e -> nv hbox de la meme maniere que la creation du lab dans le mode libre );
+        //chargerBtn.setOnAction(//e -> );
 
-        vbox.getChildren().addAll(niveau1, retourBtn);
+    
+        vbox.getChildren().addAll(creerBtn, chargerBtn, retourBtn);
 
         return new Scene(vbox, 1920, 1000);
     }
