@@ -5,7 +5,7 @@ import java.util.Map;
 
     
 public class ProfileManager {
-    private static final String PATH = "src/data/profiles.csv";
+    private static final String FILE = "profiles.csv";
     //on utilise une Map pour stocker les joueurs avec le nom comme clé
     //plus facile pour vérifier si un joueur existe déjà 
     private Map<String, Player> joueurs = new HashMap<>();
@@ -17,7 +17,7 @@ public class ProfileManager {
     }
 
     private void chargerTousLesProfils() {
-        try (BufferedReader br = new BufferedReader(new FileReader(PATH))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(FILE))) {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] partie = line.split(";");
@@ -27,7 +27,7 @@ public class ProfileManager {
                     int etape = Integer.parseInt(partie[2]);
                     String niveau = partie[3];
                     Player p = new Player(nom, score, etape, niveau);
-                    joueurs.put(nom, p); 
+                    joueurs.put(nom.toLowerCase(), p); 
                 }
             }
         } catch (IOException e) {
@@ -38,7 +38,7 @@ public class ProfileManager {
     }
 
     public void sauvegarderTout() {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(PATH))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE))) {
             for (Player p : joueurs.values()) {
                 bw.write(p.toCSV());
                 bw.newLine(); // Nouvelle ligne pour le prochain joueur
