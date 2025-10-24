@@ -73,6 +73,10 @@ public class Labyrinthe {
         return largeur;
     }
 
+    public double getPourcentMur(){
+        return pourcentMur;
+    }
+
     public int getHauteur() {
         return hauteur;
     }

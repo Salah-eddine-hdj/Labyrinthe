@@ -35,6 +35,9 @@ public class NiveauLibre implements LabyrintheObservateur {
         this.labyrinthe = lab;
         this.controller = ctrl;
         this.labyrinthe.ajouterObservateur(this);
+        if (this.controller != null) {
+            this.controller.setView(this);
+        }
     }
 
     // Méthode pour créer et configurer la scène
@@ -84,6 +87,7 @@ public class NiveauLibre implements LabyrintheObservateur {
             }
         }
     }
+
 
     // Gestionnaire des touches clavier
     private void handleKeyPress(KeyEvent event) {

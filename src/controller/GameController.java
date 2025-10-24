@@ -3,6 +3,7 @@ package controller;
 import java.security.Key;
 import java.util.*;
 
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import model.*;
 import view.*;
@@ -10,9 +11,16 @@ import view.*;
 public class GameController {
 
     private Labyrinthe labyrinthe;
+    private LabyrintheObservateur view;
+
 
     public GameController(Labyrinthe labyrinthe) {
         this.labyrinthe = labyrinthe;
+    }
+
+   
+    public void setView(LabyrintheObservateur view) {
+        this.view = view;
     }
 
     public void demarerPartie() {
@@ -23,6 +31,20 @@ public class GameController {
         this.labyrinthe = new Labyrinthe(largeur, hauteur, murs);
         labyrinthe.generate();
     }
+
+    public void gererSortie(Labyrinthe lab ) {
+        //Pq pas mettre une nouvelle vbox qui affiche "VICOIRE PROCHAIN LABYRINTHE"
+        /*On prend les memes parametres que l'ancien lab */
+        Labyrinthe nouveauLab = new Labyrinthe(lab.getLargeur(), lab.getHauteur(), lab.getPourcentMur());
+        nouveauLab.generate();
+        if (view != null) {
+            lab.supprimerObservateur(view);
+            nouveauLab.ajouterObservateur(view);
+        }
+        this.labyrinthe = nouveauLab;
+        nouveauLab.notifierObservateurs();
+    }
+        
 
     public void deplacerJoueur(KeyCode direction) {
         int joueurX = -1;
@@ -69,13 +91,11 @@ public class GameController {
 
             labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
             if (cible.isExit()) {
-                // Le joueur a atteint la sortie (faudra faire un truc propre)
-                System.out.println(" Le joueur a atteint la sortie !");
+                gererSortie(labyrinthe);
             }
             cible.setJoueur(true);
 
-            labyrinthe.ajouterObservateur(l -> {
-            });
+            // Notifier les observateurs pour rafraîchir l'affichage
             labyrinthe.notifierObservateurs();
 
         }
