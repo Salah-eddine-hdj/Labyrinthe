@@ -22,10 +22,12 @@ public class ModeHistoire {
 
 
     
+
     private static void lancerNiveau(Stage primaryStage, Scene menuScene, String difficulte) {
         
        
         NiveauConfiguration config = ETAPE_1.getConfig(difficulte);
+        
 
         if (config == null) {
             System.err.println("Erreur: Configuration de difficulté non trouvée pour: " + difficulte);
