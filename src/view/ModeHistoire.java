@@ -66,7 +66,7 @@ public class ModeHistoire {
         //chargerBtn.setOnAction(//e -> );
 
     
-        vbox.getChildren().addAll(creerBtn, chargerBtn, retourBtn);
+        vbox.getChildren().addAll(niveau1, creerBtn, chargerBtn, retourBtn);
 
         return new Scene(vbox, 1920, 1000);
     }
