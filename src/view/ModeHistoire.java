@@ -130,7 +130,7 @@ public class ModeHistoire {
 
         chargerBtn.setOnAction(e -> {
             // Pour l'instant rien de concret juste le menu
-            primaryStage.setScene(createProfileChargerScene(primaryStage, menuScene));
+           // primaryStage.setScene(createProfileChargerScene(primaryStage, menuScene));
         });
         
         creerBtn.setOnAction(e -> {
