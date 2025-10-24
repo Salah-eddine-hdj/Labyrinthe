@@ -119,12 +119,23 @@ public class GameController {
 
             labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
             if (cible.isExit()) {
-                gererSortie(labyrinthe);
-            }
-            cible.setJoueur(true);
 
-            // Notifier les observateurs pour rafraîchir l'affichage
-            labyrinthe.notifierObservateurs();
+                if(this.modeHistoire){
+                    this.gererVictoireHistoire();
+                }else{
+                    gererSortie(labyrinthe);
+
+
+                }
+
+            }else{
+                cible.setJoueur(true);
+            }
+
+            if (!this.modeHistoire || !cible.isExit()) {
+                 labyrinthe.notifierObservateurs();
+            }
+            
 
         }
     }
