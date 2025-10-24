@@ -12,62 +12,85 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import model.Labyrinthe;
 import view.Niveau1;
+import controller.GestionnaireHistoire;
+import model.Etape1;
+import model.NiveauConfiguration;
 
 public class ModeHistoire {
-    private final static double WALL_DENSITY = 0.2;
-    private final static int LARGEUR = 5;
-    private final static int HAUTEUR = 5;
+    
+    private static final Etape1 ETAPE_1 = new Etape1(); 
 
-    public static Scene getScene(Stage primaryStage, Scene scene) {
-
-        VBox vbox = new VBox(20);
-        HBox hBox = new HBox(10);
-        Label name = new Label("Nom du joueur :");
-        TextField nameField = new TextField();
-
-        vbox.setAlignment(javafx.geometry.Pos.CENTER);
-
-        Button retourBtn = new Button("Retour au menu");
-        Button niveau1 = new Button("Niveau 1");
-        Button creerBtn = new Button("Créer");
-        Button chargerBtn = new Button("Charger");
-
-        // Bouton d'acces au niveau 1
-        niveau1.setOnAction(e -> {
-            // DEPRECIÉ
-            // Le labyrinthe du niveau 1 :
-            // char[][] grille = {
-            // {'#','#','#','#','#'},
-            // {'#','J','#','.','#'},
-            // {'#','.','#','.','#'},
-            // {'#','.','.','.','#'},
-            // {'#','#','#','#','#'}
-            // };
-
-            // Labyrinthe labyrinthe = new Labyrinthe(grille);
-
-            int[] entry = { 0, 0 };
-            int[] exit = { 3, 3 };
-            int[][] walls = {
-                    { 0, 2 }, { 1, 2 }, { 2, 2 }, { 4, 0 }, { 4, 1 }, { 4, 2 }, { 4, 3 }, { 4, 4 },
-                    { 0, 3 }, { 0, 4 }, { 1, 4 }, { 2, 4 }, { 3, 4 }
-            };
-            Labyrinthe labyrinthe = new Labyrinthe(HAUTEUR, LARGEUR, WALL_DENSITY, entry, exit);
-            GameController controller = new GameController(labyrinthe);
-            controller.demarerPartie();
-            primaryStage.setScene(Niveau1.getScene(primaryStage, scene, labyrinthe, controller));
-        });
-
-        // Bouton de retour au menu
-        retourBtn.setOnAction(e -> primaryStage.setScene(scene));
-      //  hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField, pourcentMurLabel,
-        //        pourcentMurField);
-       // creerBtn.setOnAction(//e -> nv hbox de la meme maniere que la creation du lab dans le mode libre );
-        //chargerBtn.setOnAction(//e -> );
 
     
-        vbox.getChildren().addAll(creerBtn, chargerBtn, retourBtn);
+    private static void lancerNiveau(Stage primaryStage, Scene menuScene, String difficulte) {
+        
+       
+        NiveauConfiguration config = ETAPE_1.getConfig(difficulte);
 
+        if (config == null) {
+            System.err.println("Erreur: Configuration de difficulté non trouvée pour: " + difficulte);
+            return;
+        }
+
+        
+        Labyrinthe labyrinthe = new Labyrinthe(
+            config.getHauteur(), 
+            config.getLargeur(), 
+            config.getPourcentageMur()
+        );
+        
+      
+        GameController controller = new GameController(
+            labyrinthe, 
+            primaryStage, 
+            menuScene,    
+            true 
+        );
+        
+        controller.demarerPartie();
+        
+        primaryStage.setScene(Niveau1.getScene(primaryStage, menuScene, labyrinthe, controller));
+    }
+
+    public static Scene getScene(Stage primaryStage, Scene menuScene) { // 'scene' renommé 'menuScene'
+        
+        Label titreLabel = new Label("Progression Histoire - Étape 1");
+        
+        Button facileBtn = new Button("Niveau 1 : FACILE");
+        Button moyenBtn = new Button("Niveau 2 : MOYEN");
+        Button difficileBtn = new Button("Niveau 3 : DIFFICILE");
+        Button retourBtn = new Button("Retour au menu");
+
+        HBox progressionBox = new HBox(15, facileBtn, moyenBtn, difficileBtn);
+        VBox vbox = new VBox(30, titreLabel, progressionBox, retourBtn);
+        
+        progressionBox.setAlignment(Pos.CENTER);
+        vbox.setAlignment(Pos.CENTER);
+
+        
+        facileBtn.setOnAction(e -> lancerNiveau(primaryStage, menuScene, "FACILE"));
+        moyenBtn.setOnAction(e -> lancerNiveau(primaryStage, menuScene, "MOYEN"));
+        difficileBtn.setOnAction(e -> lancerNiveau(primaryStage, menuScene, "DIFFICILE"));
+        
+        
+        String niveauActuel = GestionnaireHistoire.niveauActuel; 
+
+        moyenBtn.setDisable(niveauActuel.equals("FACILE"));
+        difficileBtn.setDisable(niveauActuel.equals("FACILE") || niveauActuel.equals("MOYEN"));
+
+        
+        if (niveauActuel.equals("DIFFICILE")) {
+             moyenBtn.setDisable(false);
+             difficileBtn.setDisable(false);
+        }
+
+        
+        retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));
+        
+        
+        vbox.getChildren().clear();
+        vbox.getChildren().addAll(titreLabel, progressionBox, retourBtn);
+        
         return new Scene(vbox, 1920, 1000);
     }
 }
