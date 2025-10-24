@@ -37,6 +37,11 @@ public class Cells {
         return type == CellType.JOUEUR;
     }
 
+    /**
+     * Only usable for labyrinthe object
+     * 
+     * @return
+     */
     public void setJoueur(boolean joueur) {
         this.type = joueur ? CellType.JOUEUR : CellType.VIDE;
     }

@@ -10,6 +10,7 @@ import javafx.stage.Stage;
 import model.*;
 import view.*;
 import javafx.scene.Scene;
+import view.LabyrintheObservateur;
 
 public class GameController {
     private static final double MUR_DENSITY_INCREMENT = 1.07;
@@ -50,7 +51,6 @@ public class GameController {
         this.labyrinthe = new Labyrinthe(largeur, hauteur, murs);
         labyrinthe.generate();
     }
-
 
     public void gererVictoireHistoire() {
         if (this.modeHistoire && this.primaryStage != null) {
@@ -121,24 +121,23 @@ public class GameController {
         if (cible.canAccess()) {
 
             labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
+
             if (cible.isExit()) {
 
-                if(this.modeHistoire){
+                if (this.modeHistoire) {
                     this.gererVictoireHistoire();
-                }else{
+                } else {
                     gererSortie(labyrinthe);
-
 
                 }
 
-            }else{
-                cible.setJoueur(true);
+            } else {
+                this.labyrinthe.setJoueurPosition(nx, ny);
             }
 
             if (!this.modeHistoire || !cible.isExit()) {
-                 labyrinthe.notifierObservateurs();
+                labyrinthe.notifierObservateurs();
             }
-            
 
         }
     }

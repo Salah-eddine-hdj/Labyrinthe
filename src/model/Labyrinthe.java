@@ -32,7 +32,9 @@ public class Labyrinthe {
 
     public Labyrinthe(int l, int h, double pMur, int[] entry, int[] exit) {
         this(l, h, pMur);
-        this.getCell(entry[0], entry[1]).setJoueur(true);
+        this.setJoueurPosition(l, h);
+        this.joueurX = entry[0];
+        this.joueurY = entry[1];
         this.getCell(exit[0], exit[1]).setExit(true);
     }
 
@@ -131,7 +133,7 @@ public class Labyrinthe {
             joueurX = rand.nextInt(hauteur);
             joueurY = rand.nextInt(largeur);
             labyrinthe[joueurX][joueurY] = new Cells(joueurX, joueurY);
-            labyrinthe[joueurX][joueurY].setJoueur(true);
+            this.setJoueurPosition(joueurX, joueurY);
         }
         int[] sortie = new int[2];
         if (!hasExit()) {
@@ -340,5 +342,24 @@ public class Labyrinthe {
             }
         }
         return false;
+    }
+
+    public int getJoueurX() {
+        return joueurX;
+    }
+
+    public int getJoueurY() {
+        return joueurY;
+    }
+
+    public int[] getJoueurPosition() {
+        return new int[] { joueurX, joueurY };
+    }
+
+    public void setJoueurPosition(int x, int y) {
+        this.joueurX = x;
+        this.joueurY = y;
+        // then get cell to set joueur
+        this.getCell(x, y).setJoueur(true);
     }
 }
