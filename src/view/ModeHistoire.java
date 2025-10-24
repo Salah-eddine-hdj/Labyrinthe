@@ -14,6 +14,9 @@ import model.Labyrinthe;
 import view.Niveau1;
 
 public class ModeHistoire {
+    private final static double WALL_DENSITY = 0.2;
+    private final static int LARGEUR = 5;
+    private final static int HAUTEUR = 5;
 
     public static Scene getScene(Stage primaryStage, Scene scene) {
 
@@ -25,17 +28,25 @@ public class ModeHistoire {
 
         // Bouton d'acces au niveau 1
         niveau1.setOnAction(e -> {
-
+            // DEPRECIÉ
             // Le labyrinthe du niveau 1 :
-            char[][] grille = {
-                    {'#','#','#','#','#'},
-                    {'#','J','#','.','#'},
-                    {'#','.','#','.','#'},
-                    {'#','.','.','.','#'},
-                    {'#','#','#','#','#'}
-            };
+            // char[][] grille = {
+            // {'#','#','#','#','#'},
+            // {'#','J','#','.','#'},
+            // {'#','.','#','.','#'},
+            // {'#','.','.','.','#'},
+            // {'#','#','#','#','#'}
+            // };
 
-            Labyrinthe labyrinthe = new Labyrinthe(grille);
+            // Labyrinthe labyrinthe = new Labyrinthe(grille);
+
+            int[] entry = { 0, 0 };
+            int[] exit = { 3, 3 };
+            int[][] walls = {
+                    { 0, 2 }, { 1, 2 }, { 2, 2 }, { 4, 0 }, { 4, 1 }, { 4, 2 }, { 4, 3 }, { 4, 4 },
+                    { 0, 3 }, { 0, 4 }, { 1, 4 }, { 2, 4 }, { 3, 4 }
+            };
+            Labyrinthe labyrinthe = new Labyrinthe(HAUTEUR, LARGEUR, WALL_DENSITY, entry, exit);
             GameController controller = new GameController(labyrinthe);
             controller.demarerPartie();
             primaryStage.setScene(Niveau1.getScene(primaryStage, scene, labyrinthe, controller));

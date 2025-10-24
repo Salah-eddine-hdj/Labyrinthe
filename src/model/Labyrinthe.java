@@ -30,6 +30,22 @@ public class Labyrinthe {
         init();
     }
 
+    public Labyrinthe(int l, int h, double pMur, int[] entry, int[] exit) {
+        this(l, h, pMur);
+        this.getCell(entry[0], entry[1]).setJoueur(true);
+        this.getCell(exit[0], exit[1]).setExit(true);
+    }
+
+    public Labyrinthe(int l, int h, double pMur, int[] entry, int[] exit, int[][] walls) {
+        this(l, h, pMur, entry, exit);
+        for (int[] wall : walls) {
+            this.getCell(wall[0], wall[1]).setWall(true);
+        }
+    }
+
+    @Deprecated
+    // Dépréciée : utilisez le constructeur Labyrinthe(int l, int h, double pMur,
+    // int[] entry, int[] exit, int[][] walls) à la place
     public Labyrinthe(char[][] tableau) {
         this.hauteur = tableau.length;
         this.largeur = tableau[0].length;
@@ -73,7 +89,7 @@ public class Labyrinthe {
         return largeur;
     }
 
-    public double getPourcentMur(){
+    public double getPourcentMur() {
         return pourcentMur;
     }
 
@@ -94,10 +110,10 @@ public class Labyrinthe {
     }
 
     public void notifierObservateurs() {
-    for (LabyrintheObservateur obs : observateurs) {
-        obs.update(this); 
+        for (LabyrintheObservateur obs : observateurs) {
+            obs.update(this);
+        }
     }
-}
 
     // Initialise le labyrinthe vide
     private void init() {
@@ -111,16 +127,29 @@ public class Labyrinthe {
 
     // Génére le labyrinthe
     public void generate() {
-
-        joueurX = rand.nextInt(hauteur);
-        joueurY = rand.nextInt(largeur);
-        labyrinthe[joueurX][joueurY] = new Cells(joueurX, joueurY);
-        labyrinthe[joueurX][joueurY].setJoueur(true);
-
-        int[] sortie = chooseExit(joueurX, joueurY);
-        labyrinthe[sortie[0]][sortie[1]] = new Cells(joueurX, joueurY);
-        System.out.println("Sortie choisie en : " + sortie[0] + " " + sortie[1]);
-        labyrinthe[sortie[0]][sortie[1]].setExit(true);
+        if (!hasPlayer()) {
+            joueurX = rand.nextInt(hauteur);
+            joueurY = rand.nextInt(largeur);
+            labyrinthe[joueurX][joueurY] = new Cells(joueurX, joueurY);
+            labyrinthe[joueurX][joueurY].setJoueur(true);
+        }
+        int[] sortie = new int[2];
+        if (!hasExit()) {
+            sortie = chooseExit(joueurX, joueurY);
+            labyrinthe[sortie[0]][sortie[1]] = new Cells(joueurX, joueurY);
+            System.out.println("Sortie choisie en : " + sortie[0] + " " + sortie[1]);
+            labyrinthe[sortie[0]][sortie[1]].setExit(true);
+        } else {
+            // get sortie position
+            for (int i = 0; i < hauteur; i++) {
+                for (int j = 0; j < largeur; j++) {
+                    if (labyrinthe[i][j].isExit()) {
+                        sortie[0] = i;
+                        sortie[1] = j;
+                    }
+                }
+            }
+        }
         System.out.println(
                 "Is exit ? in  " + sortie[0] + " " + sortie[1] + " : " + labyrinthe[sortie[0]][sortie[1]].isExit());
 
@@ -141,16 +170,19 @@ public class Labyrinthe {
                 generatePath(P2x, P2y, sortie[0], sortie[1]);
             }
         }
-        this.ajoutMurs(Stats.pourcentToNumber(this,pourcentMur)); 
+        this.ajoutMurs(Stats.pourcentToNumber(this, pourcentMur));
 
         for (int i = 0; i < this.hauteur; i++) {
             for (int j = 0; j < this.largeur; j++) {
-                /* If si on veut mettre des bordures dans le lab 
-                if((i == 0 || j == 0 || i==this.hauteur -1 || j==this.largeur -1)&& !this.getCell(i,j).isExit()){
-                    this.getCell(i,j).setWall(true);
-                }*/
+                /*
+                 * If si on veut mettre des bordures dans le lab
+                 * if((i == 0 || j == 0 || i==this.hauteur -1 || j==this.largeur -1)&&
+                 * !this.getCell(i,j).isExit()){
+                 * this.getCell(i,j).setWall(true);
+                 * }
+                 */
                 if (this.getCell(i, j).getType() == CellType.VIDE) {
-                   this.getCell(i,j).setPath(true);
+                    this.getCell(i, j).setPath(true);
                 }
             }
         }
@@ -286,5 +318,27 @@ public class Labyrinthe {
 
     public Cells getCell(int x, int y) {
         return labyrinthe[x][y];
+    }
+
+    public boolean hasPlayer() {
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                if (labyrinthe[i][j].isJoueur()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean hasExit() {
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                if (labyrinthe[i][j].isExit()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

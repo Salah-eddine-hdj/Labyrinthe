@@ -9,16 +9,15 @@ import model.*;
 import view.*;
 
 public class GameController {
-
+    private static final double MUR_DENSITY_INCREMENT = 1.07;
+    private static final double SIZE_INCREMENT = 1.07;
     private Labyrinthe labyrinthe;
     private LabyrintheObservateur view;
-
 
     public GameController(Labyrinthe labyrinthe) {
         this.labyrinthe = labyrinthe;
     }
 
-   
     public void setView(LabyrintheObservateur view) {
         this.view = view;
     }
@@ -36,11 +35,13 @@ public class GameController {
         labyrinthe.generate();
     }
 
-    public void gererSortie(Labyrinthe lab ) {
-        //Pq pas mettre une nouvelle vbox qui affiche "VICOIRE PROCHAIN LABYRINTHE"
-        /*On prend les memes parametres que l'ancien lab */
-        Labyrinthe nouveauLab = new Labyrinthe((int)(lab.getLargeur()*1.07), (int)(lab.getHauteur()*1.07), (lab.getPourcentMur()*1.10));/*Difficulter qui augmente */
-        /*penser a gerer lorsque le lab est plus gros que l'écran */
+    public void gererSortie(Labyrinthe lab) {
+        // Pq pas mettre une nouvelle vbox qui affiche "VICOIRE PROCHAIN LABYRINTHE"
+        /* On prend les memes parametres que l'ancien lab */
+        Labyrinthe nouveauLab = new Labyrinthe((int) (lab.getLargeur() * SIZE_INCREMENT),
+                (int) (lab.getHauteur() * SIZE_INCREMENT),
+                (lab.getPourcentMur() * MUR_DENSITY_INCREMENT));/* Difficulter qui augmente */
+        /* penser a gerer lorsque le lab est plus gros que l'écran */
         nouveauLab.generate();
         if (view != null) {
             lab.supprimerObservateur(view);
@@ -49,7 +50,6 @@ public class GameController {
         this.labyrinthe = nouveauLab;
         nouveauLab.notifierObservateurs();
     }
-        
 
     public void deplacerJoueur(KeyCode direction) {
         int joueurX = -1;
