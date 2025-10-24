@@ -21,6 +21,8 @@ public class NiveauLibre implements LabyrintheObservateur {
     private GridPane grid;
     private Stage stage;
     private Scene menuScene;
+    private final static int SCREEN_WIDTH = 1920;
+    private final static int SCREEN_HEIGHT = 1000;
 
     // Méthode Statique de Factory (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {
@@ -55,7 +57,7 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         vBox.getChildren().addAll(grid, retourBtn);
 
-        Scene scene = new Scene(vBox, 1920, 1000);
+        Scene scene = new Scene(vBox, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         scene.setOnKeyPressed(controller::handleKeyPress);
 
@@ -68,10 +70,11 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
-
+        int cellHeight = (SCREEN_HEIGHT - (hauteur * 2)) / hauteur;
+        int cellWidth = (SCREEN_WIDTH - (largeur * 2)) / largeur;
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                Rectangle rect = new Rectangle(40, 40);
+                Rectangle rect = new Rectangle(cellWidth, cellHeight);
                 Cells c = lab.getCell(i, j);
 
                 switch (c.getType()) {
