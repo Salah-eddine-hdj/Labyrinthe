@@ -3,6 +3,7 @@ package model;
 import java.util.*;
 
 import utils.Stats;
+import view.LabyrintheObservateur;
 
 public class Labyrinthe {
 
