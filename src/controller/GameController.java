@@ -5,17 +5,33 @@ import java.util.*;
 
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.stage.Stage;
 import model.*;
 import view.*;
+import javafx.scene.Scene;
 
 public class GameController {
     private static final double MUR_DENSITY_INCREMENT = 1.07;
     private static final double SIZE_INCREMENT = 1.07;
     private Labyrinthe labyrinthe;
     private LabyrintheObservateur view;
+    private boolean modeHistoire;
+    private Stage primaryStage ;
+    private Scene menuScene;
 
     public GameController(Labyrinthe labyrinthe) {
         this.labyrinthe = labyrinthe;
+        this.modeHistoire = false;
+        this.primaryStage = null;
+        this.menuScene = null;
+    }
+
+
+    public GameController(Labyrinthe labyrinthe, Stage primaryStage, Scene menuScene, boolean modeHistoire) {
+        this.labyrinthe = labyrinthe;
+        this.primaryStage = primaryStage;
+        this.menuScene = menuScene;
+        this.modeHistoire = modeHistoire;
     }
 
     public void setView(LabyrintheObservateur view) {
