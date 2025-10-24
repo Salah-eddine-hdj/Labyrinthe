@@ -23,6 +23,10 @@ public class GameController {
         this.view = view;
     }
 
+    public model.Labyrinthe getLabyrinthe() {
+        return this.labyrinthe;
+    }
+
     public void demarerPartie() {
         labyrinthe.generate();
     }
@@ -35,7 +39,8 @@ public class GameController {
     public void gererSortie(Labyrinthe lab ) {
         //Pq pas mettre une nouvelle vbox qui affiche "VICOIRE PROCHAIN LABYRINTHE"
         /*On prend les memes parametres que l'ancien lab */
-        Labyrinthe nouveauLab = new Labyrinthe(lab.getLargeur(), lab.getHauteur(), lab.getPourcentMur());
+        Labyrinthe nouveauLab = new Labyrinthe((int)(lab.getLargeur()*1.07), (int)(lab.getHauteur()*1.07), (lab.getPourcentMur()*1.10));/*Difficulter qui augmente */
+        /*penser a gerer lorsque le lab est plus gros que l'écran */
         nouveauLab.generate();
         if (view != null) {
             lab.supprimerObservateur(view);
