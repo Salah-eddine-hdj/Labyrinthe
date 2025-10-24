@@ -17,5 +17,17 @@ public class NiveauConfiguration {
     public int getLargeur() {
         return largeur;
     }
+
+    public int getHauteur() {
+        return hauteur;
+    }
+
+    public String getDifficulte() {
+        return difficulte;
+    }
+
+    public double getPourcentageMur() {
+        return pourcentageMur;
+    }
     
 }
