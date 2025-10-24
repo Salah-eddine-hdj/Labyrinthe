@@ -106,6 +106,7 @@ public class GameController {
             throw new IllegalArgumentException("Direction de déplacement non valide : " + direction);
         }
 
+        //responsabilité du modèle de vérifier les limites
         if (nx < 0 || ny < 0 || nx >= labyrinthe.getHauteur() || ny >= labyrinthe.getLargeur())
             return;
 
@@ -114,7 +115,9 @@ public class GameController {
         System.out
                 .println("Tentative de déplacement vers : (" + nx + ", " + ny + "). Accessible : " + cible.canAccess()); // test
                                                                                                                          // de
-                                                                                                                         // débug;
+                
+        //responsabilité du modèle de vérifier 
+                                                                                                         // débug;
         if (cible.canAccess()) {
 
             labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
@@ -145,10 +148,11 @@ public class GameController {
         System.out.println("Touche pressée : " + event.getCode()); // Test de débug
 
         switch (event.getCode()) {
-            case UP, Z -> direction = KeyCode.UP;
-            case DOWN, S -> direction = KeyCode.DOWN;
-            case LEFT, Q -> direction = KeyCode.LEFT;
-            case RIGHT, D -> direction = KeyCode.RIGHT;
+            case Z -> direction = KeyCode.UP;
+            case  S -> direction = KeyCode.DOWN;
+            case  Q -> direction = KeyCode.LEFT;
+            case  D -> direction = KeyCode.RIGHT;
+            case UP, DOWN, LEFT, RIGHT -> direction = event.getCode();  
             default -> {
                 return;
             }

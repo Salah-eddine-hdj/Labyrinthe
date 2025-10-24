@@ -2,7 +2,6 @@ package model;
 
 import java.util.*;
 
-import javafx.scene.control.Cell;
 import utils.Stats;
 
 public class Labyrinthe {
