@@ -4,6 +4,7 @@ import java.util.*;
 
 import javafx.scene.control.Cell;
 import utils.Stats;
+import view.LabyrintheObservateur;
 
 public class Labyrinthe {
 
