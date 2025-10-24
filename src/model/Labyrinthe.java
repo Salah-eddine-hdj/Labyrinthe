@@ -30,6 +30,22 @@ public class Labyrinthe {
         init();
     }
 
+    public Labyrinthe(int l, int h, double pMur, int[] entry, int[] exit) {
+        this(l, h, pMur);
+        this.getCell(entry[0], entry[1]).setJoueur(true);
+        this.getCell(exit[0], exit[1]).setExit(true);
+    }
+
+    public Labyrinthe(int l, int h, double pMur, int[] entry, int[] exit, int[][] walls) {
+        this(l, h, pMur);
+        for (int[] wall : walls) {
+            this.getCell(wall[0], wall[1]).setWall(true);
+        }
+    }
+
+    @Deprecated
+    // Dépréciée : utilisez le constructeur Labyrinthe(int l, int h, double pMur,
+    // int[] entry, int[] exit, int[][] walls) à la place
     public Labyrinthe(char[][] tableau) {
         this.hauteur = tableau.length;
         this.largeur = tableau[0].length;
@@ -73,7 +89,7 @@ public class Labyrinthe {
         return largeur;
     }
 
-    public double getPourcentMur(){
+    public double getPourcentMur() {
         return pourcentMur;
     }
 
@@ -94,10 +110,10 @@ public class Labyrinthe {
     }
 
     public void notifierObservateurs() {
-    for (LabyrintheObservateur obs : observateurs) {
-        obs.update(this); 
+        for (LabyrintheObservateur obs : observateurs) {
+            obs.update(this);
+        }
     }
-}
 
     // Initialise le labyrinthe vide
     private void init() {
@@ -141,16 +157,19 @@ public class Labyrinthe {
                 generatePath(P2x, P2y, sortie[0], sortie[1]);
             }
         }
-        this.ajoutMurs(Stats.pourcentToNumber(this,pourcentMur)); 
+        this.ajoutMurs(Stats.pourcentToNumber(this, pourcentMur));
 
         for (int i = 0; i < this.hauteur; i++) {
             for (int j = 0; j < this.largeur; j++) {
-                /* If si on veut mettre des bordures dans le lab 
-                if((i == 0 || j == 0 || i==this.hauteur -1 || j==this.largeur -1)&& !this.getCell(i,j).isExit()){
-                    this.getCell(i,j).setWall(true);
-                }*/
+                /*
+                 * If si on veut mettre des bordures dans le lab
+                 * if((i == 0 || j == 0 || i==this.hauteur -1 || j==this.largeur -1)&&
+                 * !this.getCell(i,j).isExit()){
+                 * this.getCell(i,j).setWall(true);
+                 * }
+                 */
                 if (this.getCell(i, j).getType() == CellType.VIDE) {
-                   this.getCell(i,j).setPath(true);
+                    this.getCell(i, j).setPath(true);
                 }
             }
         }
