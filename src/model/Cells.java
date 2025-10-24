@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Iterator;
+
 public class Cells {
     public int x;
     public int y;

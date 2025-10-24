@@ -40,13 +40,13 @@ public class ModeHistoire {
 
             // Labyrinthe labyrinthe = new Labyrinthe(grille);
 
-            int[] entry = { 1, 1 };
+            int[] entry = { 0, 0 };
             int[] exit = { 3, 3 };
             int[][] walls = {
                     { 0, 2 }, { 1, 2 }, { 2, 2 }, { 4, 0 }, { 4, 1 }, { 4, 2 }, { 4, 3 }, { 4, 4 },
                     { 0, 3 }, { 0, 4 }, { 1, 4 }, { 2, 4 }, { 3, 4 }
             };
-            Labyrinthe labyrinthe = new Labyrinthe(HAUTEUR, LARGEUR, WALL_DENSITY, entry, exit, walls);
+            Labyrinthe labyrinthe = new Labyrinthe(HAUTEUR, LARGEUR, WALL_DENSITY, entry, exit);
             GameController controller = new GameController(labyrinthe);
             controller.demarerPartie();
             primaryStage.setScene(Niveau1.getScene(primaryStage, scene, labyrinthe, controller));

@@ -37,7 +37,7 @@ public class Labyrinthe {
     }
 
     public Labyrinthe(int l, int h, double pMur, int[] entry, int[] exit, int[][] walls) {
-        this(l, h, pMur);
+        this(l, h, pMur, entry, exit);
         for (int[] wall : walls) {
             this.getCell(wall[0], wall[1]).setWall(true);
         }
@@ -127,16 +127,29 @@ public class Labyrinthe {
 
     // Génére le labyrinthe
     public void generate() {
-
-        joueurX = rand.nextInt(hauteur);
-        joueurY = rand.nextInt(largeur);
-        labyrinthe[joueurX][joueurY] = new Cells(joueurX, joueurY);
-        labyrinthe[joueurX][joueurY].setJoueur(true);
-
-        int[] sortie = chooseExit(joueurX, joueurY);
-        labyrinthe[sortie[0]][sortie[1]] = new Cells(joueurX, joueurY);
-        System.out.println("Sortie choisie en : " + sortie[0] + " " + sortie[1]);
-        labyrinthe[sortie[0]][sortie[1]].setExit(true);
+        if (!hasPlayer()) {
+            joueurX = rand.nextInt(hauteur);
+            joueurY = rand.nextInt(largeur);
+            labyrinthe[joueurX][joueurY] = new Cells(joueurX, joueurY);
+            labyrinthe[joueurX][joueurY].setJoueur(true);
+        }
+        int[] sortie = new int[2];
+        if (!hasExit()) {
+            sortie = chooseExit(joueurX, joueurY);
+            labyrinthe[sortie[0]][sortie[1]] = new Cells(joueurX, joueurY);
+            System.out.println("Sortie choisie en : " + sortie[0] + " " + sortie[1]);
+            labyrinthe[sortie[0]][sortie[1]].setExit(true);
+        } else {
+            // get sortie position
+            for (int i = 0; i < hauteur; i++) {
+                for (int j = 0; j < largeur; j++) {
+                    if (labyrinthe[i][j].isExit()) {
+                        sortie[0] = i;
+                        sortie[1] = j;
+                    }
+                }
+            }
+        }
         System.out.println(
                 "Is exit ? in  " + sortie[0] + " " + sortie[1] + " : " + labyrinthe[sortie[0]][sortie[1]].isExit());
 
@@ -305,5 +318,27 @@ public class Labyrinthe {
 
     public Cells getCell(int x, int y) {
         return labyrinthe[x][y];
+    }
+
+    public boolean hasPlayer() {
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                if (labyrinthe[i][j].isJoueur()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean hasExit() {
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                if (labyrinthe[i][j].isExit()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
