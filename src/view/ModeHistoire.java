@@ -91,7 +91,7 @@ public class ModeHistoire {
         return new Scene(vbox, 1920, 1000);
     }
 
-    private static Scene createProfileChargerScene(Stage primaryStage, Scene menuScene) {
+    private static Scene chargerProfileScene(Stage primaryStage, Scene menuScene) {
 
         Label titreLabel = new Label("Entrez votre nom de profil");
         TextField nameField = new TextField();

@@ -51,6 +51,9 @@ public class Player {
         return niveauActuelle;
     }
 
+    public String toCSV(){
+        return this.nom + ";" + this.score + ";" + this.etapeActuelle + ";" + this.niveauActuelle;
+    }
 
 
     

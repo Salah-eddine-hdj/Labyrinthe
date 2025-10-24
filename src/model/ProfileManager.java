@@ -62,7 +62,4 @@ public class ProfileManager {
         return joueurs.containsKey(nom.toLowerCase());
     }
 
-    public String toCSV(){
-        return nom + ";" + score + ";" + etapeActuelle + ";" + niveauActuelle;
-    }
 }
