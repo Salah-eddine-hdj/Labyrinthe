@@ -67,9 +67,11 @@ public class ModeHistoire {
     }
 
     private static Scene createProfileCreationScene(Stage primaryStage, Scene menuScene) {
-        Label titreLabel = new Label("Création de Profil");
-        TextField nameField = new TextField();
-        nameField.setPromptText("Entrez votre nom");
+    Label titreLabel = new Label("Création de Profil");
+    TextField nameField = new TextField();
+    nameField.setPromptText("Entrez votre nom");
+    nameField.setPrefWidth(300);
+    nameField.setMaxWidth(300);
         Button confirmerBtn = new Button("Confirmer");
         Button retourBtn = new Button("Retour");
 
@@ -89,6 +91,30 @@ public class ModeHistoire {
         return new Scene(vbox, 1920, 1000);
     }
 
+    private static Scene createProfileChargerScene(Stage primaryStage, Scene menuScene) {
+
+        Label titreLabel = new Label("Entrez votre nom de profil");
+        TextField nameField = new TextField();
+        // Limiter la largeur du TextField pour qu'il ne prenne pas toute la largeur de l'écran
+        nameField.setPrefWidth(300);
+        nameField.setMaxWidth(300);
+        Button confirmerBtn = new Button("Confirmer");
+        Button retourBtn = new Button("Retour");
+
+        VBox vbox = new VBox(20, titreLabel, nameField, confirmerBtn, retourBtn);
+        vbox.setAlignment(Pos.CENTER);
+        confirmerBtn.setOnAction(e -> {
+            if (!nameField.getText().trim().isEmpty()) {
+                Player newPlayer = new Player(nameField.getText()); /*Faire en sorte par la quite de charger le profl plutot que de faire un new Player */
+                primaryStage.setScene(createProgressionScene(primaryStage, menuScene));
+            }
+        });
+
+        retourBtn.setOnAction(e -> primaryStage.setScene(getScene(primaryStage, menuScene)));
+        
+        return new Scene(vbox, 1920, 1000);
+    }
+
     public static Scene getScene(Stage primaryStage, Scene menuScene) {
         Label titreLabel = new Label("Mode Histoire");
         
@@ -104,7 +130,7 @@ public class ModeHistoire {
 
         chargerBtn.setOnAction(e -> {
             // Pour l'instant rien de concret juste le menu
-            primaryStage.setScene(createProgressionScene(primaryStage, menuScene));
+            primaryStage.setScene(createProfileChargerScene(primaryStage, menuScene));
         });
         
         creerBtn.setOnAction(e -> {
