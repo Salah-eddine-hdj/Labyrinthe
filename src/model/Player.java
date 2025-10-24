@@ -22,7 +22,7 @@ public class Player {
     }
 
     public Player(String nom){
-        this.nom = nom;
+        this.nom = nom.trim();
         this.score = 0;
         this.etapeActuelle = 1;
         this.niveauActuelle = "FACILE";
@@ -37,16 +37,20 @@ public class Player {
     }
 
     public void setScore(int score){
+        if(score < 0){
+            throw new IllegalArgumentException("Le score ne peut pas être négatif.");
+        }
         this.score = score;
     }
 
-    public void getEtapeActuelle(){
+    public int getEtapeActuelle(){
         return etapeActuelle;
     }
 
-    public void getNiveauActuelle(){
+    public String getNiveauActuelle(){
         return niveauActuelle;
     }
+
 
 
     
