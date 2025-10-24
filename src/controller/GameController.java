@@ -51,6 +51,13 @@ public class GameController {
         labyrinthe.generate();
     }
 
+
+    public void gererVictoireHistoire() {
+        if (this.modeHistoire && this.primaryStage != null) {
+            GestionnaireHistoire.passerAuNiveauSuivant(this.primaryStage, this.menuScene);
+        }
+    }
+
     public void gererSortie(Labyrinthe lab) {
         // Pq pas mettre une nouvelle vbox qui affiche "VICOIRE PROCHAIN LABYRINTHE"
         /* On prend les memes parametres que l'ancien lab */
