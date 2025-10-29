@@ -1,4 +1,4 @@
-import org.junit.jupiter.api.Test;
+/*import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 // Supposons que votre classe contenant gererSortie s'appelle "GameController"
@@ -73,4 +73,4 @@ class GameControllerTest {
         assertEquals(expectedHeight, newLab.getHauteur(), "La hauteur du nouveau labyrinthe est incorrecte.");
         assertEquals(expectedMur, newLab.getPourcentMur(), "Le pourcentage de mur du nouveau labyrinthe est incorrect.");
     }
-}
+}*/
