@@ -362,4 +362,24 @@ public class Labyrinthe {
         // then get cell to set joueur
         this.getCell(x, y).setJoueur(true);
     }
+
+
+    private List<Cellule> voisins(int ligne, int colonne) {
+        List<Cellule> v = new ArrayList<>();
+        if (ligne > 0){ 
+            v.add(new Cellule(ligne - 1, colonne));
+        }
+        if (ligne < this.hauteur - 1){
+            v.add(new Cellule(ligne + 1, colonne));
+        }
+        if (colonne > 0){
+            v.add(new Cellule(ligne, colonne - 1));
+        }
+        if (colonne < this.largeur - 1){
+            v.add(new Cellule(ligne, colonne + 1));
+        }
+        return v;
+    }
+
+    
 }
