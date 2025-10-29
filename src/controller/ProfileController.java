@@ -1,4 +1,5 @@
-/*package controller;
+/*
+package controller;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -8,10 +9,10 @@ import view.ModeHistoire;
 
 public class ProfileController {
 
-    private final ProfileManager profileManager;
-    private final Stage primaryStage;
-    private final Scene menuScene;
-    private Player player;
+    private ProfileManager profileManager;
+    private Stage primaryStage;
+    private Scene menuScene;
+    private Player currentPlayer; 
 
     public ProfileController(Stage primaryStage, Scene menuScene) {
         this.profileManager = new ProfileManager();
@@ -21,11 +22,12 @@ public class ProfileController {
 
     public void handleCreateProfile(String nom) {
         if (nom == null || nom.trim().isEmpty() || profileManager.playerExists(nom)) {
-            return;
+            return; 
         }
-        this.player = new Player(nom);
-        profileManager.savePlayerProgress(this.player);
-        showProgressionScene();
+        // Utilise le constructeur à 1 argument
+        this.currentPlayer = new Player(nom); 
+        profileManager.savePlayerProgress(this.currentPlayer);
+        showProgressionScene(); 
     }
 
     public void handleLoadProfile(String nom) {
@@ -34,14 +36,18 @@ public class ProfileController {
         }
         Player loadedPlayer = profileManager.getPlayer(nom);
         if (loadedPlayer != null) {
-            // le joueur existe : on le stocke et on continue
-            this.player = loadedPlayer;
+            this.currentPlayer = loadedPlayer; 
             showProgressionScene();
         }
     }
 
     private void showProgressionScene() {
-        Scene progressionScene = ModeHistoire.createProgressionScene(primaryStage, menuScene, this.player);
+        Scene progressionScene = ModeHistoire.createProgressionScene(
+            primaryStage, 
+            menuScene, 
+            this.currentPlayer,
+            this.profileManager 
+        );
         primaryStage.setScene(progressionScene);
     }
 }
