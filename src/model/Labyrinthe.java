@@ -381,5 +381,22 @@ public class Labyrinthe {
         return v;
     }
 
+    private void enleverMur(int l1, int c1, int l2, int c2){
+        if (l1 == l2) {
+            if (c1 < c2) {
+                murVerticaux[c2][l1] = false;
+            }else{ 
+                murVerticaux[c1][l1] = false;
+            }
+        } else if (c1 == c2) {
+            if (l1 < l2){
+                murHorizontaux[c1][l2] = false;
+            }
+            else {
+                murHorizontaux[c1][l1] = false;
+            }
+        }
+    }
+
     
 }
