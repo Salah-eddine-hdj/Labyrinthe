@@ -129,6 +129,7 @@ public class ModeHistoire {
         vbox.setAlignment(Pos.CENTER);
 
         chargerBtn.setOnAction(e -> {
+            /*penser a changer par la suite pour entrer en accord avec les fonctions pour gerer et controller sauvegarde*/
             // Pour l'instant rien de concret juste le menu
            // primaryStage.setScene(createProfileChargerScene(primaryStage, menuScene));
         });
