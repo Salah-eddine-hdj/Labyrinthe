@@ -59,4 +59,16 @@ public class GestionnaireHistoire {
             default -> "FACILE";
         };
     }
+
+        private static Scene creerEcranTransition(Stage primaryStage, String message) {
+            Label label = new Label(message);
+            label.setStyle("-fx-font-size: 28pt; -fx-text-fill: black;");
+            
+            VBox root = new VBox(50, label);
+            root.setAlignment(Pos.CENTER);
+            root.setStyle("-fx-background-color: #f5f5dc;");
+            
+            return new Scene(root, primaryStage.getWidth(), primaryStage.getHeight()); 
+        
+        }
 }

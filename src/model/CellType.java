@@ -13,6 +13,7 @@ public enum CellType {
         this.symbol = symbol;
     }
 
+    @Deprecated
     public char getSymbol() {
         return symbol;
     }

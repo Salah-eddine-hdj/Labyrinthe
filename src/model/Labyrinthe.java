@@ -362,4 +362,41 @@ public class Labyrinthe {
         // then get cell to set joueur
         this.getCell(x, y).setJoueur(true);
     }
+
+
+    private List<Cellule> voisins(int ligne, int colonne) {
+        List<Cellule> v = new ArrayList<>();
+        if (ligne > 0){ 
+            v.add(new Cellule(ligne - 1, colonne));
+        }
+        if (ligne < this.hauteur - 1){
+            v.add(new Cellule(ligne + 1, colonne));
+        }
+        if (colonne > 0){
+            v.add(new Cellule(ligne, colonne - 1));
+        }
+        if (colonne < this.largeur - 1){
+            v.add(new Cellule(ligne, colonne + 1));
+        }
+        return v;
+    }
+
+    private void enleverMur(int l1, int c1, int l2, int c2){
+        if (l1 == l2) {
+            if (c1 < c2) {
+                murVerticaux[c2][l1] = false;
+            }else{ 
+                murVerticaux[c1][l1] = false;
+            }
+        } else if (c1 == c2) {
+            if (l1 < l2){
+                murHorizontaux[c1][l2] = false;
+            }
+            else {
+                murHorizontaux[c1][l1] = false;
+            }
+        }
+    }
+
+    
 }
