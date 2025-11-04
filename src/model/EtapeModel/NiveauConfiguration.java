@@ -1,4 +1,4 @@
-package model;
+package model.EtapeModel;
 
 public class NiveauConfiguration {
 
@@ -29,5 +29,5 @@ public class NiveauConfiguration {
     public double getPourcentageMur() {
         return pourcentageMur;
     }
-    
+
 }

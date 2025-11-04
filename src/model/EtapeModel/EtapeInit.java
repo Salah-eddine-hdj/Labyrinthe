@@ -1,0 +1,21 @@
+package model.EtapeModel;
+
+import java.util.ArrayList;
+
+public class EtapeInit {
+    public static Etape createEtapeOne() {
+        ArrayList<NiveauConfiguration> configurations = new ArrayList<>();
+        configurations.add(new NiveauConfiguration("FACILE", 10, 10, 0.20));
+        configurations.add(new NiveauConfiguration("MOYEN", 10, 10, 0.30));
+        configurations.add(new NiveauConfiguration("DIFFICILE", 10, 10, 0.50));
+        return new Etape(configurations);
+    }
+
+    public static Etape createEtapeTwo() {
+        ArrayList<NiveauConfiguration> configurations = new ArrayList<>();
+        configurations.add(new NiveauConfiguration("FACILE", 15, 15, 0.25));
+        configurations.add(new NiveauConfiguration("MOYEN", 15, 15, 0.35));
+        configurations.add(new NiveauConfiguration("DIFFICILE", 15, 15, 0.55));
+        return new Etape(configurations);
+    }
+}

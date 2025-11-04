@@ -1,11 +1,8 @@
 package controller;
 
-import java.util.*;
 import view.ModeHistoire;
 import view.ModeLibre;
 import view.Options;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 public class MenuController {

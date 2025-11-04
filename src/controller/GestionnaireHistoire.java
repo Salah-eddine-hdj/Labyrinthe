@@ -1,74 +1,62 @@
 
-
 package controller;
 
 import javafx.stage.Stage;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+
 import javafx.scene.Scene;
-import model.Etape1;
 import model.Labyrinthe;
-import model.NiveauConfiguration;
-import view.Niveau1; 
-import model.Etape2;
+import model.EtapeModel.NiveauConfiguration;
+import view.Niveau1;
+
+import model.EtapeModel.History;
 
 public class GestionnaireHistoire {
+    public GameController gameController;
+    private int niveauActuel = 0;
 
-    public static String niveauActuel = "FACILE"; 
-    
-    public static int etapeActuelle = 1; 
-    
-    private static final Etape1 USINE_ETAPE_1 = new Etape1(); 
-    private static final Etape2 USINE_ETAPE_2 = new Etape2(); 
-    
-   
-    public static void passerAuNiveauSuivant(Stage primaryStage, Scene menuScene) {
-        
-        String prochainNiveau = getProchainNiveau(niveauActuel);
-        
-        if (prochainNiveau.equals("FIN_ETAPE_1")) {
+    public static int etapeActuelle = 0;
 
+    public History history = new History();
 
-            if (etapeActuelle == 1) {
-                etapeActuelle = 2; 
-                niveauActuel = "FACILE"; 
-                } else if (etapeActuelle == 2) {
-                    primaryStage.setScene(menuScene); 
-                    return;
-            }
-            
-        }else {
-            niveauActuel = prochainNiveau;
-        }
+    public GestionnaireHistoire(int niveauDepart) {
+        this.niveauActuel = niveauDepart;
+    }
 
-        
-        NiveauConfiguration config ;
+    public void passerAuNiveauSuivant(Stage primaryStage, Scene menuScene, GameController currentController) {
+        this.history.nextLevel();
 
-        if (etapeActuelle == 1) {
-            config = USINE_ETAPE_1.getConfig(niveauActuel);
-        } else if (etapeActuelle == 2) {
-             config = USINE_ETAPE_2.getConfig(niveauActuel);
-        } else {
-            //Etape3;
+        // back to menu
+        if (this.history.isFinished()) {
+            primaryStage.setScene(menuScene);
+            // Reset de l histoire
+            // this.history = new History();
+            this.niveauActuel = 0;
             return;
         }
 
-        Labyrinthe nouveauLabyrinthe = new Labyrinthe(
-            config.getLargeur(), 
-            config.getHauteur(), 
-            config.getPourcentageMur()
-        );
-        
-        GameController nouveauController = new GameController(nouveauLabyrinthe, primaryStage, menuScene, true);
-        nouveauController.demarerPartie();
+        this.niveauActuel = this.history.getCurrentLevel();
 
-        primaryStage.setScene(Niveau1.getScene(primaryStage, menuScene, nouveauLabyrinthe, nouveauController));
+        NiveauConfiguration nextLevel = this.history.getCurrentLevelConfig();
+        Labyrinthe nouveauLabyrinthe = new Labyrinthe(
+                nextLevel.getLargeur(),
+                nextLevel.getHauteur(),
+                nextLevel.getPourcentageMur());
+
+        currentController.setLabyrinthe(nouveauLabyrinthe);
+        currentController.demarerPartie();
+
+        primaryStage.setScene(Niveau1.getScene(primaryStage, menuScene, nouveauLabyrinthe, currentController));
     }
 
-    private static String getProchainNiveau(String actuel) {
-        return switch (actuel) {
-            case "FACILE" -> "MOYEN";
-            case "MOYEN" -> "DIFFICILE";
-            case "DIFFICILE" -> "FIN_ETAPE_1";
-            default -> "FACILE"; 
+    public String getNiveauActuelName() {
+        return switch (this.niveauActuel) {
+            case 0 -> "FACILE";
+            case 1 -> "MOYEN";
+            case 2 -> "DIFFICILE";
+            default -> "FACILE";
         };
     }
 }

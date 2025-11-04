@@ -42,8 +42,8 @@ public class ModeLibre {
                 }
 
                 Labyrinthe labyrinthe = new Labyrinthe(largeur, hauteur, pourcentMur / 100.0);
-
-                GameController controller = new GameController(labyrinthe);
+                // init le controller avec le labyrinthe
+                GameController controller = new GameController(labyrinthe, 0);
 
                 controller.demarerPartie();
 

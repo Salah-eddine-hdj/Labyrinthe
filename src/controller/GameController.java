@@ -1,14 +1,10 @@
 package controller;
 
-import java.security.Key;
-import java.util.*;
-
-import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import model.*;
-import view.*;
+
 import javafx.scene.Scene;
 import view.LabyrintheObservateur;
 
@@ -20,19 +16,27 @@ public class GameController {
     private boolean modeHistoire;
     private Stage primaryStage;
     private Scene menuScene;
+    public GestionnaireHistoire gestionnaireHistoire;
 
-    public GameController(Labyrinthe labyrinthe) {
+    public GameController(Labyrinthe labyrinthe, int niveauDepart) {
+        this.gestionnaireHistoire = new GestionnaireHistoire(niveauDepart);
         this.labyrinthe = labyrinthe;
         this.modeHistoire = false;
         this.primaryStage = null;
         this.menuScene = null;
     }
 
-    public GameController(Labyrinthe labyrinthe, Stage primaryStage, Scene menuScene, boolean modeHistoire) {
+    public GameController(Labyrinthe labyrinthe, Stage primaryStage, Scene menuScene, boolean modeHistoire,
+            int niveauDepart) {
+        this.gestionnaireHistoire = new GestionnaireHistoire(niveauDepart);
         this.labyrinthe = labyrinthe;
         this.primaryStage = primaryStage;
         this.menuScene = menuScene;
         this.modeHistoire = modeHistoire;
+    }
+
+    public void setLabyrinthe(Labyrinthe labyrinthe) {
+        this.labyrinthe = labyrinthe;
     }
 
     public void setView(LabyrintheObservateur view) {
@@ -53,18 +57,17 @@ public class GameController {
     }
 
     public void gererVictoireHistoire() {
-        if (this.modeHistoire && this.primaryStage != null) {
-            GestionnaireHistoire.passerAuNiveauSuivant(this.primaryStage, this.menuScene);
+        if (this.modeHistoire && this.primaryStage != null && this.gestionnaireHistoire != null) {
+            // Passe au niveau suivant
+            gestionnaireHistoire.passerAuNiveauSuivant(this.primaryStage, this.menuScene, this);
         }
     }
 
     public void gererSortie(Labyrinthe lab) {
-        // Pq pas mettre une nouvelle vbox qui affiche "VICOIRE PROCHAIN LABYRINTHE"
-        /* On prend les memes parametres que l'ancien lab */
+
         Labyrinthe nouveauLab = new Labyrinthe((int) (lab.getLargeur() * SIZE_INCREMENT),
                 (int) (lab.getHauteur() * SIZE_INCREMENT),
-                (lab.getPourcentMur() * MUR_DENSITY_INCREMENT));/* Difficulter qui augmente */
-        /* penser a gerer lorsque le lab est plus gros que l'écran */
+                (lab.getPourcentMur() * MUR_DENSITY_INCREMENT));
         nouveauLab.generate();
         if (view != null) {
             lab.supprimerObservateur(view);
@@ -106,7 +109,7 @@ public class GameController {
             throw new IllegalArgumentException("Direction de déplacement non valide : " + direction);
         }
 
-        //responsabilité du modèle de vérifier les limites
+        // responsabilité du modèle de vérifier les limites
         if (nx < 0 || ny < 0 || nx >= labyrinthe.getHauteur() || ny >= labyrinthe.getLargeur())
             return;
 
@@ -115,9 +118,9 @@ public class GameController {
         System.out
                 .println("Tentative de déplacement vers : (" + nx + ", " + ny + "). Accessible : " + cible.canAccess()); // test
                                                                                                                          // de
-                
-        //responsabilité du modèle de vérifier 
-                                                                                                         // débug;
+
+        // responsabilité du modèle de vérifier
+        // débug;
         if (cible.canAccess()) {
 
             labyrinthe.getCell(joueurX, joueurY).setJoueur(false);
@@ -148,10 +151,10 @@ public class GameController {
 
         switch (event.getCode()) {
             case Z -> direction = KeyCode.UP;
-            case  S -> direction = KeyCode.DOWN;
-            case  Q -> direction = KeyCode.LEFT;
-            case  D -> direction = KeyCode.RIGHT;
-            case UP, DOWN, LEFT, RIGHT -> direction = event.getCode();  
+            case S -> direction = KeyCode.DOWN;
+            case Q -> direction = KeyCode.LEFT;
+            case D -> direction = KeyCode.RIGHT;
+            case UP, DOWN, LEFT, RIGHT -> direction = event.getCode();
             default -> {
                 return;
             }
