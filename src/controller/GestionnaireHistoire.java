@@ -12,6 +12,8 @@ import model.EtapeModel.NiveauConfiguration;
 import view.Niveau1;
 
 import model.EtapeModel.History;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 
 public class GestionnaireHistoire {
     public GameController gameController;
@@ -60,15 +62,16 @@ public class GestionnaireHistoire {
         };
     }
 
-        private static Scene creerEcranTransition(Stage primaryStage, String message) {
-            Label label = new Label(message);
-            label.setStyle("-fx-font-size: 28pt; -fx-text-fill: black;");
-            
-            VBox root = new VBox(50, label);
-            root.setAlignment(Pos.CENTER);
-            root.setStyle("-fx-background-color: #f5f5dc;");
-            
-            return new Scene(root, primaryStage.getWidth(), primaryStage.getHeight()); 
-        
-        }
+    private static Scene creerEcranTransition(Stage primaryStage, String message) {
+        Label label = new Label(message);
+        label.setStyle("-fx-font-size: 28pt; -fx-text-fill: black;");
+
+        VBox root = new VBox(50, label);
+        // Pos.center jsp ca viens d'ou
+        // root.setAlignment(Pos.CENTER);
+        root.setStyle("-fx-background-color: #f5f5dc;");
+
+        return new Scene(root, primaryStage.getWidth(), primaryStage.getHeight());
+
+    }
 }
