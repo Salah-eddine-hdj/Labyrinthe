@@ -50,5 +50,17 @@ public class ProfileController {
         );
         primaryStage.setScene(progressionScene);
     }
+
+    public void handleDeleteProfile(String nom){
+        if (nom == null || nom.trim().isEmpty()) {
+            return;
+        }
+        if (profileManager.playerExists(nom)) {
+            profileManager.deletePlayer(nom);
+            System.out.println("Profil supprimé : " + nom);
+        }else{
+        System.out.println("Rien avec ce nom : " + nom);
+    }
+}
 }
 */
