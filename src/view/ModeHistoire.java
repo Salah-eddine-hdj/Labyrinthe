@@ -106,4 +106,6 @@ public class ModeHistoire {
 
         return new Scene(vbox, 1920, 1000);
     }
+
+    
 }
