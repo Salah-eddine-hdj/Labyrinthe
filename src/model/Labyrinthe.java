@@ -362,7 +362,7 @@ public class Labyrinthe {
         // then get cell to set joueur
         this.getCell(x, y).setJoueur(true);
     }
-
+    /* 
     private List<Cells> voisins(int ligne, int colonne) {
         List<Cells> v = new ArrayList<>();
         if (ligne > 0) {
@@ -381,19 +381,17 @@ public class Labyrinthe {
     }
 
     private void enleverMur(int l1, int c1, int l2, int c2) {
-        // if (l1 == l2) {
-        // if (c1 < c2) {
-        // murVerticaux[c2][l1] = false;
-        // } else {
-        // murVerticaux[c1][l1] = false;
-        // }
-        // } else if (c1 == c2) {
-        // if (l1 < l2) {
-        // murHorizontaux[c1][l2] = false;
-        // } else {
-        // murHorizontaux[c1][l1] = false;
-        // }
-        // }
+          if (l1 == l2) {
+            
+                 murVerticaux[Math.min(c1,c2)][l1] = false;
+             
+        }
+        else if (c1 == c2) {
+            
+                 murHorizontaux[Math.min(l1,l2)][c1] = false;
+                
+            
     }
+                 */
 
 }
