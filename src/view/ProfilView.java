@@ -61,4 +61,33 @@ public class ProfilView {/*
         return new Scene(vbox, 1920, 1000);
     }
     */
+   /*
+    public static Scene getScene(Stage primaryStage, Scene menuScene) {
+        Label titreLabel = new Label("Mode Histoire");
+        
+        Button chargerBtn = new Button("Charger Profil");
+        Button creerBtn = new Button("Créer Profil");
+        Button retourBtn = new Button("Retour au menu");
+
+        HBox boutonBox = new HBox(15, chargerBtn, creerBtn);
+        VBox vbox = new VBox(30, titreLabel, boutonBox, retourBtn);
+        
+        boutonBox.setAlignment(Pos.CENTER);
+        vbox.setAlignment(Pos.CENTER);
+
+        chargerBtn.setOnAction(e -> {
+            // Pour l'instant rien de concret juste le menu
+           // primaryStage.setScene(createProfileChargerScene(primaryStage, menuScene));
+        });
+        
+        creerBtn.setOnAction(e -> {
+            primaryStage.setScene(createProfileCreationScene(primaryStage, menuScene));
+        });
+        
+        
+        retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));
+        
+        return new Scene(vbox, 1920, 1000);
+    }
+*/
 }
