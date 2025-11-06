@@ -19,6 +19,14 @@ public class ProfileController {
         this.primaryStage = primaryStage;
         this.menuScene = menuScene;
     }
+        
+    public boolean isEmpty(String name){
+        if(name.equals("")){
+            return true;    
+        }
+        return false;
+    }
+
 
     public void handleCreateProfile(String nom) {
         if (nom == null || nom.trim().isEmpty() || profileManager.playerExists(nom)) {
@@ -51,6 +59,7 @@ public class ProfileController {
         primaryStage.setScene(progressionScene);
     }
 
+
     public void handleDeleteProfile(String nom){
         if (nom == null || nom.trim().isEmpty()) {
             return;
@@ -59,8 +68,8 @@ public class ProfileController {
             profileManager.deletePlayer(nom);
             System.out.println("Profil supprimé : " + nom);
         }else{
-        System.out.println("Rien avec ce nom : " + nom);
+            System.out.println("Rien avec ce nom : " + nom);
+        }
     }
-}
 }
 */
