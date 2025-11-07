@@ -21,8 +21,8 @@ public class NiveauLibre implements LabyrintheObservateur {
     private GridPane grid;
     private Stage stage;
     private Scene menuScene;
-    private final static int SCREEN_WIDTH = 1080;
-    private final static int SCREEN_HEIGHT = 720;
+    private final static int SCREEN_WIDTH = 1920;
+    private final static int SCREEN_HEIGHT = 1080;
 
     // Méthode Statique de Factory (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {

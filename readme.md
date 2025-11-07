@@ -6,8 +6,7 @@ Isshak Abdelali :
 Illies Arkou : 
 Salah-Eddine Houaidji : 
 Anthony Cardoso Moreira : 
-Alban Sonneville : 
-
+Alban Sonneville :
 
 ## Lancement du programme :
 

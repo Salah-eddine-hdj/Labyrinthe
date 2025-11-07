@@ -18,4 +18,12 @@ public class EtapeInit {
         configurations.add(new NiveauConfiguration("DIFFICILE", 15, 15, 0.55));
         return new Etape(configurations);
     }
+
+    public static Etape createEtapeThree() {
+        ArrayList<NiveauConfiguration> configurations = new ArrayList<>();
+        configurations.add(new NiveauConfiguration("FACILE", 20, 20, 0.30));
+        configurations.add(new NiveauConfiguration("MOYEN", 20, 20, 0.40));
+        configurations.add(new NiveauConfiguration("DIFFICILE", 20, 20, 0.60));
+        return new Etape(configurations);
+    }
 }

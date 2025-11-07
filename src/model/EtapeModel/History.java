@@ -10,6 +10,7 @@ public class History {
     public History() {
         Etapes.add(EtapeInit.createEtapeOne());
         Etapes.add(EtapeInit.createEtapeTwo());
+        Etapes.add(EtapeInit.createEtapeThree());
     }
 
     public void nextLevel() {
