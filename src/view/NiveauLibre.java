@@ -7,6 +7,9 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import javafx.scene.control.CheckBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -29,6 +32,15 @@ public class NiveauLibre implements LabyrintheObservateur {
     private final static int SCREEN_WIDTH = 1920;
     private final static int SCREEN_HEIGHT = 1080;
 
+    private boolean fondFonceActive = false;
+
+    final Image joueurImg = new Image(getClass().getResource("/ressources/R2D2.png").toExternalForm());
+    final Image sortieImg = new Image(getClass().getResource("/ressources/yoda.png").toExternalForm());
+    final Image videImg = new Image(getClass().getResource("/ressources/fond.png").toExternalForm());
+    final Image murImg = new Image(getClass().getResource("/ressources/TIE_Fighter.png").toExternalForm());
+    final Image murImg2 = new Image(getClass().getResource("/ressources/etoile_noire.png").toExternalForm());
+    final Image murImg3 = new Image(getClass().getResource("/ressources/faucon_millenium.png").toExternalForm());
+
     // Méthode Statique de Factory (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {
         NiveauLibre niveauLibre = new NiveauLibre(primaryStage, previousScene, lab, ctrl);
@@ -50,9 +62,22 @@ public class NiveauLibre implements LabyrintheObservateur {
     // Méthode pour créer et configurer la scène
     public Scene createScene() {
         VBox vBox = new VBox(20);
+        HBox hBox = new HBox(20);
         this.grid = new GridPane();
+        grid.setAlignment(javafx.geometry.Pos.CENTER);
 
         update(labyrinthe);
+
+        CheckBox checkboxFond = new CheckBox("Mode daltonien");
+        checkboxFond.selectedProperty().addListener((obs, oldValue, newValue) -> {
+            fondFonceActive = newValue; // Met à jour l'état du mode daltonien
+            if (newValue) {
+                grid.setStyle("-fx-background-color: #1a1a1a;");
+            } else {
+                grid.setStyle("-fx-background-color: white;");
+            }
+        });
+
 
         Button retourBtn = new Button("Retour");
         retourBtn.setOnAction(e -> {
@@ -60,7 +85,9 @@ public class NiveauLibre implements LabyrintheObservateur {
             stage.setScene(menuScene);
         });
 
-        vBox.getChildren().addAll(grid, retourBtn);
+        hBox.setAlignment(javafx.geometry.Pos.CENTER);
+        hBox.getChildren().addAll(checkboxFond, retourBtn);
+        vBox.getChildren().addAll(grid, hBox);
 
         Scene scene = new Scene(vBox, SCREEN_WIDTH, SCREEN_HEIGHT);
 
@@ -72,12 +99,6 @@ public class NiveauLibre implements LabyrintheObservateur {
     @Override
     public void update(Labyrinthe lab) {
         grid.getChildren().clear();
-
-        final Image joueurImg = new Image(getClass().getResource("/ressources/R2D2.png").toExternalForm());
-        final Image sortieImg = new Image(getClass().getResource("/ressources/yoda.png").toExternalForm());
-        final Image videImg = new Image(getClass().getResource("/ressources/fond.png").toExternalForm());
-        final Image murImg = new Image(getClass().getResource("/ressources/TIE_Fighter.png").toExternalForm());
-        final Image murImg2 = new Image(getClass().getResource("/ressources/etoile_noire.png").toExternalForm());
 
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
@@ -100,7 +121,24 @@ public class NiveauLibre implements LabyrintheObservateur {
                 ImageView imgView = null;
 
                 switch (c.getType()) {
-                    case JOUEUR -> imgView = new ImageView(joueurImg);
+                    case JOUEUR -> {
+                        StackPane joueurCell = new StackPane();
+                        joueurCell.setPrefSize(cellSize, cellSize);
+
+                        if (fondFonceActive) {
+                            Rectangle fondRouge = new Rectangle(cellSize, cellSize);
+                            fondRouge.setFill(Color.BLUE);
+                            joueurCell.getChildren().add(fondRouge);
+                        }
+
+                        ImageView joueurView = new ImageView(joueurImg);
+                        joueurView.setFitWidth(cellSize);
+                        joueurView.setFitHeight(cellSize);
+                        joueurCell.getChildren().add(joueurView);
+
+                        grid.add(joueurCell, j, i);
+                        casesMarquees[i][j] = true;
+                    }
                     case MUR -> {
                         // Condition pour afficher l'etoile noire (2x2 murs)
                         if(i + 1 < hauteur && j + 1 < largeur &&
@@ -110,15 +148,45 @@ public class NiveauLibre implements LabyrintheObservateur {
                         lab.getCell(i + 1, j + 1).getType() == CellType.MUR &&
                         !casesMarquees[i][j] && !casesMarquees[i + 1][j] && !casesMarquees[i][j + 1] && !casesMarquees[i + 1][j + 1]) {
                             
-                            ImageView etoileView = new ImageView(murImg2);
-                            etoileView.setFitWidth(cellSize * 2);
-                            etoileView.setFitHeight(cellSize * 2);
-                            grid.add(etoileView, j, i, 2, 2);
+                            // Condition pour afficher le faucon millenium (2x3 murs)
+                            if( i + 2 < hauteur && j + 1 < largeur &&
+                            lab.getCell(i + 2, j).getType() == CellType.MUR &&
+                            lab.getCell(i + 2, j + 1).getType() == CellType.MUR &&
+                            !casesMarquees[i + 2][j] && !casesMarquees[i + 2][j + 1]){
+                                ImageView fauconView = new ImageView(murImg3);
+                                fauconView.setFitWidth(cellSize * 2);
+                                fauconView.setFitHeight(cellSize * 3);
+                                grid.add(fauconView, j, i, 2, 3);
+                                casesMarquees[i + 2][j] = casesMarquees[i + 2][j + 1] = true;
+                            }
+                            else {
+                                ImageView etoileView = new ImageView(murImg2);
+                                etoileView.setFitWidth(cellSize * 2);
+                                etoileView.setFitHeight(cellSize * 2);
+                                grid.add(etoileView, j, i, 2, 2);
+                            }
                             casesMarquees[i][j] = casesMarquees[i + 1][j] = casesMarquees[i][j + 1] = casesMarquees[i + 1][j + 1] = true;
                         }
                     else imgView = new ImageView(murImg);
                     }
-                    case SORTIE -> imgView = new ImageView(sortieImg);
+                    case SORTIE -> {
+                        StackPane sortieCell = new StackPane();
+                        sortieCell.setPrefSize(cellSize, cellSize);
+
+                        if (fondFonceActive) {
+                            Rectangle fondRouge = new Rectangle(cellSize, cellSize);
+                            fondRouge.setFill(Color.GREEN);
+                            sortieCell.getChildren().add(fondRouge);
+                        }
+
+                        ImageView joueurView = new ImageView(sortieImg);
+                        joueurView.setFitWidth(cellSize);
+                        joueurView.setFitHeight(cellSize);
+                        sortieCell.getChildren().add(joueurView);
+
+                        grid.add(sortieCell, j, i);
+                        casesMarquees[i][j] = true;
+                    }
                     case VIDE, CHEMIN -> imgView = new ImageView(videImg);
                     default -> {
                         Rectangle rect = new Rectangle(cellSize, cellSize);
@@ -127,7 +195,7 @@ public class NiveauLibre implements LabyrintheObservateur {
                     }
                 }
 
-                if (imgView != null) {
+                if (imgView != null && c.getType() != CellType.SORTIE) {
                     imgView.setFitWidth(cellSize);
                     imgView.setFitHeight(cellSize);
                     grid.add(imgView, j, i);
