@@ -13,6 +13,11 @@ import javafx.stage.Stage;
 import model.Cells;
 import model.Labyrinthe;
 import view.LabyrintheObservateur;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import model.CellType;
+import java.util.Random;
+import javafx.scene.paint.Color;
 
 public class NiveauLibre implements LabyrintheObservateur {
 
@@ -68,25 +73,47 @@ public class NiveauLibre implements LabyrintheObservateur {
     public void update(Labyrinthe lab) {
         grid.getChildren().clear();
 
+        final Image joueurImg = new Image(getClass().getResource("/ressources/R2D2.png").toExternalForm());
+        final Image sortieImg = new Image(getClass().getResource("/ressources/yoda.png").toExternalForm());
+        final Image videImg = new Image(getClass().getResource("/ressources/fond.png").toExternalForm());
+        final Image murImg = new Image(getClass().getResource("/ressources/TIE_Fighter.png").toExternalForm());
+
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
         int cellHeight = (SCREEN_HEIGHT - (hauteur * 5)) / hauteur;
         int cellWidth = (SCREEN_WIDTH - (largeur * 5)) / largeur;
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                Rectangle rect = new Rectangle(cellWidth, cellHeight);
                 Cells c = lab.getCell(i, j);
 
-                switch (c.getType()) {
-                    case JOUEUR -> rect.setFill(Color.BLUE);
-                    case SORTIE -> rect.setFill(Color.GREEN);
-                    case CHEMIN -> rect.setFill(Color.LIGHTGRAY);
-                    case MUR -> rect.setFill(Color.BLACK);
-                    case VIDE -> rect.setFill(Color.LIGHTGRAY);
-                    default -> rect.setFill(Color.LIGHTGRAY);
+                if (c.getType() == CellType.JOUEUR) {
+                    ImageView joueurView = new ImageView(joueurImg);
+                    joueurView.setFitWidth(40);
+                    joueurView.setFitHeight(40);
+                    grid.add(joueurView, j, i);
                 }
-
-                grid.add(rect, j, i);
+                else if (c.getType() == CellType.MUR) {
+                    ImageView murView = new ImageView(murImg);
+                    murView.setFitWidth(40);
+                    murView.setFitHeight(40);
+                    grid.add(murView, j, i);
+                }
+                else if (c.getType() == CellType.SORTIE) {
+                    ImageView sortieView = new ImageView(sortieImg);
+                    sortieView.setFitWidth(40);
+                    sortieView.setFitHeight(40);
+                    grid.add(sortieView, j, i);
+                }
+                else if (c.getType() == CellType.VIDE || c.getType() == CellType.CHEMIN) {
+                    ImageView videView = new ImageView(videImg);
+                    videView.setFitWidth(40);
+                    videView.setFitHeight(40);
+                    grid.add(videView, j, i);
+                } else {
+                    Rectangle rect = new Rectangle(40, 40);
+                    rect.setFill(Color.BLACK);
+                    grid.add(rect, j, i);
+                }
             }
         }
     }
