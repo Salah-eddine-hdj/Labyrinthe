@@ -77,6 +77,7 @@ public class NiveauLibre implements LabyrintheObservateur {
         final Image sortieImg = new Image(getClass().getResource("/ressources/yoda.png").toExternalForm());
         final Image videImg = new Image(getClass().getResource("/ressources/fond.png").toExternalForm());
         final Image murImg = new Image(getClass().getResource("/ressources/TIE_Fighter.png").toExternalForm());
+        final Image murImg2 = new Image(getClass().getResource("/ressources/etoile_noire.png").toExternalForm());
 
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
@@ -88,20 +89,38 @@ public class NiveauLibre implements LabyrintheObservateur {
         double cellHeight = availableHeight / hauteur;
         double cellSize = Math.min(cellWidth, cellHeight); // redimensionne les cases pour qu'elles soient carrées
 
+        boolean[][] casesMarquees = new boolean[hauteur][largeur]; // marque les cases déjà utilisées
 
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                Cells c = lab.getCell(i, j);
 
+                if (casesMarquees[i][j]) continue;
+
+                Cells c = lab.getCell(i, j);
                 ImageView imgView = null;
 
                 switch (c.getType()) {
                     case JOUEUR -> imgView = new ImageView(joueurImg);
-                    case MUR -> imgView = new ImageView(murImg);
+                    case MUR -> {
+                        // Condition pour afficher l'etoile noire (2x2 murs)
+                        if(i + 1 < hauteur && j + 1 < largeur &&
+                        lab.getCell(i, j).getType() == CellType.MUR &&
+                        lab.getCell(i + 1, j).getType() == CellType.MUR &&
+                        lab.getCell(i, j + 1).getType() == CellType.MUR &&
+                        lab.getCell(i + 1, j + 1).getType() == CellType.MUR &&
+                        !casesMarquees[i][j] && !casesMarquees[i + 1][j] && !casesMarquees[i][j + 1] && !casesMarquees[i + 1][j + 1]) {
+                            
+                            ImageView etoileView = new ImageView(murImg2);
+                            etoileView.setFitWidth(cellSize * 2);
+                            etoileView.setFitHeight(cellSize * 2);
+                            grid.add(etoileView, j, i, 2, 2);
+                            casesMarquees[i][j] = casesMarquees[i + 1][j] = casesMarquees[i][j + 1] = casesMarquees[i + 1][j + 1] = true;
+                        }
+                    else imgView = new ImageView(murImg);
+                    }
                     case SORTIE -> imgView = new ImageView(sortieImg);
                     case VIDE, CHEMIN -> imgView = new ImageView(videImg);
                     default -> {
-                        // Si jamais un type inconnu apparaît
                         Rectangle rect = new Rectangle(cellSize, cellSize);
                         rect.setFill(Color.BLACK);
                         grid.add(rect, j, i);
@@ -112,6 +131,7 @@ public class NiveauLibre implements LabyrintheObservateur {
                     imgView.setFitWidth(cellSize);
                     imgView.setFitHeight(cellSize);
                     grid.add(imgView, j, i);
+                    casesMarquees[i][j] = true;
                 }
             }
         }
