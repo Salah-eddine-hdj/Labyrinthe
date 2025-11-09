@@ -80,39 +80,38 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
-        int cellHeight = (SCREEN_HEIGHT - (hauteur * 5)) / hauteur;
-        int cellWidth = (SCREEN_WIDTH - (largeur * 5)) / largeur;
+
+        double margin = 40; // marge autour du labyrinthe
+        double availableWidth = SCREEN_WIDTH - margin;
+        double availableHeight = SCREEN_HEIGHT - margin - 200; // laisse de la place en bas pour le bouton "Retour"
+        double cellWidth = availableWidth / largeur;
+        double cellHeight = availableHeight / hauteur;
+        double cellSize = Math.min(cellWidth, cellHeight); // redimensionne les cases pour qu'elles soient carrées
+
+
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
                 Cells c = lab.getCell(i, j);
 
-                if (c.getType() == CellType.JOUEUR) {
-                    ImageView joueurView = new ImageView(joueurImg);
-                    joueurView.setFitWidth(40);
-                    joueurView.setFitHeight(40);
-                    grid.add(joueurView, j, i);
+                ImageView imgView = null;
+
+                switch (c.getType()) {
+                    case JOUEUR -> imgView = new ImageView(joueurImg);
+                    case MUR -> imgView = new ImageView(murImg);
+                    case SORTIE -> imgView = new ImageView(sortieImg);
+                    case VIDE, CHEMIN -> imgView = new ImageView(videImg);
+                    default -> {
+                        // Si jamais un type inconnu apparaît
+                        Rectangle rect = new Rectangle(cellSize, cellSize);
+                        rect.setFill(Color.BLACK);
+                        grid.add(rect, j, i);
+                    }
                 }
-                else if (c.getType() == CellType.MUR) {
-                    ImageView murView = new ImageView(murImg);
-                    murView.setFitWidth(40);
-                    murView.setFitHeight(40);
-                    grid.add(murView, j, i);
-                }
-                else if (c.getType() == CellType.SORTIE) {
-                    ImageView sortieView = new ImageView(sortieImg);
-                    sortieView.setFitWidth(40);
-                    sortieView.setFitHeight(40);
-                    grid.add(sortieView, j, i);
-                }
-                else if (c.getType() == CellType.VIDE || c.getType() == CellType.CHEMIN) {
-                    ImageView videView = new ImageView(videImg);
-                    videView.setFitWidth(40);
-                    videView.setFitHeight(40);
-                    grid.add(videView, j, i);
-                } else {
-                    Rectangle rect = new Rectangle(40, 40);
-                    rect.setFill(Color.BLACK);
-                    grid.add(rect, j, i);
+
+                if (imgView != null) {
+                    imgView.setFitWidth(cellSize);
+                    imgView.setFitHeight(cellSize);
+                    grid.add(imgView, j, i);
                 }
             }
         }
