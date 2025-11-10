@@ -8,6 +8,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.CheckBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -65,6 +66,10 @@ public class NiveauLibre implements LabyrintheObservateur {
         HBox hBox = new HBox(20);
         this.grid = new GridPane();
         grid.setAlignment(javafx.geometry.Pos.CENTER);
+        Label description = new Label("Utilisez les touches fléchées pour déplacer R2D2 jusqu'à Yoda !");
+        description.setAlignment(javafx.geometry.Pos.CENTER);
+        description.setTextFill(Color.BLACK);
+        description.setMaxWidth(Double.MAX_VALUE); // Fait en sorte que le label prenne toute la largeur disponible
 
         update(labyrinthe);
 
@@ -87,7 +92,7 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         hBox.setAlignment(javafx.geometry.Pos.CENTER);
         hBox.getChildren().addAll(checkboxFond, retourBtn);
-        vBox.getChildren().addAll(grid, hBox);
+        vBox.getChildren().addAll(grid, description, hBox);
 
         Scene scene = new Scene(vBox, SCREEN_WIDTH, SCREEN_HEIGHT);
 
