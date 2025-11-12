@@ -13,6 +13,9 @@ public class Labyrinthe {
     private int distanceMinimale;
     private int joueurX;
     private int joueurY;
+    private boolean[][] murVerticaux;
+    private boolean[][] murHorizontaux;
+    
 
     private Cells[][] labyrinthe;
     // public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la
@@ -44,6 +47,8 @@ public class Labyrinthe {
             this.getCell(wall[0], wall[1]).setWall(true);
         }
     }
+
+
 
     @Deprecated
     // Dépréciée : utilisez le constructeur Labyrinthe(int l, int h, double pMur,
@@ -83,6 +88,8 @@ public class Labyrinthe {
         notifierObservateurs();
     }
 
+
+
     public Cells[][] getCells() {
         return labyrinthe;
     }
@@ -102,6 +109,16 @@ public class Labyrinthe {
     public int getCellCount() {
         return largeur * hauteur;
     }
+
+    public boolean[][] getMurHorizontaux() {
+        return murHorizontaux;
+    }
+    public boolean[][] getMurVerticaux() {
+        return murVerticaux;
+    }
+
+    
+
 
     public void ajouterObservateur(LabyrintheObservateur obs) {
         observateurs.add(obs);
