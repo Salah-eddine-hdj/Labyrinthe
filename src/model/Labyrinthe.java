@@ -47,6 +47,31 @@ public class Labyrinthe {
             this.getCell(wall[0], wall[1]).setWall(true);
         }
     }
+    /*
+    public Labyrinthe(int largeur, int hauteur, boolean parfait) {
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+        this.labyrinthe = new Cells[hauteur][largeur];
+
+        murVerticaux = new boolean[hauteur][largeur - 1];
+        murHorizontaux = new boolean[hauteur - 1][largeur];
+
+        for (int i = 0; i < hauteur; i++) Arrays.fill(murVerticaux[i], true);
+        for (int i = 0; i < hauteur - 1; i++) Arrays.fill(murHorizontaux[i], true);
+
+        if (parfait) {
+            genererLabyrintheParfait();
+        } else {
+            generate();
+        }
+
+        convertirVersCells();
+
+        labyrinthe[0][0].setJoueur(true);
+        labyrinthe[hauteur - 1][largeur - 1].setExit(true);
+
+        notifierObservateurs();
+    }*/
 
 
 
@@ -208,6 +233,8 @@ public class Labyrinthe {
 
         notifierObservateurs();
     }
+
+    
 
     // Choisit une case pour la sortie à distance minimale du joueur
     private int[] chooseExit(int jx, int jy) {
