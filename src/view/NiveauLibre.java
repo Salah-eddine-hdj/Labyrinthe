@@ -34,13 +34,14 @@ public class NiveauLibre implements LabyrintheObservateur {
     private final static int SCREEN_HEIGHT = 1080;
 
     private boolean fondFonceActive = false;
+    // final Image murImg_ = new Image("src/view/ressources/TIE_Fighter.png");
 
-    final Image joueurImg = new Image(getClass().getResource("/ressources/R2D2.png").toExternalForm());
-    final Image sortieImg = new Image(getClass().getResource("/ressources/yoda.png").toExternalForm());
-    final Image videImg = new Image(getClass().getResource("/ressources/fond.png").toExternalForm());
-    final Image murImg = new Image(getClass().getResource("/ressources/TIE_Fighter.png").toExternalForm());
-    final Image murImg2 = new Image(getClass().getResource("/ressources/etoile_noire.png").toExternalForm());
-    final Image murImg3 = new Image(getClass().getResource("/ressources/faucon_millenium.png").toExternalForm());
+    Image joueurImg = new Image("./ressources/R2D2.png");
+    Image sortieImg = new Image("./ressources/yoda.png");
+    Image videImg = new Image("./ressources/fond.png");
+    Image murImg = new Image("./ressources/TIE_Fighter.png");
+    Image murImg2 = new Image("./ressources/etoile_noire.png");
+    Image murImg3 = new Image("./ressources/faucon_millenium.png");
 
     // Méthode Statique de Factory (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {
@@ -83,7 +84,6 @@ public class NiveauLibre implements LabyrintheObservateur {
             }
         });
 
-
         Button retourBtn = new Button("Retour");
         retourBtn.setOnAction(e -> {
             labyrinthe.supprimerObservateur(this);
@@ -120,7 +120,8 @@ public class NiveauLibre implements LabyrintheObservateur {
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
 
-                if (casesMarquees[i][j]) continue;
+                if (casesMarquees[i][j])
+                    continue;
 
                 Cells c = lab.getCell(i, j);
                 ImageView imgView = null;
@@ -146,33 +147,34 @@ public class NiveauLibre implements LabyrintheObservateur {
                     }
                     case MUR -> {
                         // Condition pour afficher l'etoile noire (2x2 murs)
-                        if(i + 1 < hauteur && j + 1 < largeur &&
-                        lab.getCell(i, j).getType() == CellType.MUR &&
-                        lab.getCell(i + 1, j).getType() == CellType.MUR &&
-                        lab.getCell(i, j + 1).getType() == CellType.MUR &&
-                        lab.getCell(i + 1, j + 1).getType() == CellType.MUR &&
-                        !casesMarquees[i][j] && !casesMarquees[i + 1][j] && !casesMarquees[i][j + 1] && !casesMarquees[i + 1][j + 1]) {
-                            
+                        if (i + 1 < hauteur && j + 1 < largeur &&
+                                lab.getCell(i, j).getType() == CellType.MUR &&
+                                lab.getCell(i + 1, j).getType() == CellType.MUR &&
+                                lab.getCell(i, j + 1).getType() == CellType.MUR &&
+                                lab.getCell(i + 1, j + 1).getType() == CellType.MUR &&
+                                !casesMarquees[i][j] && !casesMarquees[i + 1][j] && !casesMarquees[i][j + 1]
+                                && !casesMarquees[i + 1][j + 1]) {
+
                             // Condition pour afficher le faucon millenium (2x3 murs)
-                            if( i + 2 < hauteur && j + 1 < largeur &&
-                            lab.getCell(i + 2, j).getType() == CellType.MUR &&
-                            lab.getCell(i + 2, j + 1).getType() == CellType.MUR &&
-                            !casesMarquees[i + 2][j] && !casesMarquees[i + 2][j + 1]){
+                            if (i + 2 < hauteur && j + 1 < largeur &&
+                                    lab.getCell(i + 2, j).getType() == CellType.MUR &&
+                                    lab.getCell(i + 2, j + 1).getType() == CellType.MUR &&
+                                    !casesMarquees[i + 2][j] && !casesMarquees[i + 2][j + 1]) {
                                 ImageView fauconView = new ImageView(murImg3);
                                 fauconView.setFitWidth(cellSize * 2);
                                 fauconView.setFitHeight(cellSize * 3);
                                 grid.add(fauconView, j, i, 2, 3);
                                 casesMarquees[i + 2][j] = casesMarquees[i + 2][j + 1] = true;
-                            }
-                            else {
+                            } else {
                                 ImageView etoileView = new ImageView(murImg2);
                                 etoileView.setFitWidth(cellSize * 2);
                                 etoileView.setFitHeight(cellSize * 2);
                                 grid.add(etoileView, j, i, 2, 2);
                             }
-                            casesMarquees[i][j] = casesMarquees[i + 1][j] = casesMarquees[i][j + 1] = casesMarquees[i + 1][j + 1] = true;
-                        }
-                    else imgView = new ImageView(murImg);
+                            casesMarquees[i][j] = casesMarquees[i + 1][j] = casesMarquees[i][j
+                                    + 1] = casesMarquees[i + 1][j + 1] = true;
+                        } else
+                            imgView = new ImageView(murImg);
                     }
                     case SORTIE -> {
                         StackPane sortieCell = new StackPane();
