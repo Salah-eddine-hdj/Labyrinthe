@@ -13,4 +13,8 @@ public enum CellType {
     CellType(char symbol) {
         this.symbol = symbol;
     }
+
+    public char getSymbol() {
+        return symbol;
+    }
 }
