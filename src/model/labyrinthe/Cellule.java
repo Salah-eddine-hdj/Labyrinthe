@@ -1,5 +1,6 @@
-package model;
+package model.labyrinthe;
 
+@Deprecated // Use Cells class instead
 public class Cellule {
     public final int ligne;
     public final int colonne;

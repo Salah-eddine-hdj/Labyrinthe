@@ -1,7 +1,8 @@
-package model;
+package model.labyrinthe;
 
 import java.util.*;
 
+import model.Cells;
 import utils.Stats;
 import view.LabyrintheObservateur;
 

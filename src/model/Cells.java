@@ -2,6 +2,8 @@ package model;
 
 import java.util.Iterator;
 
+import model.labyrinthe.CellType;
+
 public class Cells {
     public int x;
     public int y;

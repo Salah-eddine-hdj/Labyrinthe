@@ -11,7 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import model.Cells;
-import model.Labyrinthe;
+import model.labyrinthe.Labyrinthe;
 import view.LabyrintheObservateur;
 
 public class Niveau1 implements LabyrintheObservateur {

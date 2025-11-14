@@ -7,7 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import model.Labyrinthe;
+import model.labyrinthe.Labyrinthe;
 import controller.MenuController;
 
 public class Menu extends Application {

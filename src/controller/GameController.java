@@ -4,7 +4,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import model.*;
-
+import model.labyrinthe.Labyrinthe;
 import javafx.scene.Scene;
 import view.LabyrintheObservateur;
 
@@ -43,7 +43,7 @@ public class GameController {
         this.view = view;
     }
 
-    public model.Labyrinthe getLabyrinthe() {
+    public model.labyrinthe.Labyrinthe getLabyrinthe() {
         return this.labyrinthe;
     }
 

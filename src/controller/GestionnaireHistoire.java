@@ -7,8 +7,8 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 import javafx.scene.Scene;
-import model.Labyrinthe;
 import model.EtapeModel.NiveauConfiguration;
+import model.labyrinthe.Labyrinthe;
 import view.Niveau1;
 
 import model.EtapeModel.History;

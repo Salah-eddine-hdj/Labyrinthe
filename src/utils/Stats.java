@@ -1,6 +1,6 @@
 package utils;
 
-import model.Labyrinthe;
+import model.labyrinthe.Labyrinthe;
 
 public class Stats {
     public static int availableWallToadds(Labyrinthe labyrinthe) {

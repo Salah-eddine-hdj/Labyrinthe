@@ -10,8 +10,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import model.Labyrinthe;
 import model.EtapeModel.NiveauConfiguration;
+import model.labyrinthe.Labyrinthe;
 import view.Niveau1;
 import controller.GestionnaireHistoire;
 

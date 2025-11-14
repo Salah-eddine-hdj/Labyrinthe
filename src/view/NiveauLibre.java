@@ -15,11 +15,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import model.Cells;
-import model.Labyrinthe;
+import model.labyrinthe.CellType;
+import model.labyrinthe.Labyrinthe;
 import view.LabyrintheObservateur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import model.CellType;
+
 import java.util.Random;
 import javafx.scene.paint.Color;
 

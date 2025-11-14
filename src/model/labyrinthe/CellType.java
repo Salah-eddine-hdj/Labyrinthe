@@ -1,4 +1,4 @@
-package model;
+package model.labyrinthe;
 
 public enum CellType {
     JOUEUR('J'),
