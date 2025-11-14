@@ -11,21 +11,6 @@ public class Etape {
         this.configurations.addAll(configurations);
     }
 
-    @Deprecated
-    private void configurerNiveauFacile() {
-        configurations.add(new NiveauConfiguration("FACILE", 10, 10, 0.20));
-    }
-
-    @Deprecated
-    private void configurerNiveauMoyen() {
-        configurations.add(new NiveauConfiguration("MOYEN", 10, 10, 0.30));
-    }
-
-    @Deprecated
-    private void configurerNiveauDifficile() {
-        configurations.add(new NiveauConfiguration("DIFFICILE", 10, 10, 0.50));
-    }
-
     public NiveauConfiguration getConfigFromDifficulty(String difficulte) {
         return configurations.stream()
                 .filter(config -> config.getDifficulte().equalsIgnoreCase(difficulte))
