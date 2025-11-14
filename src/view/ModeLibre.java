@@ -27,6 +27,12 @@ public class ModeLibre {
         VBox vBox = new VBox(20, hBox);
         hBox.setAlignment(Pos.CENTER);
         vBox.setAlignment(Pos.CENTER);
+        CheckBox checkboxVue = new CheckBox("Vue limitée");
+        boolean[] vueLimitee = { false };
+
+        checkboxVue.selectedProperty().addListener((obs, oldValue, newValue) -> {
+            vueLimitee[0] = newValue; // Vue du joueur à true ou false
+        });
 
         Button validerButton = new Button("Créer le labyrinthe");
         Button retourBtn = new Button("Retour au menu");
@@ -47,7 +53,7 @@ public class ModeLibre {
 
                 controller.demarerPartie();
 
-                primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller));
+                primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller, vueLimitee[0]));
 
             } catch (NumberFormatException ex) {
                 Label erreurLabel = new Label("Veuillez entrer des nombres valides !");
@@ -63,7 +69,7 @@ public class ModeLibre {
 
         hBox.getChildren().addAll(hauteurLabel, hauteurField, largeurLabel, largeurField, pourcentMurLabel,
                 pourcentMurField);
-        vBox.getChildren().addAll(validerButton, retourBtn);
+        vBox.getChildren().addAll(checkboxVue, validerButton, retourBtn);
 
         return new Scene(vBox, 1920, 1000);
     }

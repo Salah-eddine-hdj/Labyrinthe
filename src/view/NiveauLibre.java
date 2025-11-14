@@ -33,6 +33,7 @@ public class NiveauLibre implements LabyrintheObservateur {
     private Scene menuScene;
     private final static int SCREEN_WIDTH = 1920;
     private final static int SCREEN_HEIGHT = 1080;
+    private boolean vueLimitee;
 
     private boolean fondFonceActive = false;
     // final Image murImg_ = new Image("src/view/ressources/TIE_Fighter.png");
@@ -45,17 +46,19 @@ public class NiveauLibre implements LabyrintheObservateur {
     Image murImg3 = new Image("./ressources/faucon_millenium.png");
 
     // Méthode Statique de Factory (appelée par ModeLibre)
-    public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {
-        NiveauLibre niveauLibre = new NiveauLibre(primaryStage, previousScene, lab, ctrl);
+    public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl, boolean vueLimitee) {
+        NiveauLibre niveauLibre = new NiveauLibre(primaryStage, previousScene, lab, ctrl, vueLimitee);
         return niveauLibre.createScene();
     }
 
+
     // Constructeur (reçoit le Modèle et le Contrôleur)
-    public NiveauLibre(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {
+    public NiveauLibre(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl, boolean vueLimitee) {
         this.stage = primaryStage;
         this.menuScene = previousScene;
         this.labyrinthe = lab;
         this.controller = ctrl;
+        this.vueLimitee = vueLimitee;
         this.labyrinthe.ajouterObservateur(this);
         if (this.controller != null) {
             this.controller.setView(this);
@@ -116,10 +119,33 @@ public class NiveauLibre implements LabyrintheObservateur {
         double cellHeight = availableHeight / hauteur;
         double cellSize = Math.min(cellWidth, cellHeight); // redimensionne les cases pour qu'elles soient carrées
 
+        int rayon = 3; // rayon de la vue du joueur
+
         boolean[][] casesMarquees = new boolean[hauteur][largeur]; // marque les cases déjà utilisées
+
+        // Trouver la position du joueur
+        int joueurX = -1, joueurY = -1;
+        for (int a = 0; a < hauteur; a++) {
+            for (int b = 0; b < largeur; b++) {
+                if (lab.getCell(a, b).getType() == CellType.JOUEUR) {
+                    joueurX = a;
+                    joueurY = b;
+                }
+            }
+        }
 
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
+
+                if (vueLimitee) { // Gestion de la vue du joueur
+                    int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
+                    if (dist > rayon) {
+                        Rectangle obscur = new Rectangle(cellSize, cellSize);
+                        obscur.setFill(Color.BLACK);
+                        grid.add(obscur, j, i);
+                        continue;
+                    }
+                }
 
                 if (casesMarquees[i][j])
                     continue;
