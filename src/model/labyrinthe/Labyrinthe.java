@@ -14,9 +14,6 @@ public class Labyrinthe {
     private int distanceMinimale;
     private int joueurX;
     private int joueurY;
-    private boolean[][] murVerticaux;
-    private boolean[][] murHorizontaux;
-    
 
     private Cells[][] labyrinthe;
     // public char[][] labyrintheVisible = new char[hauteur][largeur]; // Gere la
@@ -24,6 +21,14 @@ public class Labyrinthe {
     private List<LabyrintheObservateur> observateurs = new ArrayList<>();
 
     private Random rand = new Random();
+
+    public Labyrinthe(int l, int h) {
+        this.largeur = l;
+        this.hauteur = h;
+        this.distanceMinimale = (l + h) / 2 - 1;
+        this.labyrinthe = new Cells[hauteur][largeur];
+        init();
+    }
 
     public Labyrinthe(int l, int h, double pMur) {
         this.largeur = l;
@@ -49,30 +54,69 @@ public class Labyrinthe {
         }
     }
     /*
-    public Labyrinthe(int largeur, int hauteur, boolean parfait) {
-        this.largeur = largeur;
-        this.hauteur = hauteur;
-        this.labyrinthe = new Cells[hauteur][largeur];
+     * public Labyrinthe(int largeur, int hauteur, boolean parfait) {
+     * this.largeur = largeur;
+     * this.hauteur = hauteur;
+     * this.labyrinthe = new Cells[hauteur][largeur];
+     * 
+     * murVerticaux = new boolean[hauteur][largeur - 1];
+     * murHorizontaux = new boolean[hauteur - 1][largeur];
+     * 
+     * for (int i = 0; i < hauteur; i++) Arrays.fill(murVerticaux[i], true);
+     * for (int i = 0; i < hauteur - 1; i++) Arrays.fill(murHorizontaux[i], true);
+     * 
+     * if (parfait) {
+     * genererLabyrintheParfait();
+     * } else {
+     * generate();
+     * }
+     * 
+     * convertirVersCells();
+     * 
+     * labyrinthe[0][0].setJoueur(true);
+     * labyrinthe[hauteur - 1][largeur - 1].setExit(true);
+     * 
+     * notifierObservateurs();
+     * }
+     */
 
-        murVerticaux = new boolean[hauteur][largeur - 1];
-        murHorizontaux = new boolean[hauteur - 1][largeur];
+    @Deprecated
+    // Dépréciée : utilisez le constructeur Labyrinthe(int l, int h, double pMur,
+    // int[] entry, int[] exit, int[][] walls) à la place
+    public Labyrinthe(char[][] tableau) {
+        this.hauteur = tableau.length;
+        this.largeur = tableau[0].length;
+        this.distanceMinimale = (tableau[0].length + tableau.length) / 2 - 1;
+        labyrinthe = new Cells[hauteur][largeur];
 
-        for (int i = 0; i < hauteur; i++) Arrays.fill(murVerticaux[i], true);
-        for (int i = 0; i < hauteur - 1; i++) Arrays.fill(murHorizontaux[i], true);
+        for (int y = 0; y < hauteur; y++) {
+            for (int x = 0; x < largeur; x++) {
+                Cells cell = new Cells(x, y);
+                char c = tableau[y][x];
 
-        if (parfait) {
-            genererLabyrintheParfait();
-        } else {
-            generate();
+                switch (c) {
+                    case '#':
+                        cell.setWall(true);
+                        break;
+                    case 'S':
+                        cell.setExit(true);
+                        break;
+                    case 'J':
+                        cell.setJoueur(true);
+                        joueurX = x;
+                        joueurY = y;
+                        break;
+                    case '.':
+                        cell.setPath(true);
+                        break;
+                    default:
+                        break;
+                }
+                labyrinthe[y][x] = cell;
+            }
         }
-
-        convertirVersCells();
-
-        labyrinthe[0][0].setJoueur(true);
-        labyrinthe[hauteur - 1][largeur - 1].setExit(true);
-
         notifierObservateurs();
-    }*/
+    }
 
     public Cells[][] getCells() {
         return labyrinthe;
@@ -93,16 +137,6 @@ public class Labyrinthe {
     public int getCellCount() {
         return largeur * hauteur;
     }
-
-    public boolean[][] getMurHorizontaux() {
-        return murHorizontaux;
-    }
-    public boolean[][] getMurVerticaux() {
-        return murVerticaux;
-    }
-
-    
-
 
     public void ajouterObservateur(LabyrintheObservateur obs) {
         observateurs.add(obs);
@@ -192,8 +226,6 @@ public class Labyrinthe {
 
         notifierObservateurs();
     }
-
-    
 
     // Choisit une case pour la sortie à distance minimale du joueur
     private int[] chooseExit(int jx, int jy) {
@@ -365,36 +397,36 @@ public class Labyrinthe {
         // then get cell to set joueur
         this.getCell(x, y).setJoueur(true);
     }
-    /* 
-    private List<Cells> voisins(int ligne, int colonne) {
-        List<Cells> v = new ArrayList<>();
-        if (ligne > 0) {
-            v.add(new Cells(ligne - 1, colonne));
-        }
-        if (ligne < this.hauteur - 1) {
-            v.add(new Cells(ligne + 1, colonne));
-        }
-        if (colonne > 0) {
-            v.add(new Cells(ligne, colonne - 1));
-        }
-        if (colonne < this.largeur - 1) {
-            v.add(new Cells(ligne, colonne + 1));
-        }
-        return v;
-    }
-
-    private void enleverMur(int l1, int c1, int l2, int c2) {
-          if (l1 == l2) {
-            
-                 murVerticaux[Math.min(c1,c2)][l1] = false;
-             
-        }
-        else if (c1 == c2) {
-            
-                 murHorizontaux[Math.min(l1,l2)][c1] = false;
-                
-            
-    }
-                 */
+    /*
+     * private List<Cells> voisins(int ligne, int colonne) {
+     * List<Cells> v = new ArrayList<>();
+     * if (ligne > 0) {
+     * v.add(new Cells(ligne - 1, colonne));
+     * }
+     * if (ligne < this.hauteur - 1) {
+     * v.add(new Cells(ligne + 1, colonne));
+     * }
+     * if (colonne > 0) {
+     * v.add(new Cells(ligne, colonne - 1));
+     * }
+     * if (colonne < this.largeur - 1) {
+     * v.add(new Cells(ligne, colonne + 1));
+     * }
+     * return v;
+     * }
+     * 
+     * private void enleverMur(int l1, int c1, int l2, int c2) {
+     * if (l1 == l2) {
+     * 
+     * murVerticaux[Math.min(c1,c2)][l1] = false;
+     * 
+     * }
+     * else if (c1 == c2) {
+     * 
+     * murHorizontaux[Math.min(l1,l2)][c1] = false;
+     * 
+     * 
+     * }
+     */
 
 }
