@@ -87,7 +87,14 @@ public class PerfectLabyrinthe extends Labyrinthe {
         StringBuilder sb = new StringBuilder();
         for (Cells[] cell : this.getCells()) {
             for (Cells c : cell) {
-                sb.append(c.getType().getSymbol());
+                // only for debugging
+                switch (c.getType()) {
+                    case MUR -> sb.append('#');
+                    case VIDE -> sb.append(' ');
+                    case JOUEUR -> sb.append('J');
+                    case SORTIE -> sb.append('S');
+                    case CHEMIN -> sb.append('.');
+                }
             }
             sb.append('\n');
         }
