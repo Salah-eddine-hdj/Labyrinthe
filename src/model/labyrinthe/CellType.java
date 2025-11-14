@@ -9,6 +9,7 @@ public enum CellType {
 
     private final char symbol;
 
+    @Deprecated
     CellType(char symbol) {
         this.symbol = symbol;
     }

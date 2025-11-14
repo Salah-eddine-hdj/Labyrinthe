@@ -1,13 +1,102 @@
 package model.labyrinthe;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Stack;
+
+import model.Cells;
+
 public class PerfectLabyrinthe extends Labyrinthe {
 
     public PerfectLabyrinthe(int lignes, int colonnes) {
-        super(lignes, colonnes, 0.7);
+        super(lignes, colonnes);
+        // Initialisation des murs
+        for (int i = 0; i < lignes - 1; i++) {
+            for (int j = 0; j < colonnes; j++) {
+                super.getCell(i, j).setWall(true);
+            }
+        }
     }
 
     @Override
     public void generate() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int hauteur = this.getHauteur();
+        int largeur = this.getLargeur();
+        boolean[][] visite = new boolean[hauteur][largeur];
+        Stack<Cells> pile = new Stack<>();
+        int ligneDepart = (int) (Math.random() * hauteur);
+        int colonneDepart = (int) (Math.random() * largeur);
+        pile.push(super.getCell(ligneDepart, colonneDepart));
+        visite[ligneDepart][colonneDepart] = true;
+        while (!pile.isEmpty()) {
+            Cells cell = pile.peek();
+            int i = cell.x;
+            int j = cell.y;
+            List<Cells> voisinsNonVisites = new ArrayList<>();
+            // voisin du haut
+            if (i > 0 && !visite[i - 1][j]) {
+                voisinsNonVisites.add(super.getCell(i - 1, j));
+            }
+            // voisin du bas
+            if (i < hauteur - 1 && !visite[i + 1][j]) {
+                voisinsNonVisites.add(super.getCell(i + 1, j));
+            }
+            // voisin de gauche
+            if (j > 0 && !visite[i][j - 1]) {
+                voisinsNonVisites.add(super.getCell(i, j - 1));
+            }
+            // voisin de droite
+            if (j < largeur - 1 && !visite[i][j + 1]) {
+                voisinsNonVisites.add(super.getCell(i, j + 1));
+            }
+            if (voisinsNonVisites.size() > 0) {
+                Cells choix = voisinsNonVisites.get((int) (Math.random() * voisinsNonVisites.size()));
+                int k = choix.x;
+                int l = choix.y;
+                // suppression du mur entre (i,j) et (k,l)
+                if (i == k) {
+                    // mur vertical
+                    super.getCell(k, l).setWall(false);
+                } else {
+                    // mur horizontal
+                    super.getCell(k, l).setWall(false);
+                }
+                visite[k][l] = true;
+                pile.add(choix);
+            } else {
+                pile.pop();
+            }
+        }
+        // Placement du joueur au hasard
+        Random rand = new Random();
+        int joueurLigne, joueurColonne;
+        do {
+            joueurLigne = rand.nextInt(hauteur);
+            ;
+            joueurColonne = rand.nextInt(largeur);
+            ;
+        } while (super.getCell(joueurLigne, joueurColonne).getType() == CellType.MUR);
+        super.getCell(joueurLigne, joueurColonne).setJoueur(true);
+        // notifier les observateurs
+        super.notifierObservateurs();
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (Cells[] cell : this.getCells()) {
+            for (Cells c : cell) {
+                sb.append(c.getType().getSymbol());
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        PerfectLabyrinthe lab = new PerfectLabyrinthe(20, 20);
+        lab.generate();
+        System.out.println(lab.toString());
     }
 }
