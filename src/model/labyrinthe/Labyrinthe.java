@@ -74,48 +74,6 @@ public class Labyrinthe {
         notifierObservateurs();
     }*/
 
-
-
-    @Deprecated
-    // Dépréciée : utilisez le constructeur Labyrinthe(int l, int h, double pMur,
-    // int[] entry, int[] exit, int[][] walls) à la place
-    public Labyrinthe(char[][] tableau) {
-        this.hauteur = tableau.length;
-        this.largeur = tableau[0].length;
-        this.distanceMinimale = (tableau[0].length + tableau.length) / 2 - 1;
-        labyrinthe = new Cells[hauteur][largeur];
-
-        for (int y = 0; y < hauteur; y++) {
-            for (int x = 0; x < largeur; x++) {
-                Cells cell = new Cells(x, y);
-                char c = tableau[y][x];
-
-                switch (c) {
-                    case '#':
-                        cell.setWall(true);
-                        break;
-                    case 'S':
-                        cell.setExit(true);
-                        break;
-                    case 'J':
-                        cell.setJoueur(true);
-                        joueurX = x;
-                        joueurY = y;
-                        break;
-                    case '.':
-                        cell.setPath(true);
-                        break;
-                    default:
-                        break;
-                }
-                labyrinthe[y][x] = cell;
-            }
-        }
-        notifierObservateurs();
-    }
-
-
-
     public Cells[][] getCells() {
         return labyrinthe;
     }
