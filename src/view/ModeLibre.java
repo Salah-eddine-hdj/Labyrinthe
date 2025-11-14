@@ -11,6 +11,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import model.labyrinthe.Labyrinthe;
+import javafx.scene.control.CheckBox;
 
 public class ModeLibre {
 
