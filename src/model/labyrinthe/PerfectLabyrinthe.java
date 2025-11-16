@@ -49,6 +49,15 @@ public class PerfectLabyrinthe {
         return v;
     }
 
+
+    private void enleverMur(int l1, int c1, int l2, int c2) {
+        if (l1 == l2) {
+            murVerticaux[l1][Math.min(c1, c2)] = false;
+        } else if (c1 == c2) {
+            murHorizontaux[Math.min(l1, l2)][c1] = false;
+        }
+    }
+
     @Override
     public void generate() {
         int hauteur = this.getHauteur();
