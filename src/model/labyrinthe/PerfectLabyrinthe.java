@@ -25,11 +25,28 @@ public class PerfectLabyrinthe {
 
         for (int i = 0; i < hauteur; i++)
             Arrays.fill(murVerticaux[i], true);
-            
+
         for (int i = 0; i < hauteur - 1; i++)
             Arrays.fill(murHorizontaux[i], true);
 
         generate();
+    }
+
+
+
+    private List<int[]> voisinsNonVisites(int ligne, int colonne, boolean[][] visite) {
+        List<int[]> v = new ArrayList<>();
+
+        if (ligne > 0 && !visite[ligne - 1][colonne])
+            v.add(new int[]{ligne - 1, colonne});
+        if (ligne < hauteur - 1 && !visite[ligne + 1][colonne])
+            v.add(new int[]{ligne + 1, colonne});
+        if (colonne > 0 && !visite[ligne][colonne - 1])
+            v.add(new int[]{ligne, colonne - 1});
+        if (colonne < largeur - 1 && !visite[ligne][colonne + 1])
+            v.add(new int[]{ligne, colonne + 1});
+
+        return v;
     }
 
     @Override
