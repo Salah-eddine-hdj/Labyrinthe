@@ -7,16 +7,29 @@ import java.util.Stack;
 
 import model.Cells;
 
-public class PerfectLabyrinthe extends Labyrinthe {
+public class PerfectLabyrinthe {
 
-    public PerfectLabyrinthe(int lignes, int colonnes) {
-        super(lignes, colonnes);
-        // Initialisation des murs
-        for (int i = 0; i < lignes - 1; i++) {
-            for (int j = 0; j < colonnes; j++) {
-                super.getCell(i, j).setWall(true);
-            }
-        }
+    private int largeur;
+    private int hauteur;
+
+    private boolean[][] murVerticaux;
+    private boolean[][] murHorizontaux;
+    private Random rand = new Random();
+
+
+    public PerfectLabyrinthe(int largeur, int hauteur) {
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+        murVerticaux = new boolean[hauteur][largeur - 1];
+        murHorizontaux = new boolean[hauteur - 1][largeur];
+
+        for (int i = 0; i < hauteur; i++)
+            Arrays.fill(murVerticaux[i], true);
+            
+        for (int i = 0; i < hauteur - 1; i++)
+            Arrays.fill(murHorizontaux[i], true);
+
+        generate();
     }
 
     @Override
