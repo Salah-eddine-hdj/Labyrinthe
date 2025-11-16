@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Stack;
+import java.util.*;
 
 import model.Cells;
 
@@ -58,7 +59,7 @@ public class PerfectLabyrinthe {
         }
     }
 
-    @Override
+    
     private void generate() {
         boolean[][] visite = new boolean[hauteur][largeur];
         Stack<int[]> pile = new Stack<>();
@@ -88,28 +89,53 @@ public class PerfectLabyrinthe {
         }
     }
 
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        for (Cells[] cell : this.getCells()) {
-            for (Cells c : cell) {
-                // only for debugging
-                switch (c.getType()) {
-                    case MUR -> sb.append('#');
-                    case VIDE -> sb.append(' ');
-                    case JOUEUR -> sb.append('J');
-                    case SORTIE -> sb.append('S');
-                    case CHEMIN -> sb.append('.');
-                }
-            }
-            sb.append('\n');
+    public void testConsole() {
+        System.out.println("=== LABYRINTHE PARFAIT " + largeur + "x" + hauteur + " ===");
+
+        for (int col = 0; col < largeur; col++) {
+            System.out.print("+---");
         }
-        return sb.toString();
+        System.out.println("+");
+
+        for (int row = 0; row < hauteur; row++) {
+
+            System.out.print("|");
+
+            for (int col = 0; col < largeur; col++) {
+
+                System.out.print("   ");
+
+                boolean murDroit;
+                if (col == largeur - 1) {
+                    murDroit = true;
+                } else {
+                    murDroit = murVerticaux[row][col];
+                }
+
+                System.out.print(murDroit ? "|" : " ");
+            }
+            System.out.println();
+
+            if (row < hauteur - 1) {
+                for (int col = 0; col < largeur; col++) {
+
+                    boolean murBas = murHorizontaux[row][col];
+
+                    System.out.print("+");
+                    System.out.print(murBas ? "---" : "   ");
+                }
+                System.out.println("+");
+            }
+        }
+
+        for (int col = 0; col < largeur; col++) {
+            System.out.print("+---");
+        }
+        System.out.println("+");
     }
 
     public static void main(String[] args) {
-        PerfectLabyrinthe lab = new PerfectLabyrinthe(20, 20);
-        lab.generate();
-        System.out.println(lab.toString());
+        PerfectLabyrinthe lab = new PerfectLabyrinthe(10, 10);
+        lab.testConsole();
     }
 }
