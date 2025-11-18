@@ -20,6 +20,10 @@ import model.labyrinthe.Labyrinthe;
 import view.LabyrintheObservateur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.layout.Pane;
+import javafx.geometry.Insets;
 
 import java.util.Random;
 import javafx.scene.paint.Color;
@@ -34,10 +38,14 @@ public class NiveauLibre implements LabyrintheObservateur {
     private final static int SCREEN_WIDTH = 1920;
     private final static int SCREEN_HEIGHT = 1080;
     private boolean vueLimitee;
+    private Canvas minimap;
+    private Pane minimapPane;
+    private final int MINIMAP_SIZE = 200; // largeur et hauteur de la mini map
+
 
     private boolean fondFonceActive = false;
     // final Image murImg_ = new Image("src/view/ressources/TIE_Fighter.png");
-
+    
     Image joueurImg = new Image("./ressources/R2D2.png");
     Image sortieImg = new Image("./ressources/yoda.png");
     Image videImg = new Image("./ressources/fond.png");
@@ -60,6 +68,9 @@ public class NiveauLibre implements LabyrintheObservateur {
         this.controller = ctrl;
         this.vueLimitee = vueLimitee;
         this.labyrinthe.ajouterObservateur(this);
+        this.minimap = new Canvas(MINIMAP_SIZE, MINIMAP_SIZE);
+        this.minimapPane = new StackPane(minimap);
+        minimapPane.setStyle("-fx-background-color: rgba(0,0,0,0.5); -fx-padding: 5;");
         if (this.controller != null) {
             this.controller.setView(this);
         }
@@ -67,8 +78,10 @@ public class NiveauLibre implements LabyrintheObservateur {
 
     // Méthode pour créer et configurer la scène
     public Scene createScene() {
-        VBox vBox = new VBox(20);
+        VBox vBoxInfomationsJeux = new VBox(20);
+        VBox vBoxGlobale = new VBox(20);
         HBox hBox = new HBox(20);
+        HBox hBoxEnBas = new HBox(20);
         this.grid = new GridPane();
         grid.setAlignment(javafx.geometry.Pos.CENTER);
         Label description = new Label("Utilisez les touches fléchées pour déplacer R2D2 jusqu'à Yoda !");
@@ -93,17 +106,47 @@ public class NiveauLibre implements LabyrintheObservateur {
             labyrinthe.supprimerObservateur(this);
             stage.setScene(menuScene);
         });
-
-        hBox.setAlignment(javafx.geometry.Pos.CENTER);
+        
+        hBoxEnBas.setAlignment(javafx.geometry.Pos.CENTER);
         hBox.getChildren().addAll(checkboxFond, retourBtn);
-        vBox.getChildren().addAll(grid, description, hBox);
+        vBoxInfomationsJeux.getChildren().addAll(description, hBox);
+        hBoxEnBas.getChildren().addAll(vBoxInfomationsJeux, minimapPane);
+        vBoxGlobale.getChildren().addAll(grid, hBoxEnBas);
 
-        Scene scene = new Scene(vBox, SCREEN_WIDTH, SCREEN_HEIGHT);
+        Scene scene = new Scene(vBoxGlobale, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         scene.setOnKeyPressed(controller::handleKeyPress);
 
         return scene;
     }
+
+    private void afficheMiniMap(Labyrinthe lab) {
+
+        GraphicsContext gc = minimap.getGraphicsContext2D();
+        gc.clearRect(0, 0, MINIMAP_SIZE, MINIMAP_SIZE);
+
+        int h = lab.getHauteur();
+        int w = lab.getLargeur();
+
+        double cellW = MINIMAP_SIZE / (double) w;
+        double cellH = MINIMAP_SIZE / (double) h;
+
+        for (int i = 0; i < h; i++) {
+            for (int j = 0; j < w; j++) {
+                CellType t = lab.getCell(i, j).getType();
+
+                switch (t) {
+                    case MUR -> gc.setFill(Color.BLACK);
+                    case VIDE, CHEMIN -> gc.setFill(Color.WHITE);
+                    case SORTIE -> gc.setFill(Color.GREEN);
+                    case JOUEUR -> gc.setFill(Color.BLUE);
+                }
+
+                gc.fillRect(j * cellW, i * cellH, cellW, cellH);
+            }
+        }
+    }
+
 
     @Override
     public void update(Labyrinthe lab) {
@@ -114,7 +157,7 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         double margin = 40; // marge autour du labyrinthe
         double availableWidth = SCREEN_WIDTH - margin;
-        double availableHeight = SCREEN_HEIGHT - margin - 200; // laisse de la place en bas pour le bouton "Retour"
+        double availableHeight = SCREEN_HEIGHT - margin - 300; // laisse de la place en bas pour le bouton "Retour"
         double cellWidth = availableWidth / largeur;
         double cellHeight = availableHeight / hauteur;
         double cellSize = Math.min(cellWidth, cellHeight); // redimensionne les cases pour qu'elles soient carrées
@@ -122,6 +165,7 @@ public class NiveauLibre implements LabyrintheObservateur {
         int rayon = 3; // rayon de la vue du joueur
 
         boolean[][] casesMarquees = new boolean[hauteur][largeur]; // marque les cases déjà utilisées
+
 
         // Trouver la position du joueur
         int joueurX = -1, joueurY = -1;
@@ -237,5 +281,6 @@ public class NiveauLibre implements LabyrintheObservateur {
                 }
             }
         }
+        afficheMiniMap(lab); // Affiche la minimap
     }
 }
