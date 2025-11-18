@@ -33,6 +33,11 @@ Alban Sonneville : Ajout du premier niveau dans le mode Progression.
 Alban Sonneville : Stylisation du labyrinthe (Ajout d'images adaptées au labyrinthe + Mode Noir / Blanc pour mieux voir globalement).
                    Et ajout du mode à vision limitée.
 
+Houaidj Salah-eddine : Scene pour création/chargement de profil mis en place mais non visible pour le momment.
+
 ## Semaine 6 :
 
 Alban Sonneville : Ajout de la minimap dans le mode Libre.
+
+
+Houaidj Salah-eddine : 
