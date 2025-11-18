@@ -17,7 +17,7 @@ public class GameController {
     private Stage primaryStage;
     private Scene menuScene;
     public GestionnaireHistoire gestionnaireHistoire;
-
+    
     public GameController(Labyrinthe labyrinthe, int niveauDepart) {
         this.gestionnaireHistoire = new GestionnaireHistoire(niveauDepart);
         this.labyrinthe = labyrinthe;
@@ -28,8 +28,7 @@ public class GameController {
 
     public GameController(Labyrinthe labyrinthe, Stage primaryStage, Scene menuScene, boolean modeHistoire,
             int niveauDepart) {
-        this.gestionnaireHistoire = new GestionnaireHistoire(niveauDepart);
-        this.labyrinthe = labyrinthe;
+        this(labyrinthe, niveauDepart);
         this.primaryStage = primaryStage;
         this.menuScene = menuScene;
         this.modeHistoire = modeHistoire;
