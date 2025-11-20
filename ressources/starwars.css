@@ -3,7 +3,12 @@
     font-family: 'StarJedi';
     src: url('fonts/StarJedi.ttf'); 
 }
-
+.root {
+    -fx-background-image: url('/ressources/fondMenu.jpg'); 
+    -fx-background-size: cover; 
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat; 
+}
 
 .menu-vbox {  
     -fx-background-image: none; 
