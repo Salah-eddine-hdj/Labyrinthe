@@ -11,19 +11,19 @@ public class PerfectLabyrinthe extends Labyrinthe {
     private boolean[][] murVerticaux;
     private boolean[][] murHorizontaux;
     private Random rand = new Random();
+    int distanceMin;
 
-    public PerfectLabyrinthe(int largeur, int hauteur) {
+    public PerfectLabyrinthe(int largeur, int hauteur,int distanceMin) {
         super(largeur, hauteur);
+        this.distanceMin = distanceMin;
         murVerticaux = new boolean[hauteur][largeur - 1];
         murHorizontaux = new boolean[hauteur - 1][largeur];
 
-        for (int i = 0; i < hauteur; i++)
-            Arrays.fill(murVerticaux[i], true);
+        do {
+            initialiserMurs();
+            this.generate();
+        } while (!checkMinDistance());
 
-        for (int i = 0; i < hauteur - 1; i++)
-            Arrays.fill(murHorizontaux[i], true);
-
-        this.generate();
     }
 
     private List<int[]> voisinsNonVisites(int ligne, int colonne, boolean[][] visite) {
