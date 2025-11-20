@@ -11,6 +11,8 @@ public class History {
         Etapes.add(EtapeInit.createEtapeOne());
         Etapes.add(EtapeInit.createEtapeTwo());
         Etapes.add(EtapeInit.createEtapeThree());
+        // only for testing perfect labyrinth need to setup it in good context
+        Etapes.add(EtapeInit.createPerfectEtape());
     }
 
     public void nextLevel() {

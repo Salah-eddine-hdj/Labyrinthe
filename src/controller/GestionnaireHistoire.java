@@ -3,12 +3,10 @@ package controller;
 
 import javafx.stage.Stage;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-
 import javafx.scene.Scene;
 import model.EtapeModel.NiveauConfiguration;
 import model.labyrinthe.Labyrinthe;
+import model.labyrinthe.PerfectLabyrinthe;
 import view.Niveau1;
 
 import model.EtapeModel.History;
@@ -40,13 +38,19 @@ public class GestionnaireHistoire {
         }
 
         this.niveauActuel = this.history.getCurrentLevel();
-
+        Labyrinthe nouveauLabyrinthe;
         NiveauConfiguration nextLevel = this.history.getCurrentLevelConfig();
-        Labyrinthe nouveauLabyrinthe = new Labyrinthe(
-                nextLevel.getLargeur(),
-                nextLevel.getHauteur(),
-                nextLevel.getPourcentageMur());
-
+        if (this.history.getEtape(this.history.getCurrentEtapeIndex()).isPerfectLabyrinth()) {
+            System.out.println("Labyrinthe parfait !");
+            nouveauLabyrinthe = (Labyrinthe) (new PerfectLabyrinthe(
+                    nextLevel.getLargeur(),
+                    nextLevel.getHauteur()));
+        } else {
+            nouveauLabyrinthe = new Labyrinthe(
+                    nextLevel.getLargeur(),
+                    nextLevel.getHauteur(),
+                    nextLevel.getPourcentageMur());
+        }
         currentController.setLabyrinthe(nouveauLabyrinthe);
         currentController.demarerPartie();
 

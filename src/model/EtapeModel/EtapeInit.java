@@ -1,6 +1,7 @@
 package model.EtapeModel;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class EtapeInit {
     public static Etape createEtapeOne() {
@@ -25,5 +26,19 @@ public class EtapeInit {
         configurations.add(new NiveauConfiguration("MOYEN", 20, 20, 0.40));
         configurations.add(new NiveauConfiguration("DIFFICILE", 20, 20, 0.60));
         return new Etape(configurations);
+    }
+    // create an Etape with perfect labyrinth with a list of configurations
+    public static Etape createPerfectLabyrinth(List<NiveauConfiguration> config) {
+        ArrayList<NiveauConfiguration> configurations = new ArrayList<>();
+        configurations.addAll(config);
+        return new Etape(configurations, true);
+    }
+    // test perfect labyrinth
+    public static Etape createPerfectEtape() {
+        ArrayList<NiveauConfiguration> configurations = new ArrayList<>();
+        configurations.add(new NiveauConfiguration("FACILE", 5, 5, 0.10));
+        configurations.add(new NiveauConfiguration("MOYEN", 5, 5, 0.20));
+        configurations.add(new NiveauConfiguration("DIFFICILE", 5, 5, 0.30));
+        return new Etape(configurations, true);
     }
 }

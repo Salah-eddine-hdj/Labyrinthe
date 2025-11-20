@@ -6,21 +6,14 @@ import java.util.Random;
 import java.util.Stack;
 import java.util.*;
 
-import model.Cells;
-
-public class PerfectLabyrinthe {
-
-    private int largeur;
-    private int hauteur;
+public class PerfectLabyrinthe extends Labyrinthe {
 
     private boolean[][] murVerticaux;
     private boolean[][] murHorizontaux;
     private Random rand = new Random();
 
-
     public PerfectLabyrinthe(int largeur, int hauteur) {
-        this.largeur = largeur;
-        this.hauteur = hauteur;
+        super(largeur, hauteur);
         murVerticaux = new boolean[hauteur][largeur - 1];
         murHorizontaux = new boolean[hauteur - 1][largeur];
 
@@ -30,26 +23,23 @@ public class PerfectLabyrinthe {
         for (int i = 0; i < hauteur - 1; i++)
             Arrays.fill(murHorizontaux[i], true);
 
-        generate();
+        this.generate();
     }
-
-
 
     private List<int[]> voisinsNonVisites(int ligne, int colonne, boolean[][] visite) {
         List<int[]> v = new ArrayList<>();
 
         if (ligne > 0 && !visite[ligne - 1][colonne])
-            v.add(new int[]{ligne - 1, colonne});
+            v.add(new int[] { ligne - 1, colonne });
         if (ligne < hauteur - 1 && !visite[ligne + 1][colonne])
-            v.add(new int[]{ligne + 1, colonne});
+            v.add(new int[] { ligne + 1, colonne });
         if (colonne > 0 && !visite[ligne][colonne - 1])
-            v.add(new int[]{ligne, colonne - 1});
+            v.add(new int[] { ligne, colonne - 1 });
         if (colonne < largeur - 1 && !visite[ligne][colonne + 1])
-            v.add(new int[]{ligne, colonne + 1});
+            v.add(new int[] { ligne, colonne + 1 });
 
         return v;
     }
-
 
     private void enleverMur(int l1, int c1, int l2, int c2) {
         if (l1 == l2) {
@@ -59,15 +49,14 @@ public class PerfectLabyrinthe {
         }
     }
 
-    
-    private void generate() {
+    public void generate() {
         boolean[][] visite = new boolean[hauteur][largeur];
         Stack<int[]> pile = new Stack<>();
 
         int ligne = 0;
         int colonne = 0;
 
-        pile.push(new int[]{ligne, colonne});
+        pile.push(new int[] { ligne, colonne });
         visite[ligne][colonne] = true;
 
         while (!pile.isEmpty()) {

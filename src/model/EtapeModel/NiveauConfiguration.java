@@ -6,6 +6,7 @@ public class NiveauConfiguration {
     private final int largeur;
     private final int hauteur;
     private final double pourcentageMur;
+    
 
     public NiveauConfiguration(String difficulte, int largeur, int hauteur, double pourcentageMur) {
         this.difficulte = difficulte;

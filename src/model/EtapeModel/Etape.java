@@ -5,10 +5,17 @@ import java.util.ArrayList;
 public class Etape {
     private boolean finish = false;
     private final ArrayList<NiveauConfiguration> configurations;
+            // By default, an Etape is not a perfect labyrinth
+    private boolean isPerfectLabyrinth = false;
 
     Etape(ArrayList<NiveauConfiguration> configurations) {
         this.configurations = new ArrayList<>();
         this.configurations.addAll(configurations);
+    }
+    Etape(ArrayList<NiveauConfiguration> configurations , boolean isPerfectLabyrinth) {
+        this.configurations = new ArrayList<>();
+        this.configurations.addAll(configurations);
+        this.isPerfectLabyrinth = isPerfectLabyrinth;
     }
 
     public NiveauConfiguration getConfigFromDifficulty(String difficulte) {
@@ -28,5 +35,8 @@ public class Etape {
 
     public void setFinish(boolean finish2) {
         this.finish = finish2;
+    }
+    public boolean isPerfectLabyrinth() {
+        return isPerfectLabyrinth;
     }
 }

@@ -8,8 +8,8 @@ import view.LabyrintheObservateur;
 
 public class Labyrinthe {
 
-    private int largeur;
-    private int hauteur;
+    protected int largeur;
+    protected int hauteur;
     private double pourcentMur;
     private int distanceMinimale;
     private int joueurX;
