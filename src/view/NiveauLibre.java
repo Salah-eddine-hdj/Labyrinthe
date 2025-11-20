@@ -38,12 +38,12 @@ public class NiveauLibre implements LabyrintheObservateur {
     private boolean fondFonceActive = false;
     // final Image murImg_ = new Image("src/view/ressources/TIE_Fighter.png");
     
-    Image joueurImg = new Image(getClass().getResource("/view/ressources/R2D2.png").toExternalForm());
-    Image sortieImg = new Image(getClass().getResource("/view/ressources/yoda.png").toExternalForm());
-    Image videImg = new Image(getClass().getResource("/view/ressources/fond.png").toExternalForm());
-    Image murImg = new Image(getClass().getResource("/view/ressources/TIE_Fighter.png").toExternalForm());
-    Image murImg2 = new Image(getClass().getResource("/view/ressources/etoile_noire.png").toExternalForm());
-    Image murImg3 = new Image(getClass().getResource("/view/ressources/faucon_millenium.png").toExternalForm());
+    Image joueurImg = new Image(getClass().getResourceAsStream("/ressources/R2D2.png"));
+    Image sortieImg = new Image(getClass().getResourceAsStream("/ressources/yoda.png"));
+    Image videImg = new Image(getClass().getResourceAsStream("/ressources/fond.png"));
+    Image murImg = new Image(getClass().getResourceAsStream("/ressources/TIE_Fighter.png"));
+    Image murImg2 = new Image(getClass().getResourceAsStream("/ressources/etoile_noire.png"));
+    Image murImg3 = new Image(getClass().getResourceAsStream("/ressources/faucon_millenium.png"));
 
     // Méthode Statique de Factory (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl, boolean vueLimitee) {
