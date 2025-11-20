@@ -1,0 +1,134 @@
+
+@font-face {
+    font-family: 'StarJedi';
+    src: url('fonts/StarJedi.ttf'); 
+}
+.root {
+    -fx-background-image: url('/ressources/fondMenu.jpg'); 
+    -fx-background-size: cover; 
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat; 
+}
+
+/* CONTENEUR DU MENU (LE PANNEAU SOMBRE CENTRÉ) */
+.menu-vbox {  
+    /* Enlève l'image de fond pour laisser le .root gérer l'écran */
+    -fx-background-image: none; 
+
+    /* Fond du panneau : Bleu très sombre semi-transparent */
+    -fx-background-color: rgba(10, 20, 30, 0.9);
+    
+    /* Bordure Cyan pour encadrer le panneau */
+    -fx-border-color: #00eaff;
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px; /* Coins du panneau */
+
+    /* Espace autour des boutons à l'intérieur du panneau */
+    -fx-padding: 30px 100px 30px 100px;
+    
+    /* Espacement entre les boutons (Doit être 0 ou très petit) */
+    -fx-spacing: 0; 
+    
+    -fx-alignment: center;
+
+    /* Glow discret sur le panneau */
+    -fx-effect: dropshadow(gaussian, rgba(0,255,255,0.15), 15, 0.1, 0, 0);
+}
+
+
+.button {
+    /* Typographie */
+    -fx-font-family: 'StarJedi';
+    -fx-font-size: 34px;
+    -fx-text-fill: #f5d86f;
+    
+    /* Dimensions */
+    -fx-pref-width: 450px;
+    -fx-pref-height: 70px;
+    -fx-min-height: 70px;
+    
+    /* Pas de coins arrondis par défaut */
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    
+    /* Fond dégradé bleu sombre */
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, 
+                                          rgba(20, 45, 65, 0.92), 
+                                          rgba(25, 60, 85, 0.92));
+    
+    /* Bordure cyan */
+    -fx-border-color: #00d4ff;
+    -fx-border-width: 2px;
+    
+    /* Alignement */
+    -fx-alignment: center;
+    -fx-padding: 0; 
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 212, 255, 0.3), 15, 0.3, 0, 0);
+}
+
+.premier-bouton {
+    -fx-background-radius: 15px 15px 0 0;
+    -fx-border-radius: 15px 15px 0 0;
+}
+
+
+.button:not(.premier-bouton) {
+    -fx-translate-y: 0;
+}
+
+.menu-vbox .button {
+    -fx-background-insets: 10 0 0 0; 
+    -fx-border-insets: 10 0 0 0;
+}
+
+.menu-vbox .premier-bouton {
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+.button:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, 
+                                          rgba(30, 70, 100, 0.95), 
+                                          rgba(40, 90, 120, 0.95));
+    
+    -fx-border-color: #ffffff;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(100, 220, 255, 0.6), 25, 0.5, 0, 0);
+    -fx-cursor: hand;
+    -fx-scale-x: 1.01;
+    -fx-scale-y: 1.01;
+}
+
+.premier-bouton:hover {
+    -fx-background-radius: 15px 15px 0 0;
+    -fx-border-radius: 15px 15px 0 0;
+}
+
+.quitter-button {
+    -fx-background-radius: 0 0 15px 15px;
+    -fx-border-radius: 0 0 15px 15px;
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, 
+                                          rgba(80, 25, 25, 0.92), 
+                                          rgba(110, 35, 35, 0.92));
+    -fx-border-color: #ff4444;
+    -fx-border-width: 2px;
+    -fx-text-fill: #ffcdcd;
+    -fx-effect: dropshadow(gaussian, rgba(255, 68, 68, 0.3), 15, 0.3, 0, 0);
+}
+
+.quitter-button:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 0 0 15px 15px;
+    -fx-border-radius: 0 0 15px 15px;
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, 
+                                          rgba(120, 40, 40, 0.95), 
+                                          rgba(150, 50, 50, 0.95));
+    -fx-border-color: #ffffff;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 100, 100, 0.6), 25, 0.5, 0, 0);
+    -fx-scale-x: 1.01;
+    -fx-scale-y: 1.01;
+}
