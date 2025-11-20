@@ -1,9 +1,5 @@
 package model.labyrinthe;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.Stack;
 import java.util.*;
 
 public class PerfectLabyrinthe extends Labyrinthe {
@@ -25,6 +21,38 @@ public class PerfectLabyrinthe extends Labyrinthe {
         } while (!checkMinDistance());
 
     }
+
+    public PerfectLabyrinthe(int largeur, int hauteur) {
+        super(largeur, hauteur);
+        
+        murVerticaux = new boolean[hauteur][largeur - 1];
+        murHorizontaux = new boolean[hauteur - 1][largeur];
+
+      
+        initialiserMurs();
+        this.generate();
+    }
+       
+
+
+    private void initialiserMurs() {
+        for (int i = 0; i < hauteur; i++){
+            Arrays.fill(murVerticaux[i], true);
+        }
+
+        for (int i = 0; i < hauteur - 1; i++){
+            Arrays.fill(murHorizontaux[i], true);
+        }
+    }
+
+    private boolean checkMinDistance() {
+    int distance = (this.largeur - 1) + (this.hauteur - 1);
+
+    return distance >= this.distanceMin;
+}
+
+
+
 
     private List<int[]> voisinsNonVisites(int ligne, int colonne, boolean[][] visite) {
         List<int[]> v = new ArrayList<>();
