@@ -39,9 +39,22 @@ public class PerfectLabyrinthe extends Labyrinthe {
     }
     
     private void placerJoueurEtSortie() {
-        this.setJoueurPosition(0, 0);
-        this.getCell(hauteur - 1, largeur - 1).setExit(true);
-        System.out.println("Joueur placé en (0, 0) et Sortie placée en (" + (hauteur-1) + ", " + (largeur-1) + ")");
+        int joueurX = rand.nextInt(hauteur);
+        int joueurY = rand.nextInt(largeur);
+        this.setJoueurPosition(joueurX, joueurY);
+        int sortieX, sortieY;
+        int distanceMinimale = (hauteur + largeur) / 3; 
+        
+        do {
+            sortieX = rand.nextInt(hauteur);
+            sortieY = rand.nextInt(largeur);
+            int distance = Math.abs(sortieX - joueurX) + Math.abs(sortieY - joueurY);
+            if (distance >= distanceMinimale) {
+                break;
+            }
+        } while (true);
+        
+        this.getCell(sortieX, sortieY).setExit(true);
     }
        
     private void initialiserMurs() {
@@ -145,7 +158,8 @@ public class PerfectLabyrinthe extends Labyrinthe {
         }
         
         if (getCell(nouveauX, nouveauY).isExit()) {
-            System.out.println("🎉 VICTOIRE ! Vous avez atteint Yoda !");
+            genererLabyrinthe();
+            placerJoueurEtSortie();
         }
         
         getCell(joueurX, joueurY).setJoueur(false);
