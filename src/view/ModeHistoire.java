@@ -1,6 +1,5 @@
 package view;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 import controller.GameController;
@@ -14,13 +13,14 @@ import model.EtapeModel.NiveauConfiguration;
 import model.labyrinthe.Labyrinthe;
 import view.Niveau1;
 import controller.GestionnaireHistoire;
+import model.EtapeModel.Etape;
+
 
 public class ModeHistoire {
     private static GestionnaireHistoire gestionnaireHistoire = new GestionnaireHistoire(0);
     public static GameController gameController;
 
     private static void lancerNiveau(Stage primaryStage, Scene menuScene) {
-
         NiveauConfiguration config = gestionnaireHistoire.history.getCurrentLevelConfig();
 
         if (config == null) {
@@ -49,20 +49,28 @@ public class ModeHistoire {
                 " | Pourcentage de murs : " + config.getPourcentageMur());
         ModeHistoire.gameController.demarerPartie();
 
-        primaryStage.setScene(Niveau1.getScene(primaryStage, menuScene, labyrinthe,
-                ModeHistoire.gameController));
+        int etape = gestionnaireHistoire.history.getCurrentEtapeIndex() + 1;
+
+        switch (etape) {
+            case 1, 2, 4 -> primaryStage.setScene(Niveau1.getScene(primaryStage, menuScene, labyrinthe, gameController));
+            case 3 -> primaryStage.setScene(Niveau3.getScene(primaryStage, menuScene, labyrinthe, gameController));
+            case 5 -> primaryStage.setScene(Niveau5.getScene(primaryStage, menuScene, labyrinthe, gameController));
+            case 6 -> primaryStage.setScene(Niveau6.getScene(primaryStage, menuScene, labyrinthe, gameController));
+            default -> System.err.println("Niveau inconnu : " + etape);
+        }
+
     }
 
     public static Scene getScene(Stage primaryStage, Scene menuScene) {
-
+        
         int etapeActuelle = gestionnaireHistoire.history.getCurrentEtapeIndex() + 1;
         int niveauActuel = gestionnaireHistoire.history.getCurrentLevel() + 1;
 
         Label titreLabel = new Label("Mode Histoire - Étape " + etapeActuelle + " - Niveau " + niveauActuel);
 
-        // Button jouerBtn = new Button("Jouer");
         ArrayList<Button> niveauButtons = new ArrayList<>();
         int i = 0;
+
         while (gestionnaireHistoire.history.getEtape(i) != null
                 && gestionnaireHistoire.history.getEtape(i).isFinish()) {
             Button niveauBtn = new Button("Étape " + (i + 1));
@@ -74,7 +82,7 @@ public class ModeHistoire {
             niveauButtons.add(niveauBtn);
             i++;
         }
-        // level acutel pasfinis
+
         if (gestionnaireHistoire.history.getEtape(i) != null) {
             Button nextlvl = new Button("Étape " + (i + 1) + " (En cours)");
             final int idx = i;
@@ -85,7 +93,7 @@ public class ModeHistoire {
             niveauButtons.add(nextlvl);
             i++;
         }
-        // add rest of etapes as locked
+
         while (gestionnaireHistoire.history.getEtape(i) != null) {
             Button niveauBtn = new Button("Étape " + (i + 1) + " (Verrouillé)");
             niveauBtn.setDisable(true);
@@ -100,14 +108,8 @@ public class ModeHistoire {
         vbox.getChildren().add(retourBtn);
         vbox.setAlignment(Pos.CENTER);
 
-
-        // jouerBtn.setOnAction(e -> lancerNiveau(primaryStage, menuScene));
-
         retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));
-        
 
         return new Scene(vbox, 1920, 1000);
     }
-
-    
 }

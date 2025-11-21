@@ -8,11 +8,19 @@ public class History {
     private final ArrayList<Etape> Etapes = new ArrayList<>();
 
     public History() {
-        Etapes.add(EtapeInit.createEtapeOne());
-        Etapes.add(EtapeInit.createEtapeTwo());
-        Etapes.add(EtapeInit.createEtapeThree());
-        // only for testing perfect labyrinth need to setup it in good context
-        Etapes.add(EtapeInit.createPerfectEtape());
+        Etape e1 = EtapeInit.createEtapeOne();
+        Etape e2 = EtapeInit.createEtapeTwo();
+        Etape e3 = EtapeInit.createEtapeThree();
+        Etape e4 = EtapeInit.createPerfectEtape();
+        Etape e5 = EtapeInit.createEtapeFive();
+        Etape e6 = EtapeInit.createEtapeSix();
+
+        Etapes.add(e1);
+        Etapes.add(e2);
+        Etapes.add(e3);
+        Etapes.add(e4);
+        Etapes.add(e5);
+        Etapes.add(e6);
     }
 
     public void nextLevel() {

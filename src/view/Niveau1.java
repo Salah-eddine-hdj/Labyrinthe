@@ -13,6 +13,8 @@ import javafx.stage.Stage;
 import model.Cells;
 import model.labyrinthe.Labyrinthe;
 import view.LabyrintheObservateur;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class Niveau1 implements LabyrintheObservateur {
 
@@ -20,7 +22,12 @@ public class Niveau1 implements LabyrintheObservateur {
     private final GameController controller;
     private GridPane grid;
     private Stage stage;
-    private Scene menuScene;
+    private Scene menuScene;    
+
+    Image joueurImg = new Image(getClass().getResourceAsStream("/ressources/R2D2.png"));
+    Image sortieImg = new Image(getClass().getResourceAsStream("/ressources/yoda.png"));
+    Image videImg = new Image(getClass().getResourceAsStream("/ressources/fond.png"));
+    Image murImg = new Image(getClass().getResourceAsStream("/ressources/TIE_Fighter.png"));
 
     // Méthode Statique (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl) {
@@ -66,21 +73,24 @@ public class Niveau1 implements LabyrintheObservateur {
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
 
+        int cellSize = Math.min(800 / hauteur, 800 / largeur);
+
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
-                Rectangle rect = new Rectangle(40, 40);
+                ImageView img;
                 Cells c = lab.getCell(i, j);
 
                 switch (c.getType()) {
-                    case JOUEUR -> rect.setFill(Color.BLUE);
-                    case SORTIE -> rect.setFill(Color.GREEN);
-                    case CHEMIN -> rect.setFill(Color.BEIGE);
-                    case MUR -> rect.setFill(Color.RED);
-                    case VIDE -> rect.setFill(Color.LIGHTGRAY);
-                    default -> rect.setFill(Color.LIGHTGRAY);
+                    case JOUEUR -> img = new ImageView(joueurImg);
+                    case SORTIE -> img = new ImageView(sortieImg);
+                    case MUR -> img = new ImageView(murImg);
+                    case VIDE, CHEMIN -> img = new ImageView(videImg);
+                    default -> img = new ImageView(videImg);
                 }
 
-                grid.add(rect, j, i);
+                img.setFitWidth(cellSize);
+                img.setFitHeight(cellSize);
+                grid.add(img, j, i);
             }
         }
     }
