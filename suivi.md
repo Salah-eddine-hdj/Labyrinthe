@@ -42,4 +42,4 @@ Alban Sonneville : Ajout de la minimap dans le mode Libre.
 Abdelali Isshak :   Gestion de l'affichage du labyrinthe parfait. Calcul et intégration de la distance minimale (entre le joueur et la sortie) .
 
 
-Houaidj Salah-eddine : 
+Houaidj Salah-eddine : participé à la création du labyrinthe parfait en équipe, tout en développant parallèlement les éléments graphiques et l’interface pour améliorer le rendu final
