@@ -15,11 +15,15 @@ import javafx.stage.Stage;
 import model.Cells;
 import model.labyrinthe.CellType;
 import model.labyrinthe.Labyrinthe;
+import model.labyrinthe.PerfectLabyrinthe;
+import view.LabyrintheObservateur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Line;
+import javafx.scene.CacheHint;
 
 public class NiveauLibre implements LabyrintheObservateur {
 
@@ -70,36 +74,31 @@ public class NiveauLibre implements LabyrintheObservateur {
         VBox vBoxGlobale = new VBox(10);
         HBox hBoxControles = new HBox(30);
         HBox hBoxEnBas = new HBox(20);
-
+        
         this.grid = new GridPane();
         grid.setAlignment(javafx.geometry.Pos.CENTER);
-        grid.setStyle("-fx-background-color: transparent;"); 
-
+        
+        grid.setCache(true);
+        grid.setCacheHint(CacheHint.SPEED); 
+        
+        vBoxGlobale.setStyle("-fx-background-color: black;"); 
+        
         Label description = new Label("Utilisez les touches fléchées pour déplacer R2D2 jusqu'à Yoda !");
         description.setAlignment(javafx.geometry.Pos.CENTER);
-        description.setStyle("-fx-font-family: 'StarJedi'; -fx-font-size: 20px; -fx-text-fill: #f5d86f; -fx-effect: dropshadow(gaussian, black, 2, 1, 0, 0);");
+        description.setTextFill(Color.web("#f5d86f")); 
         description.setMaxWidth(Double.MAX_VALUE);
 
         update(labyrinthe);
 
         CheckBox checkboxFond = new CheckBox("Mode daltonien");
-        checkboxFond.setStyle("-fx-font-family: 'StarJedi'; -fx-font-size: 16px; -fx-text-fill: white;");
-        
+        checkboxFond.getStyleClass().add("radio-button");
         checkboxFond.selectedProperty().addListener((obs, oldValue, newValue) -> {
             fondFonceActive = newValue;
-            if (newValue) {
-                grid.setStyle("-fx-background-color: #1a1a1a;");
-            } else {
-                grid.setStyle("-fx-background-color: transparent;");
-            }
+            update(labyrinthe); 
         });
 
         Button retourBtn = new Button("Retour");
-        retourBtn.getStyleClass().add("quitter-button"); 
-        
-        retourBtn.setPrefWidth(250);
-        retourBtn.setPrefHeight(60);
-        
+        retourBtn.getStyleClass().add("quitter-button");
         retourBtn.setOnAction(e -> {
             labyrinthe.supprimerObservateur(this);
             stage.setScene(menuScene);
@@ -121,9 +120,8 @@ public class NiveauLibre implements LabyrintheObservateur {
         vBoxGlobale.getChildren().addAll(grid, hBoxEnBas);
 
         Scene scene = new Scene(vBoxGlobale, SCREEN_WIDTH, SCREEN_HEIGHT);
+        scene.getStylesheets().add(NiveauLibre.class.getResource("/ressources/starwars.css").toExternalForm());
 
-        scene.getStylesheets().add(getClass().getResource("/ressources/starwars.css").toExternalForm());
-        
         scene.setOnKeyPressed(controller::handleKeyPress);
 
         return scene;
@@ -138,13 +136,13 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         double cellW = MINIMAP_SIZE / (double) w;
         double cellH = MINIMAP_SIZE / (double) h;
-
+        
         for (int i = 0; i < h; i++) {
             for (int j = 0; j < w; j++) {
                 CellType t = lab.getCell(i, j).getType();
 
                 switch (t) {
-                    case MUR -> gc.setFill(Color.BLACK);
+                    case MUR -> gc.setFill(Color.BLACK); 
                     case VIDE, CHEMIN -> gc.setFill(Color.WHITE);
                     case SORTIE -> gc.setFill(Color.GREEN);
                     case JOUEUR -> gc.setFill(Color.BLUE);
@@ -153,131 +151,301 @@ public class NiveauLibre implements LabyrintheObservateur {
             }
         }
     }
+    
+    // --- NOUVELLE MÉTHODE D'AIDE pour le dessin du joueur/sortie ---
+    private StackPane createCharacterView(CellType type, double cellSize) {
+        StackPane cellPane = new StackPane();
+        cellPane.setPrefSize(cellSize, cellSize);
+        cellPane.setMinSize(cellSize, cellSize);
+        cellPane.setMaxSize(cellSize, cellSize);
+        
+        // Fond coloré pour le mode daltonien
+        if (fondFonceActive) {
+            Color fondColor = (type == CellType.JOUEUR) ? Color.BLUE : Color.GREEN;
+            Rectangle fond = new Rectangle(cellSize, cellSize, fondColor);
+            cellPane.getChildren().add(fond);
+        }
+        
+        // Ajouter l'image
+        Image img = (type == CellType.JOUEUR) ? joueurImg : sortieImg;
+        if (img != null && !img.isError()) {
+            ImageView imgView = new ImageView(img);
+            imgView.setFitWidth(cellSize * 0.9);
+            imgView.setFitHeight(cellSize * 0.9);
+            imgView.setPreserveRatio(true);
+            cellPane.getChildren().add(imgView);
+        }
+        
+        return cellPane;
+    }
+
+
+    private void dessinerLabyrintheParfait(PerfectLabyrinthe lab, double cellSize) {
+        
+        grid.getChildren().clear(); 
+
+        int hauteur = lab.getHauteur();
+        int largeur = lab.getLargeur();
+        
+        StackPane drawingPane = new StackPane();
+        drawingPane.setPrefSize(largeur * cellSize, hauteur * cellSize);
+        drawingPane.setAlignment(javafx.geometry.Pos.TOP_LEFT);
+        
+        Color couleurMur = fondFonceActive ? Color.WHITE : Color.BLACK;
+        Color couleurChemin = fondFonceActive ? Color.DARKGRAY : Color.WHITE;
+        double wallThickness = 3.0; 
+        int rayon = 3; 
+
+        // 1. Trouver les positions du joueur et de la sortie via itération
+        int joueurX = -1, joueurY = -1;
+        int sortieX = -1, sortieY = -1; 
+        
+        for (int a = 0; a < hauteur; a++) {
+            for (int b = 0; b < largeur; b++) {
+                CellType type = lab.getCell(a, b).getType();
+                if (type == CellType.JOUEUR) {
+                    joueurX = a;
+                    joueurY = b;
+                } else if (type == CellType.SORTIE) {
+                    sortieX = a;
+                    sortieY = b;
+                }
+            }
+        }
+        
+        // 2. Créer le Pane pour tout le dessin
+        Pane contentPane = new Pane();
+        contentPane.setPrefSize(largeur * cellSize, hauteur * cellSize);
+        
+        // 2b. Dessiner le FOND UNIFORME de toute la grille (chemin)
+        Rectangle fondGrille = new Rectangle(largeur * cellSize, hauteur * cellSize, couleurChemin);
+        contentPane.getChildren().add(fondGrille);
+
+        // 3. D'abord, dessiner les zones obscures pour la vue limitée (si activée)
+        if (vueLimitee) {
+            for (int i = 0; i < hauteur; i++) {
+                for (int j = 0; j < largeur; j++) {
+                    double x = j * cellSize;
+                    double y = i * cellSize;
+                    
+                    int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
+                    if (dist > rayon) {
+                        Rectangle obscur = new Rectangle(cellSize, cellSize, Color.BLACK);
+                        obscur.setLayoutX(x);
+                        obscur.setLayoutY(y);
+                        contentPane.getChildren().add(obscur);
+                    }
+                }
+            }
+        }
+        
+        // 4. Dessiner les MURS par-dessus les zones visibles
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                
+                double x = j * cellSize;
+                double y = i * cellSize;
+                
+                // Ignorer les zones obscures pour les murs (ils sont déjà noirs)
+                if (vueLimitee) {
+                    int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
+                    if (dist > rayon) {
+                        continue; 
+                    }
+                }
+                
+                // --- DESSIN DES MURS MINCES (LIGNES) ---
+                
+                // Mur à DROITE de la cellule (colonne j+1)
+                if (j < largeur - 1 && lab.getMurVerticaux()[i][j]) {
+                    Line mur = new Line(x + cellSize, y, x + cellSize, y + cellSize);
+                    mur.setStroke(couleurMur);
+                    mur.setStrokeWidth(wallThickness);
+                    contentPane.getChildren().add(mur);
+                }
+                
+                // Mur en BAS de la cellule (ligne i+1)
+                if (i < hauteur - 1 && lab.getMurHorizontaux()[i][j]) {
+                    Line mur = new Line(x, y + cellSize, x + cellSize, y + cellSize);
+                    mur.setStroke(couleurMur);
+                    mur.setStrokeWidth(wallThickness);
+                    contentPane.getChildren().add(mur);
+                }
+                
+                // --- DESSIN DES COINS (Jonctions) ---
+                if (i < hauteur - 1 && j < largeur - 1) {
+                    if (lab.getMurVerticaux()[i][j] || lab.getMurHorizontaux()[i][j]) { 
+                        Rectangle coin = new Rectangle(wallThickness, wallThickness, couleurMur);
+                        coin.setLayoutX(x + cellSize - wallThickness / 2);
+                        coin.setLayoutY(y + cellSize - wallThickness / 2);
+                        contentPane.getChildren().add(coin);
+                    }
+                }
+            }
+        }
+        
+        // 5. Dessiner le cadre extérieur (contour de la grille)
+        Rectangle cadre = new Rectangle(largeur * cellSize, hauteur * cellSize);
+        cadre.setFill(Color.TRANSPARENT);
+        cadre.setStroke(couleurMur);
+        cadre.setStrokeWidth(wallThickness); 
+        contentPane.getChildren().add(cadre);
+        
+        // ====================================================================
+        // === 6. AJOUT FINAL : DESSIN DU JOUEUR ET DE LA SORTIE PAR-DESSUS ===
+        // ====================================================================
+        
+        // A. Dessiner la SORTIE (YODA)
+        if (sortieX != -1 && sortieY != -1) {
+            double xSortie = sortieY * cellSize;
+            double ySortie = sortieX * cellSize;
+            
+            boolean sortieVisible = true;
+            if (vueLimitee) {
+                int dist = Math.abs(sortieX - joueurX) + Math.abs(sortieY - joueurY);
+                if (dist > rayon) { 
+                    sortieVisible = false;
+                }
+            }
+            
+            if (sortieVisible) {
+                StackPane sortieCell = createCharacterView(CellType.SORTIE, cellSize);
+                sortieCell.setLayoutX(xSortie);
+                sortieCell.setLayoutY(ySortie);
+                contentPane.getChildren().add(sortieCell);
+            }
+        }
+
+        // B. Dessiner le JOUEUR (R2D2) - TOUJOURS VISIBLE
+        if (joueurX != -1 && joueurY != -1) {
+            double xJoueur = joueurY * cellSize;
+            double yJoueur = joueurX * cellSize;
+            
+            StackPane joueurCell = createCharacterView(CellType.JOUEUR, cellSize);
+            joueurCell.setLayoutX(xJoueur);
+            joueurCell.setLayoutY(yJoueur);
+            contentPane.getChildren().add(joueurCell);
+        }
+
+        // 7. Ajouter le contentPane au drawingPane principal
+        drawingPane.getChildren().add(contentPane);
+        grid.add(drawingPane, 0, 0);
+        
+        // Afficher la minimap pour le labyrinthe parfait
+        afficheMiniMap(lab);
+    } 
+
 
     @Override
     public void update(Labyrinthe lab) {
-        grid.getChildren().clear();
 
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
 
-        double margin = 40;
+        double margin = 40; 
         double availableWidth = SCREEN_WIDTH - margin;
-        double availableHeight = SCREEN_HEIGHT - margin - 250; 
-        
+        double availableHeight = SCREEN_HEIGHT - margin - 300;
         double cellWidth = availableWidth / largeur;
         double cellHeight = availableHeight / hauteur;
-        double cellSize = Math.min(cellWidth, cellHeight);
+        double cellSize = Math.min(cellWidth, cellHeight); 
 
-        int rayon = 3;
-        boolean[][] casesMarquees = new boolean[hauteur][largeur];
+        
+        if (lab instanceof PerfectLabyrinthe perfectLab) {
+            dessinerLabyrintheParfait(perfectLab, cellSize);
+        } else {
+            // Logique du labyrinthe aléatoire/standard (avec murs épais)
+            grid.getChildren().clear(); 
+            
+            int rayon = 3;
 
-        int joueurX = -1, joueurY = -1;
-        for (int a = 0; a < hauteur; a++) {
-            for (int b = 0; b < largeur; b++) {
-                if (lab.getCell(a, b).getType() == CellType.JOUEUR) {
-                    joueurX = a;
-                    joueurY = b;
+            boolean[][] casesMarquees = new boolean[hauteur][largeur];
+
+            int joueurX = -1, joueurY = -1;
+            for (int a = 0; a < hauteur; a++) {
+                for (int b = 0; b < largeur; b++) {
+                    if (lab.getCell(a, b).getType() == CellType.JOUEUR) {
+                        joueurX = a;
+                        joueurY = b;
+                    }
                 }
             }
-        }
 
-        for (int i = 0; i < hauteur; i++) {
-            for (int j = 0; j < largeur; j++) {
+            for (int i = 0; i < hauteur; i++) {
+                for (int j = 0; j < largeur; j++) {
 
-                if (vueLimitee) {
-                    int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
-                    if (dist > rayon) {
-                        Rectangle obscur = new Rectangle(cellSize, cellSize);
-                        obscur.setFill(Color.BLACK);
-                        grid.add(obscur, j, i);
+                    if (vueLimitee) {
+                        int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
+                        if (dist > rayon) {
+                            Rectangle obscur = new Rectangle(cellSize, cellSize);
+                            obscur.setFill(Color.BLACK);
+                            grid.add(obscur, j, i);
+                            continue;
+                        }
+                    }
+
+                    if (casesMarquees[i][j])
                         continue;
-                    }
-                }
 
-                if (casesMarquees[i][j]) continue;
+                    Cells c = lab.getCell(i, j);
+                    ImageView imgView = null;
 
-                Cells c = lab.getCell(i, j);
-                ImageView imgView = null;
-
-                switch (c.getType()) {
-                    case JOUEUR -> {
-                        StackPane joueurCell = new StackPane();
-                        joueurCell.setPrefSize(cellSize, cellSize);
-
-                        if (fondFonceActive) {
-                            Rectangle fondRouge = new Rectangle(cellSize, cellSize);
-                            fondRouge.setFill(Color.BLUE);
-                            joueurCell.getChildren().add(fondRouge);
+                    switch (c.getType()) {
+                        case JOUEUR -> {
+                            StackPane joueurCell = createCharacterView(CellType.JOUEUR, cellSize);
+                            grid.add(joueurCell, j, i);
+                            casesMarquees[i][j] = true;
                         }
+                        case MUR -> {
+                            if (i + 1 < hauteur && j + 1 < largeur &&
+                                    lab.getCell(i, j).getType() == CellType.MUR &&
+                                    lab.getCell(i + 1, j).getType() == CellType.MUR &&
+                                    lab.getCell(i, j + 1).getType() == CellType.MUR &&
+                                    lab.getCell(i + 1, j + 1).getType() == CellType.MUR &&
+                                    !casesMarquees[i][j] && !casesMarquees[i + 1][j] && !casesMarquees[i][j + 1]
+                                    && !casesMarquees[i + 1][j + 1]) {
 
-                        ImageView joueurView = new ImageView(joueurImg);
-                        joueurView.setFitWidth(cellSize);
-                        joueurView.setFitHeight(cellSize);
-                        joueurCell.getChildren().add(joueurView);
+                                if (i + 2 < hauteur && j + 1 < largeur &&
+                                        lab.getCell(i + 2, j).getType() == CellType.MUR &&
+                                        lab.getCell(i + 2, j + 1).getType() == CellType.MUR &&
+                                        !casesMarquees[i + 2][j] && !casesMarquees[i + 2][j + 1]) {
+                                    ImageView fauconView = new ImageView(murImg3);
+                                    fauconView.setFitWidth(cellSize * 2);
+                                    fauconView.setFitHeight(cellSize * 3);
+                                    grid.add(fauconView, j, i, 2, 3);
+                                    casesMarquees[i + 2][j] = casesMarquees[i + 2][j + 1] = true;
+                                } else {
+                                    ImageView etoileView = new ImageView(murImg2);
+                                    etoileView.setFitWidth(cellSize * 2);
+                                    etoileView.setFitHeight(cellSize * 2);
+                                    grid.add(etoileView, j, i, 2, 2);
+                                }
+                                casesMarquees[i][j] = casesMarquees[i + 1][j] = casesMarquees[i][j
+                                        + 1] = casesMarquees[i + 1][j + 1] = true;
+                            } else
+                                imgView = new ImageView(murImg);
+                        }
+                        case SORTIE -> {
+                            StackPane sortieCell = createCharacterView(CellType.SORTIE, cellSize);
+                            grid.add(sortieCell, j, i);
+                            casesMarquees[i][j] = true;
+                        }
+                        case VIDE, CHEMIN -> imgView = new ImageView(videImg);
+                        default -> {
+                            Rectangle rect = new Rectangle(cellSize, cellSize);
+                            rect.setFill(Color.BLACK);
+                            grid.add(rect, j, i);
+                        }
+                    }
 
-                        grid.add(joueurCell, j, i);
+                    if (imgView != null && c.getType() != CellType.SORTIE) {
+                        imgView.setFitWidth(cellSize);
+                        imgView.setFitHeight(cellSize);
+                        grid.add(imgView, j, i);
                         casesMarquees[i][j] = true;
                     }
-                    case MUR -> {
-                        if (i + 1 < hauteur && j + 1 < largeur &&
-                                lab.getCell(i, j).getType() == CellType.MUR &&
-                                lab.getCell(i + 1, j).getType() == CellType.MUR &&
-                                lab.getCell(i, j + 1).getType() == CellType.MUR &&
-                                lab.getCell(i + 1, j + 1).getType() == CellType.MUR &&
-                                !casesMarquees[i][j] && !casesMarquees[i + 1][j] && !casesMarquees[i][j + 1]
-                                && !casesMarquees[i + 1][j + 1]) {
-
-                            if (i + 2 < hauteur && j + 1 < largeur &&
-                                    lab.getCell(i + 2, j).getType() == CellType.MUR &&
-                                    lab.getCell(i + 2, j + 1).getType() == CellType.MUR &&
-                                    !casesMarquees[i + 2][j] && !casesMarquees[i + 2][j + 1]) {
-                                ImageView fauconView = new ImageView(murImg3);
-                                fauconView.setFitWidth(cellSize * 2);
-                                fauconView.setFitHeight(cellSize * 3);
-                                grid.add(fauconView, j, i, 2, 3);
-                                casesMarquees[i + 2][j] = casesMarquees[i + 2][j + 1] = true;
-                            } else {
-                                ImageView etoileView = new ImageView(murImg2);
-                                etoileView.setFitWidth(cellSize * 2);
-                                etoileView.setFitHeight(cellSize * 2);
-                                grid.add(etoileView, j, i, 2, 2);
-                            }
-                            casesMarquees[i][j] = casesMarquees[i + 1][j] = casesMarquees[i][j + 1] = casesMarquees[i + 1][j + 1] = true;
-                        } else
-                            imgView = new ImageView(murImg);
-                    }
-                    case SORTIE -> {
-                        StackPane sortieCell = new StackPane();
-                        sortieCell.setPrefSize(cellSize, cellSize);
-                        if (fondFonceActive) {
-                            Rectangle fondRouge = new Rectangle(cellSize, cellSize);
-                            fondRouge.setFill(Color.GREEN);
-                            sortieCell.getChildren().add(fondRouge);
-                        }
-                        ImageView joueurView = new ImageView(sortieImg);
-                        joueurView.setFitWidth(cellSize);
-                        joueurView.setFitHeight(cellSize);
-                        sortieCell.getChildren().add(joueurView);
-                        grid.add(sortieCell, j, i);
-                        casesMarquees[i][j] = true;
-                    }
-                    case VIDE, CHEMIN -> imgView = new ImageView(videImg);
-                    default -> {
-                        Rectangle rect = new Rectangle(cellSize, cellSize);
-                        rect.setFill(Color.BLACK);
-                        grid.add(rect, j, i);
-                    }
-                }
-
-                if (imgView != null && c.getType() != CellType.SORTIE) {
-                    imgView.setFitWidth(cellSize);
-                    imgView.setFitHeight(cellSize);
-                    grid.add(imgView, j, i);
-                    casesMarquees[i][j] = true;
                 }
             }
+            afficheMiniMap(lab);
         }
-        afficheMiniMap(lab);
     }
 }

@@ -3,15 +3,16 @@ package view;
 import java.util.ArrayList;
 
 import controller.GameController;
+import javafx.geometry.Insets; // Ajout pour le padding
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane; // Ajout pour centrer le VBox
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.EtapeModel.NiveauConfiguration;
 import model.labyrinthe.Labyrinthe;
-import view.Niveau1;
 import controller.GestionnaireHistoire;
 import model.EtapeModel.Etape;
 
@@ -70,10 +71,12 @@ public class ModeHistoire {
 
         ArrayList<Button> niveauButtons = new ArrayList<>();
         int i = 0;
-
+        
+        // Niveaux terminés
         while (gestionnaireHistoire.history.getEtape(i) != null
                 && gestionnaireHistoire.history.getEtape(i).isFinish()) {
             Button niveauBtn = new Button("Étape " + (i + 1));
+            niveauBtn.getStyleClass().add("button");
             final int index = i;
             niveauBtn.setOnAction(e -> {
                 gestionnaireHistoire.history.setCurrentEtapeIndex(index);
@@ -82,9 +85,11 @@ public class ModeHistoire {
             niveauButtons.add(niveauBtn);
             i++;
         }
-
+        
+        // Niveau actuel (en cours)
         if (gestionnaireHistoire.history.getEtape(i) != null) {
             Button nextlvl = new Button("Étape " + (i + 1) + " (En cours)");
+            nextlvl.getStyleClass().add("button");
             final int idx = i;
             nextlvl.setOnAction(e -> {
                 gestionnaireHistoire.history.setCurrentEtapeIndex(idx);
@@ -93,23 +98,42 @@ public class ModeHistoire {
             niveauButtons.add(nextlvl);
             i++;
         }
-
+        
+        // Niveaux verrouillés
         while (gestionnaireHistoire.history.getEtape(i) != null) {
             Button niveauBtn = new Button("Étape " + (i + 1) + " (Verrouillé)");
+            niveauBtn.getStyleClass().add("button");
             niveauBtn.setDisable(true);
             niveauButtons.add(niveauBtn);
             i++;
         }
 
         Button retourBtn = new Button("Retour au menu");
+        retourBtn.getStyleClass().add("quitter-button"); 
 
-        VBox vbox = new VBox(30, titreLabel);
+        VBox vbox = new VBox(15, titreLabel);
+        vbox.getStyleClass().add("menu-vbox");
         vbox.getChildren().addAll(niveauButtons);
+        
+        // Appliquer la classe .premier-bouton au premier bouton de niveau si l'array n'est pas vide
+        if (!niveauButtons.isEmpty()) {
+            niveauButtons.get(0).getStyleClass().add("premier-bouton");
+        }
+        
         vbox.getChildren().add(retourBtn);
         vbox.setAlignment(Pos.CENTER);
+        
+        // Configuration de la mise en page
+        vbox.setPadding(new Insets(40, 50, 40, 50));
+        vbox.setMaxWidth(500);
 
         retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));
+        
+        StackPane root = new StackPane(vbox);
 
-        return new Scene(vbox, 1920, 1000);
+        Scene scene = new Scene(root, 1920, 1000);
+        scene.getStylesheets().add(ModeHistoire.class.getResource("/ressources/starwars.css").toExternalForm());
+
+        return scene;
     }
 }
