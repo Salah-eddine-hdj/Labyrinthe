@@ -54,6 +54,8 @@ public class PerfectLabyrinthe extends Labyrinthe {
 
 
 
+
+
     private List<int[]> voisinsNonVisites(int ligne, int colonne, boolean[][] visite) {
         List<int[]> v = new ArrayList<>();
 
@@ -70,12 +72,21 @@ public class PerfectLabyrinthe extends Labyrinthe {
     }
 
     private void enleverMur(int l1, int c1, int l2, int c2) {
-        if (l1 == l2) {
-            murVerticaux[l1][Math.min(c1, c2)] = false;
-        } else if (c1 == c2) {
-            murHorizontaux[Math.min(l1, l2)][c1] = false;
+    if (l1 == l2) {
+        int murColIndex = Math.min(c1, c2);
+        
+        if (murColIndex >= 0 && murColIndex < largeur - 1) {
+            murVerticaux[l1][murColIndex] = false;
         }
     }
+    else if (c1 == c2) {
+        int murLigneIndex = Math.min(l1, l2);
+        
+        if (murLigneIndex >= 0 && murLigneIndex < hauteur - 1) {
+            murHorizontaux[murLigneIndex][c1] = false;
+        }
+    }
+}
 
     public void generate() {
         boolean[][] visite = new boolean[hauteur][largeur];
@@ -149,6 +160,14 @@ public class PerfectLabyrinthe extends Labyrinthe {
             System.out.print("+---");
         }
         System.out.println("+");
+    }
+
+    public boolean[][] getMurHorizontaux(){
+        return murHorizontaux;
+    }
+
+    public boolean[][] getMurVerticaux(){
+        return murVerticaux;
     }
 
     public static void main(String[] args) {

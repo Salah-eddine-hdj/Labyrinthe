@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 import model.Cells;
 import model.labyrinthe.CellType;
 import model.labyrinthe.Labyrinthe;
+import model.labyrinthe.PerfectLabyrinthe; // NOUVEAU
 import view.LabyrintheObservateur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -24,9 +25,13 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.Pane;
 import javafx.geometry.Insets;
+import javafx.scene.shape.Line; // NOUVEAU
+import javafx.scene.layout.Background; // NOUVEAU
+import javafx.scene.layout.BackgroundFill; // NOUVEAU
+import javafx.scene.layout.CornerRadii; // NOUVEAU
 
 import java.util.Random;
-import javafx.scene.paint.Color;
+// import javafx.scene.paint.Color; // Déjà importé
 
 public class NiveauLibre implements LabyrintheObservateur {
 
@@ -44,8 +49,8 @@ public class NiveauLibre implements LabyrintheObservateur {
 
 
     private boolean fondFonceActive = false;
-    // final Image murImg_ = new Image("src/view/ressources/TIE_Fighter.png");
     
+    // Les ressources doivent être accessibles via le classpath
     Image joueurImg = new Image(getClass().getResourceAsStream("/ressources/R2D2.png"));
     Image sortieImg = new Image(getClass().getResourceAsStream("/ressources/yoda.png"));
     Image videImg = new Image(getClass().getResourceAsStream("/ressources/fond.png"));
@@ -82,23 +87,28 @@ public class NiveauLibre implements LabyrintheObservateur {
         VBox vBoxGlobale = new VBox(20);
         HBox hBox = new HBox(20);
         HBox hBoxEnBas = new HBox(20);
-        this.grid = new GridPane();
+        
+        // Initialiser la grille avec un Pane général si c'est un PerfectLabyrinthe
+        // Pour les PerfectLabyrinthe, on préfère un Pane pour dessiner les lignes minces
+        if (labyrinthe instanceof PerfectLabyrinthe) {
+            this.grid = new GridPane(); // On utilise toujours GridPane pour aligner les cellules, mais on dessine les murs par-dessus ou à côté
+        } else {
+            this.grid = new GridPane();
+        }
+
         grid.setAlignment(javafx.geometry.Pos.CENTER);
         Label description = new Label("Utilisez les touches fléchées pour déplacer R2D2 jusqu'à Yoda !");
         description.setAlignment(javafx.geometry.Pos.CENTER);
         description.setTextFill(Color.BLACK);
-        description.setMaxWidth(Double.MAX_VALUE); // Fait en sorte que le label prenne toute la largeur disponible
+        description.setMaxWidth(Double.MAX_VALUE);
 
         update(labyrinthe);
 
         CheckBox checkboxFond = new CheckBox("Mode daltonien");
         checkboxFond.selectedProperty().addListener((obs, oldValue, newValue) -> {
-            fondFonceActive = newValue; // Met à jour l'état du mode daltonien
-            if (newValue) {
-                grid.setStyle("-fx-background-color: #1a1a1a;");
-            } else {
-                grid.setStyle("-fx-background-color: white;");
-            }
+            fondFonceActive = newValue;
+            // La couleur de fond est gérée par la méthode de mise à jour si la cellule est VIDE/CHEMIN/JOUEUR/SORTIE
+            update(labyrinthe); 
         });
 
         Button retourBtn = new Button("Retour");
@@ -121,7 +131,13 @@ public class NiveauLibre implements LabyrintheObservateur {
     }
 
     private void afficheMiniMap(Labyrinthe lab) {
-
+        // La logique de la minimap n'a pas besoin de changement majeur car elle se base
+        // sur CellType, qui est commun aux deux modèles,
+        // même si le PerfectLabyrinthe n'a pas de CellType.MUR dans ses cases
+        // (les murs sont entre les cases).
+        // Cependant, comme la structure de Cells est conservée dans PerfectLabyrinthe,
+        // on suppose qu'elle fonctionne.
+        
         GraphicsContext gc = minimap.getGraphicsContext2D();
         gc.clearRect(0, 0, MINIMAP_SIZE, MINIMAP_SIZE);
 
@@ -130,13 +146,16 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         double cellW = MINIMAP_SIZE / (double) w;
         double cellH = MINIMAP_SIZE / (double) h;
-
+        
+        // Si c'est un PerfectLabyrinthe, toutes les cases sont vues comme VIDE/CHEMIN,
+        // sauf le joueur et la sortie.
+        
         for (int i = 0; i < h; i++) {
             for (int j = 0; j < w; j++) {
                 CellType t = lab.getCell(i, j).getType();
 
                 switch (t) {
-                    case MUR -> gc.setFill(Color.BLACK);
+                    case MUR -> gc.setFill(Color.BLACK); // Devrait être rare/absent dans PerfectLabyrinthe
                     case VIDE, CHEMIN -> gc.setFill(Color.WHITE);
                     case SORTIE -> gc.setFill(Color.GREEN);
                     case JOUEUR -> gc.setFill(Color.BLUE);
@@ -146,23 +165,151 @@ public class NiveauLibre implements LabyrintheObservateur {
             }
         }
     }
+    
+    /**
+     * Nouvelle méthode de dessin pour les Labyrinthes Parfaits (Wall-based).
+     * Utilise des objets Line pour représenter les murs minces.
+     */
+    // Dans view.NiveauLibre.java
+
+// Dans view.NiveauLibre.java
+
+private void dessinerLabyrintheParfait(PerfectLabyrinthe lab, double cellSize) {
+    
+    grid.getChildren().clear(); 
+
+    int hauteur = lab.getHauteur();
+    int largeur = lab.getLargeur();
+    
+    // Le Pane drawingPane est le conteneur du labyrinthe
+    Pane drawingPane = new Pane();
+    drawingPane.setPrefSize(largeur * cellSize, hauteur * cellSize);
+    
+    Color couleurMur = fondFonceActive ? Color.WHITE : Color.BLACK;
+    Color couleurChemin = fondFonceActive ? Color.DARKGRAY : Color.WHITE;
+    double wallThickness = 3.0; // Augmenter l'épaisseur pour ressembler à l'image
+    int rayon = 3; 
+
+    // 1. Trouver la position du joueur 
+    int joueurX = -1, joueurY = -1;
+    for (int a = 0; a < hauteur; a++) {
+        for (int b = 0; b < largeur; b++) {
+            if (lab.getCell(a, b).getType() == CellType.JOUEUR) {
+                joueurX = a;
+                joueurY = b;
+                break;
+            }
+        }
+        if (joueurX != -1) break;
+    }
+    
+    // 2. Dessiner le FOND UNIFORME de toute la grille (chemin)
+    Rectangle fondGrille = new Rectangle(largeur * cellSize, hauteur * cellSize, couleurChemin);
+    drawingPane.getChildren().add(fondGrille);
+
+    // 3. Dessiner les CELLULES, JEU ET MURS
+    for (int i = 0; i < hauteur; i++) {
+        for (int j = 0; j < largeur; j++) {
+            
+            Cells c = lab.getCell(i, j);
+            double x = j * cellSize;
+            double y = i * cellSize;
+            
+            // --- A. GESTION DE LA VUE LIMITÉE ---
+            boolean isVisible = true;
+            if (vueLimitee) {
+                int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
+                if (dist > rayon) {
+                    isVisible = false;
+                    Rectangle obscur = new Rectangle(cellSize, cellSize, Color.BLACK);
+                    obscur.setLayoutX(x);
+                    obscur.setLayoutY(y);
+                    drawingPane.getChildren().add(obscur);
+                    continue; 
+                }
+            }
+            
+            // --- B. DESSIN DU JOUEUR/SORTIE (PAR-DESSUS LE FOND) ---
+            if (c.getType() == CellType.JOUEUR) {
+                ImageView joueurView = new ImageView(joueurImg);
+                joueurView.setFitWidth(cellSize);
+                joueurView.setFitHeight(cellSize);
+                joueurView.setLayoutX(x);
+                joueurView.setLayoutY(y);
+                drawingPane.getChildren().add(joueurView);
+            } else if (c.getType() == CellType.SORTIE) {
+                ImageView sortieView = new ImageView(sortieImg);
+                sortieView.setFitWidth(cellSize);
+                sortieView.setFitHeight(cellSize);
+                sortieView.setLayoutX(x);
+                sortieView.setLayoutY(y);
+                drawingPane.getChildren().add(sortieView);
+            }
+            
+            // --- C. DESSIN DES MURS MINCES (LIGNES) ---
+            
+            // Mur à DROITE de la cellule (colonne j+1)
+            if (j < largeur - 1 && lab.getMurVerticaux()[i][j]) {
+                Line mur = new Line(x + cellSize, y, x + cellSize, y + cellSize);
+                mur.setStroke(couleurMur);
+                mur.setStrokeWidth(wallThickness);
+                drawingPane.getChildren().add(mur);
+            }
+            
+            // Mur en BAS de la cellule (ligne i+1)
+            if (i < hauteur - 1 && lab.getMurHorizontaux()[i][j]) {
+                Line mur = new Line(x, y + cellSize, x + cellSize, y + cellSize);
+                mur.setStroke(couleurMur);
+                mur.setStrokeWidth(wallThickness);
+                drawingPane.getChildren().add(mur);
+            }
+            
+            // --- D. DESSIN DES COINS (pour assurer la continuité des murs) ---
+            // Les coins sont essentiels pour relier les segments de murs
+            if (i < hauteur - 1 && j < largeur - 1) {
+                if (lab.getMurVerticaux()[i][j] || lab.getMurHorizontaux()[i][j] ||
+                    lab.getMurVerticaux()[i][j+1] || lab.getMurHorizontaux()[i+1][j]) { // Vérifier les 4 murs adjacents au coin
+                    Rectangle coin = new Rectangle(wallThickness, wallThickness, couleurMur);
+                    coin.setLayoutX(x + cellSize - wallThickness / 2);
+                    coin.setLayoutY(y + cellSize - wallThickness / 2);
+                    drawingPane.getChildren().add(coin);
+                }
+            }
+        }
+    }
+    
+    // 4. Dessiner le cadre extérieur (contour de la grille)
+    Rectangle cadre = new Rectangle(largeur * cellSize, hauteur * cellSize);
+    cadre.setFill(Color.TRANSPARENT);
+    cadre.setStroke(couleurMur);
+    cadre.setStrokeWidth(wallThickness); // Épaisseur normale pour le cadre
+    drawingPane.getChildren().add(cadre);
+
+    // 5. Ajouter le pane de dessin à la grille principale
+    grid.add(drawingPane, 0, 0);
+} 
 
 
+    // MÉTHODE UPDATE MODIFIÉE
     @Override
     public void update(Labyrinthe lab) {
-        grid.getChildren().clear();
 
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
 
-        double margin = 40; // marge autour du labyrinthe
+        // Calcul de la taille de cellule (identique pour les deux modes)
+        double margin = 40; 
         double availableWidth = SCREEN_WIDTH - margin;
-        double availableHeight = SCREEN_HEIGHT - margin - 300; // laisse de la place en bas pour le bouton "Retour"
+        double availableHeight = SCREEN_HEIGHT - margin - 300;
         double cellWidth = availableWidth / largeur;
         double cellHeight = availableHeight / hauteur;
-        double cellSize = Math.min(cellWidth, cellHeight); // redimensionne les cases pour qu'elles soient carrées
+        double cellSize = Math.min(cellWidth, cellHeight); 
 
-        int rayon = 3; // rayon de la vue du joueur
+        
+        if (lab instanceof PerfectLabyrinthe perfectLab) {
+            dessinerLabyrintheParfait(perfectLab, cellSize);
+        } else {
+            int rayon = 3; // rayon de la vue du joueur
 
         boolean[][] casesMarquees = new boolean[hauteur][largeur]; // marque les cases déjà utilisées
 
@@ -283,4 +430,7 @@ public class NiveauLibre implements LabyrintheObservateur {
         }
         afficheMiniMap(lab); // Affiche la minimap
     }
+
+}
+
 }
