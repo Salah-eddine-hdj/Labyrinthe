@@ -66,19 +66,36 @@ public class GameController {
         }
     }
 
-    public void gererSortie(Labyrinthe lab) {
-        // Ne gère que l'extension pour le type 'Labyrinthe' (Aléatoire Cell-based)
-        Labyrinthe nouveauLab = new Labyrinthe((int) (lab.getLargeur() * SIZE_INCREMENT),
-                (int) (lab.getHauteur() * SIZE_INCREMENT),
-                (lab.getPourcentMur() * MUR_DENSITY_INCREMENT));
+public void gererSortie(Labyrinthe lab) {
+    
+    int largeurActuelle = lab.getLargeur();
+    int hauteurActuelle = lab.getHauteur();
+    
+    Labyrinthe nouveauLab;
+
+    if (lab instanceof PerfectLabyrinthe perfectLab) {
+        
+        int distanceMinimale = perfectLab.getDistanceMinimale();
+        
+        nouveauLab = new PerfectLabyrinthe(largeurActuelle, hauteurActuelle, distanceMinimale);
+
+    } else {
+        
+        int nouvelleLargeur = (int) (largeurActuelle * SIZE_INCREMENT);
+        int nouvelleHauteur = (int) (hauteurActuelle * SIZE_INCREMENT);
+        double nouveauPourcentMur = lab.getPourcentMur() * MUR_DENSITY_INCREMENT;
+        
+        nouveauLab = new Labyrinthe(nouvelleLargeur, nouvelleHauteur, nouveauPourcentMur);
         nouveauLab.generate();
-        if (view != null) {
-            lab.supprimerObservateur(view);
-            nouveauLab.ajouterObservateur(view);
-        }
-        this.labyrinthe = nouveauLab;
-        nouveauLab.notifierObservateurs();
     }
+
+    if (view != null) {
+        lab.supprimerObservateur(view);
+        nouveauLab.ajouterObservateur(view);
+    }
+    this.labyrinthe = nouveauLab;
+    nouveauLab.notifierObservateurs();
+}
 
     /**
      * Vérifie si le joueur peut se déplacer de (ligneActu, colActu) vers (ligneDest, colDest).

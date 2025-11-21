@@ -174,6 +174,11 @@ public class PerfectLabyrinthe extends Labyrinthe {
         return murHorizontaux;
     }
 
+
+    public int getDistanceMinimale() {
+        return distanceMin;
+    }
+
     public boolean[][] getMurVerticaux(){
         return murVerticaux;
     }
