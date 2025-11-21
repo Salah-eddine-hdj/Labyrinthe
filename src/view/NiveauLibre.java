@@ -22,14 +22,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.Pane;
-import javafx.geometry.Insets;
 import javafx.scene.shape.Line;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
-import javafx.scene.CacheHint; // IMPORT NÉCESSAIRE POUR L'OPTIMISATION
-
-import java.util.Random;
+import javafx.scene.CacheHint;
 
 public class NiveauLibre implements LabyrintheObservateur {
 
@@ -47,7 +41,6 @@ public class NiveauLibre implements LabyrintheObservateur {
 
     private boolean fondFonceActive = false;
     
-    // Les ressources doivent être accessibles via le classpath
     Image joueurImg = new Image(getClass().getResourceAsStream("/ressources/R2D2.png"));
     Image sortieImg = new Image(getClass().getResourceAsStream("/ressources/yoda.png"));
     Image videImg = new Image(getClass().getResourceAsStream("/ressources/fond.png"));
@@ -55,13 +48,11 @@ public class NiveauLibre implements LabyrintheObservateur {
     Image murImg2 = new Image(getClass().getResourceAsStream("/ressources/etoile_noire.png"));
     Image murImg3 = new Image(getClass().getResourceAsStream("/ressources/faucon_millenium.png"));
 
-    // Méthode Statique de Factory (appelée par ModeLibre)
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl, boolean vueLimitee) {
         NiveauLibre niveauLibre = new NiveauLibre(primaryStage, previousScene, lab, ctrl, vueLimitee);
         return niveauLibre.createScene();
     }
 
-    // Constructeur (reçoit le Modèle et le Contrôleur)
     public NiveauLibre(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl, boolean vueLimitee) {
         this.stage = primaryStage;
         this.menuScene = previousScene;
@@ -77,20 +68,13 @@ public class NiveauLibre implements LabyrintheObservateur {
         }
     }
 
-    // Méthode pour créer et configurer la scène
     public Scene createScene() {
         VBox vBoxInfomationsJeux = new VBox(20);
         VBox vBoxGlobale = new VBox(20);
         HBox hBox = new HBox(20);
         HBox hBoxEnBas = new HBox(20);
         
-        // Initialiser la grille avec un Pane général si c'est un PerfectLabyrinthe
-        if (labyrinthe instanceof PerfectLabyrinthe) {
-            this.grid = new GridPane(); 
-        } else {
-            this.grid = new GridPane();
-        }
-
+        this.grid = new GridPane();
         grid.setAlignment(javafx.geometry.Pos.CENTER);
         
         grid.setCache(true);
@@ -174,7 +158,6 @@ public class NiveauLibre implements LabyrintheObservateur {
         double wallThickness = 3.0; 
         int rayon = 3; 
 
-        // 1. Trouver la position du joueur 
         int joueurX = -1, joueurY = -1;
         for (int a = 0; a < hauteur; a++) {
             for (int b = 0; b < largeur; b++) {
@@ -187,11 +170,9 @@ public class NiveauLibre implements LabyrintheObservateur {
             if (joueurX != -1) break;
         }
         
-        // 2. Dessiner le FOND UNIFORME de toute la grille (chemin)
         Rectangle fondGrille = new Rectangle(largeur * cellSize, hauteur * cellSize, couleurChemin);
         drawingPane.getChildren().add(fondGrille);
 
-        // 3. Dessiner les CELLULES, JEU ET MURS
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
                 
@@ -199,12 +180,9 @@ public class NiveauLibre implements LabyrintheObservateur {
                 double x = j * cellSize;
                 double y = i * cellSize;
                 
-                // --- A. GESTION DE LA VUE LIMITÉE ---
-                boolean isVisible = true;
                 if (vueLimitee) {
                     int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
                     if (dist > rayon) {
-                        isVisible = false;
                         Rectangle obscur = new Rectangle(cellSize, cellSize, Color.BLACK);
                         obscur.setLayoutX(x);
                         obscur.setLayoutY(y);
@@ -230,7 +208,6 @@ public class NiveauLibre implements LabyrintheObservateur {
                 }
                 
                 
-                // Mur à DROITE de la cellule (colonne j+1)
                 if (j < largeur - 1 && lab.getMurVerticaux()[i][j]) {
                     Line mur = new Line(x + cellSize, y, x + cellSize, y + cellSize);
                     mur.setStroke(couleurMur);
@@ -238,7 +215,6 @@ public class NiveauLibre implements LabyrintheObservateur {
                     drawingPane.getChildren().add(mur);
                 }
                 
-                // Mur en BAS de la cellule (ligne i+1)
                 if (i < hauteur - 1 && lab.getMurHorizontaux()[i][j]) {
                     Line mur = new Line(x, y + cellSize, x + cellSize, y + cellSize);
                     mur.setStroke(couleurMur);
@@ -246,10 +222,8 @@ public class NiveauLibre implements LabyrintheObservateur {
                     drawingPane.getChildren().add(mur);
                 }
                 
-                // --- D. DESSIN DES COINS (pour assurer la continuité des murs) ---
                 if (i < hauteur - 1 && j < largeur - 1) {
-                    if (lab.getMurVerticaux()[i][j] || lab.getMurHorizontaux()[i][j] ||
-                        lab.getMurVerticaux()[i][j+1] || lab.getMurHorizontaux()[i+1][j]) { 
+                    if (lab.getMurVerticaux()[i][j] || lab.getMurHorizontaux()[i][j]) { 
                         Rectangle coin = new Rectangle(wallThickness, wallThickness, couleurMur);
                         coin.setLayoutX(x + cellSize - wallThickness / 2);
                         coin.setLayoutY(y + cellSize - wallThickness / 2);
@@ -275,7 +249,6 @@ public class NiveauLibre implements LabyrintheObservateur {
         int hauteur = lab.getHauteur();
         int largeur = lab.getLargeur();
 
-        // Calcul de la taille de cellule (inchangé)
         double margin = 40; 
         double availableWidth = SCREEN_WIDTH - margin;
         double availableHeight = SCREEN_HEIGHT - margin - 300;
@@ -285,18 +258,14 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         
         if (lab instanceof PerfectLabyrinthe perfectLab) {
-            // Le dessin du labyrinthe parfait est déjà optimisé par un redraw complet du Pane.
             dessinerLabyrintheParfait(perfectLab, cellSize);
         } else {
-            // CORRECTION BUG CRITIQUE : Nettoyer la grille avant de redessiner.
-            // Sans cela, les éléments s'accumulent (d'où le lag et les bugs d'affichage).
             grid.getChildren().clear(); 
 
-            int rayon = 3; // rayon de la vue du joueur
+            int rayon = 3;
 
-            boolean[][] casesMarquees = new boolean[hauteur][largeur]; // marque les cases déjà utilisées
+            boolean[][] casesMarquees = new boolean[hauteur][largeur];
 
-            // Trouver la position du joueur
             int joueurX = -1, joueurY = -1;
             for (int a = 0; a < hauteur; a++) {
                 for (int b = 0; b < largeur; b++) {
@@ -310,7 +279,7 @@ public class NiveauLibre implements LabyrintheObservateur {
             for (int i = 0; i < hauteur; i++) {
                 for (int j = 0; j < largeur; j++) {
 
-                    if (vueLimitee) { // Gestion de la vue du joueur
+                    if (vueLimitee) {
                         int dist = Math.abs(i - joueurX) + Math.abs(j - joueurY);
                         if (dist > rayon) {
                             Rectangle obscur = new Rectangle(cellSize, cellSize);
@@ -346,7 +315,6 @@ public class NiveauLibre implements LabyrintheObservateur {
                             casesMarquees[i][j] = true;
                         }
                         case MUR -> {
-                            // Condition pour afficher l'etoile noire (2x2 murs)
                             if (i + 1 < hauteur && j + 1 < largeur &&
                                     lab.getCell(i, j).getType() == CellType.MUR &&
                                     lab.getCell(i + 1, j).getType() == CellType.MUR &&
@@ -355,7 +323,6 @@ public class NiveauLibre implements LabyrintheObservateur {
                                     !casesMarquees[i][j] && !casesMarquees[i + 1][j] && !casesMarquees[i][j + 1]
                                     && !casesMarquees[i + 1][j + 1]) {
 
-                                // Condition pour afficher le faucon millenium (2x3 murs)
                                 if (i + 2 < hauteur && j + 1 < largeur &&
                                         lab.getCell(i + 2, j).getType() == CellType.MUR &&
                                         lab.getCell(i + 2, j + 1).getType() == CellType.MUR &&
@@ -410,8 +377,7 @@ public class NiveauLibre implements LabyrintheObservateur {
                     }
                 }
             }
-            afficheMiniMap(lab); // Affiche la minimap
+            afficheMiniMap(lab);
         }
-
     }
 }

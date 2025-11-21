@@ -53,7 +53,6 @@ public class ModeLibre {
         VBox randomOptions = new VBox(15, pourcentMurLabel, pourcentMurField);
         randomOptions.setAlignment(Pos.CENTER);
         
-        // --- 4. Options Parfaites (Distance Min) ---
         Label minDistanceLabel = new Label("Distance min (facultatif) :");
         TextField minDistanceField = new TextField("10");
         minDistanceField.setPrefWidth(120);
@@ -62,7 +61,6 @@ public class ModeLibre {
         VBox perfectOptions = new VBox(15, minDistanceLabel, minDistanceField);
         perfectOptions.setAlignment(Pos.CENTER);
         
-        // --- 5. Conteneur Dynamique ---
         VBox optionsContainer = new VBox();
         optionsContainer.setAlignment(Pos.CENTER);
         optionsContainer.getChildren().addAll(randomOptions, commonDimensions);
@@ -79,7 +77,6 @@ public class ModeLibre {
             optionsContainer.getChildren().addAll(spacer, commonDimensions);
         });
         
-        // --- 6. Checkbox Vue ---
         CheckBox checkboxVue = new CheckBox("Vue limitee");
         boolean[] vueLimitee = { false };
 
@@ -87,11 +84,9 @@ public class ModeLibre {
             vueLimitee[0] = newValue;
         });
 
-        // --- 7. Boutons ---
         Button validerButton = new Button("Lancer la simulation");
         validerButton.getStyleClass().add("button");
-        validerButton.getStyleClass().add("premier-bouton"); // AJOUT : Style de coin supérieur arrondi
-        validerButton.setPrefWidth(500); 
+        validerButton.getStyleClass().add("premier-bouton"); 
         validerButton.setPrefHeight(65);
 
         Button retourBtn = new Button("Retour au menu");
@@ -102,7 +97,6 @@ public class ModeLibre {
         VBox errorContainer = new VBox(); 
         errorContainer.setAlignment(Pos.CENTER);
         
-        // --- 8. Logique de Validation ---
         validerButton.setOnAction(e -> {
             errorContainer.getChildren().clear();
             Labyrinthe labyrinthe = null;
