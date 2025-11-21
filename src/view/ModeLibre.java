@@ -1,146 +1,174 @@
 package view;
 
 import controller.GameController;
+import javafx.geometry.Insets; 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*; // Utilisé pour RadioButton, ToggleGroup
+import javafx.scene.control.*; 
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import model.labyrinthe.Labyrinthe;
-import model.labyrinthe.PerfectLabyrinthe; // Nouvel Import
-// import javafx.scene.control.CheckBox; // Déjà inclus via control.*
+import model.labyrinthe.PerfectLabyrinthe; 
 
 public class ModeLibre {
 
     public static Scene getScene(Stage primaryStage, Scene menuScene) {
-
+        
         // --- 1. Choix du Type de Labyrinthe ---
         Label typeLabel = new Label("Choisir le type de labyrinthe :");
+        
         ToggleGroup typeGroup = new ToggleGroup();
-        RadioButton randomRadio = new RadioButton("Aléatoire ");
+        RadioButton randomRadio = new RadioButton("Aleatoire "); 
         RadioButton perfectRadio = new RadioButton("Parfait ");
+        
         randomRadio.setToggleGroup(typeGroup);
         perfectRadio.setToggleGroup(typeGroup);
-        randomRadio.setSelected(true); // Sélection par défaut
-
-        HBox radioButtons = new HBox(30, randomRadio, perfectRadio);
+        randomRadio.setSelected(true);
+        
+        HBox radioButtons = new HBox(40, randomRadio, perfectRadio);
         radioButtons.setAlignment(Pos.CENTER);
-
 
         // --- 2. Options Communes (Hauteur, Largeur) ---
         Label hauteurLabel = new Label("Hauteur :");
-        TextField hauteurField = new TextField("");
-        hauteurField.setMaxWidth(100);
+        TextField hauteurField = new TextField("21");
+        hauteurField.setPrefWidth(100);
+        hauteurField.setAlignment(Pos.CENTER);
         
         Label largeurLabel = new Label("Largeur :");
-        TextField largeurField = new TextField("");
-        largeurField.setMaxWidth(100);
+        TextField largeurField = new TextField("41");
+        largeurField.setPrefWidth(100);
+        largeurField.setAlignment(Pos.CENTER);
 
         HBox commonDimensions = new HBox(30, hauteurLabel, hauteurField, largeurLabel, largeurField);
         commonDimensions.setAlignment(Pos.CENTER);
         
-        
         // --- 3. Options Aléatoires (Murs) ---
-        Label pourcentMurLabel = new Label("Pourcentage de murs (0 à 100%) :");
-        TextField pourcentMurField = new TextField("");
-        pourcentMurField.setMaxWidth(100);
-        VBox randomOptions = new VBox(10, pourcentMurLabel, pourcentMurField);
+        Label pourcentMurLabel = new Label("Pourcentage de murs (0-100%) :");
+        TextField pourcentMurField = new TextField("40");
+        pourcentMurField.setPrefWidth(120);
+        pourcentMurField.setAlignment(Pos.CENTER);
+
+        VBox randomOptions = new VBox(15, pourcentMurLabel, pourcentMurField);
         randomOptions.setAlignment(Pos.CENTER);
         
-        
         // --- 4. Options Parfaites (Distance Min) ---
-        Label minDistanceLabel = new Label("Distance minimale (chemin le plus court) :");
-        TextField minDistanceField = new TextField("");
-        minDistanceField.setMaxWidth(100);
-        VBox perfectOptions = new VBox(10, minDistanceLabel, minDistanceField);
-        perfectOptions.setAlignment(Pos.CENTER);
+        Label minDistanceLabel = new Label("Distance min (facultatif) :");
+        TextField minDistanceField = new TextField("10");
+        minDistanceField.setPrefWidth(120);
+        minDistanceField.setAlignment(Pos.CENTER);
 
+        VBox perfectOptions = new VBox(15, minDistanceLabel, minDistanceField);
+        perfectOptions.setAlignment(Pos.CENTER);
         
         // --- 5. Conteneur Dynamique ---
-        VBox optionsContainer = new VBox(20, randomOptions, commonDimensions);
+        VBox optionsContainer = new VBox();
         optionsContainer.setAlignment(Pos.CENTER);
+        optionsContainer.getChildren().addAll(randomOptions, commonDimensions);
 
-        // Logique d'affichage dynamique des options
         typeGroup.selectedToggleProperty().addListener((obs, oldVal, newVal) -> {
             optionsContainer.getChildren().clear();
-            optionsContainer.getChildren().add(commonDimensions);
             if (randomRadio.isSelected()) {
-                optionsContainer.getChildren().add(0, randomOptions);
+                optionsContainer.getChildren().add(randomOptions);
             } else if (perfectRadio.isSelected()) {
-                optionsContainer.getChildren().add(0, perfectOptions);
+                optionsContainer.getChildren().add(perfectOptions);
             }
+            VBox spacer = new VBox();
+            spacer.setMinHeight(20);
+            optionsContainer.getChildren().addAll(spacer, commonDimensions);
         });
         
-        
-        // --- 6. Autres Contrôles et Boutons ---
-        CheckBox checkboxVue = new CheckBox("Vue limitée");
+        // --- 6. Checkbox Vue ---
+        CheckBox checkboxVue = new CheckBox("Vue limitee");
         boolean[] vueLimitee = { false };
 
         checkboxVue.selectedProperty().addListener((obs, oldValue, newValue) -> {
             vueLimitee[0] = newValue;
         });
 
-        Button validerButton = new Button("Créer le labyrinthe");
+        // --- 7. Boutons ---
+        Button validerButton = new Button("Lancer la simulation");
+        validerButton.getStyleClass().add("button");
+        validerButton.getStyleClass().add("premier-bouton"); // AJOUT : Style de coin supérieur arrondi
+        validerButton.setPrefWidth(500); 
+        validerButton.setPrefHeight(65);
+
         Button retourBtn = new Button("Retour au menu");
+        retourBtn.getStyleClass().add("quitter-button");
+        retourBtn.setPrefWidth(500);
+        retourBtn.setPrefHeight(65);
         
-        VBox errorContainer = new VBox(); // Conteneur pour les messages d'erreur
+        VBox errorContainer = new VBox(); 
         errorContainer.setAlignment(Pos.CENTER);
         
-        
-        // --- 7. Logique du Bouton Valider ---
+        // --- 8. Logique de Validation ---
         validerButton.setOnAction(e -> {
             errorContainer.getChildren().clear();
             Labyrinthe labyrinthe = null;
             
             try {
-                int largeur = Integer.parseInt(largeurField.getText());
-                int hauteur = Integer.parseInt(hauteurField.getText());
+                if(largeurField.getText().trim().isEmpty() || hauteurField.getText().trim().isEmpty()) 
+                    throw new NumberFormatException("Dimensions manquantes");
+
+                int largeur = Integer.parseInt(largeurField.getText().trim());
+                int hauteur = Integer.parseInt(hauteurField.getText().trim());
 
                 if (randomRadio.isSelected()) {
-                    // Création du Labyrinthe ALÉATOIRE (Cell-based)
-                    double pourcentMur = Double.parseDouble(pourcentMurField.getText().replace("%", "").replace(",", "."));
+                    String textMur = pourcentMurField.getText().replace("%", "").replace(",", ".").trim();
+                    double pourcentMur = textMur.isEmpty() ? 0.4 : Double.parseDouble(textMur);
 
                     if (pourcentMur <= 0 || pourcentMur >= 100) {
-                        throw new NumberFormatException("Le pourcentage de murs doit être entre 0 et 100.");
+                        throw new NumberFormatException("Le pourcentage doit être entre 1 et 99.");
                     }
-                    labyrinthe = new Labyrinthe(largeur, hauteur, pourcentMur / 100.0);
+                    if (pourcentMur > 1) pourcentMur = pourcentMur / 100.0;
+                    
+                    labyrinthe = new Labyrinthe(largeur, hauteur, pourcentMur);
                 
                 } else if (perfectRadio.isSelected()) {
-                    // Création du Labyrinthe PARFAIT (Wall-based)
-                    int minDistance = Integer.parseInt(minDistanceField.getText());
-                    
-                    if (minDistance < 1 || minDistance > (largeur * hauteur)) {
-                         throw new NumberFormatException("La distance doit être entre 1 et la taille maximale du labyrinthe.");
-                    }
+                    String textDist = minDistanceField.getText().trim();
+                    int minDistance = textDist.isEmpty() ? 1 : Integer.parseInt(textDist);
                     labyrinthe = new PerfectLabyrinthe(largeur, hauteur, minDistance);
                 }
                 
-                // Si la création réussit
                 GameController controller = new GameController(labyrinthe, 0);
                 controller.demarerPartie();
 
                 primaryStage.setScene(NiveauLibre.getScene(primaryStage, menuScene, labyrinthe, controller, vueLimitee[0]));
 
             } catch (NumberFormatException ex) {
-                Label erreurLabel = new Label("Erreur de saisie : Veuillez entrer des nombres valides et respecter les limites.");
-                erreurLabel.setTextFill(Color.RED);
+                Label erreurLabel = new Label("Erreur : Verifiez que les champs contiennent des nombres valides.");
                 errorContainer.getChildren().add(erreurLabel);
             } catch (Exception ex) {
-                Label erreurLabel = new Label("Erreur lors de la création du labyrinthe : " + ex.getMessage());
-                erreurLabel.setTextFill(Color.RED);
+                Label erreurLabel = new Label("Impossible de creer le labyrinthe avec ces parametres.");
                 errorContainer.getChildren().add(erreurLabel);
                 ex.printStackTrace();
             }
         });
 
-        retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));
-
-        // --- 8. Assemblage Final ---
-        VBox vBoxPrincipal = new VBox(20, typeLabel, radioButtons, optionsContainer, checkboxVue, validerButton, retourBtn, errorContainer);
+        retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));        
+        VBox vBoxPrincipal = new VBox(25, 
+            typeLabel, 
+            radioButtons, 
+            optionsContainer, 
+            checkboxVue, 
+            validerButton, 
+            retourBtn, 
+            errorContainer
+        );
         vBoxPrincipal.setAlignment(Pos.CENTER);
+        
+        vBoxPrincipal.setPadding(new Insets(40, 50, 40, 50));
+        vBoxPrincipal.setMaxWidth(900);
+        vBoxPrincipal.setMaxHeight(800);
+        vBoxPrincipal.getStyleClass().add("menu-vbox");
 
-        return new Scene(vBoxPrincipal, 1920, 1000);
+        StackPane root = new StackPane(vBoxPrincipal);
+        root.setAlignment(Pos.CENTER);
+
+        Scene scene = new Scene(root, 1920, 1000);
+        scene.getStylesheets().add(ModeLibre.class.getResource("/ressources/starwars.css").toExternalForm());
+
+        return scene;
     }
 }
