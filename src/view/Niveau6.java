@@ -13,6 +13,7 @@ import javafx.scene.image.ImageView;
 import model.Cells;
 import model.labyrinthe.CellType;
 import model.labyrinthe.Labyrinthe;
+import javafx.scene.shape.Rectangle;
 
 public class Niveau6 implements LabyrintheObservateur {
 
@@ -119,42 +120,35 @@ public class Niveau6 implements LabyrintheObservateur {
         visionGrid.getChildren().clear();
         int h = lab.getHauteur();
         int w = lab.getLargeur();
-        int px = -1, py = -1;
+
+        int hauteur = lab.getHauteur();
+        int largeur = lab.getLargeur();
+        double margin = 40;
+        double availableWidth = SCREEN_WIDTH - margin;
+        double availableHeight = SCREEN_HEIGHT - margin - 250; 
+        double cellWidth = availableWidth / largeur;
+        double cellHeight = availableHeight / hauteur;
+        double cellSize = Math.min(cellWidth, cellHeight);
 
         for (int i = 0; i < h; i++) {
             for (int j = 0; j < w; j++) {
-                if (lab.getCell(i, j).getType() == CellType.JOUEUR) {
-                    px = i;
-                    py = j;
-                }
-            }
-        }
-
-        double cellSize = 120;
-        
-        for (int dy = -2; dy <= 2; dy++) {
-            for (int dx = -2; dx <= 2; dx++) {
-                int cx = px + dy;
-                int cy = py + dx;
+                Cells c = lab.getCell(i, j);
                 ImageView img;
 
-                if (cx < 0 || cy < 0 || cx >= h || cy >= w) {
-                    img = new ImageView(murImg);
-                } else {
-                    Cells c = lab.getCell(cx, cy);
-                    switch (c.getType()) {
-                        case JOUEUR -> img = new ImageView(joueurImg);
-                        case SORTIE -> img = new ImageView(sortieImg);
-                        case MUR -> img = new ImageView(murImg);
-                        case VIDE, CHEMIN -> img = new ImageView(videImg);
-                        default -> img = new ImageView(videImg);
-                    }
+                switch (c.getType()) {
+                    case JOUEUR -> img = new ImageView(joueurImg);
+                    case SORTIE -> img = new ImageView(sortieImg);
+                    case MUR -> img = new ImageView(murImg);
+                    case VIDE, CHEMIN -> img = new ImageView(videImg);
+                    default -> img = new ImageView(videImg);
                 }
+
                 img.setFitWidth(cellSize);
                 img.setFitHeight(cellSize);
-                visionGrid.add(img, dx + 2, dy + 2);
+                visionGrid.add(img, j, i);
             }
         }
+
         afficheMurMiniMap(lab);
     }
 }
