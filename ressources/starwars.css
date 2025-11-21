@@ -1,14 +1,17 @@
 
 @font-face {
     font-family: 'StarJedi';
-    src: url('fonts/StarJedi.ttf'); 
+    src: url('/ressources/fonts/StarJedi.ttf'); /*probleme de font qui charge pas */
 }
 .root {
-    -fx-background-image: url('/ressources/fondMenu.jpg'); 
+    -fx-background-image: url('/ressources/tenor.gif'); 
     -fx-background-size: cover; 
     -fx-background-position: center center;
     -fx-background-repeat: no-repeat; 
 }
+
+
+/*VOir pourquoi sa lag entre chauqe interation et pourquoi ca nique tout avec l'ancien style de bouton alors que fluide avec nouveau truc*/
 
 .menu-vbox {  
     -fx-background-image: none; 

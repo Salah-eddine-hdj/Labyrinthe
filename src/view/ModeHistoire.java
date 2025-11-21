@@ -100,9 +100,11 @@ public class ModeHistoire {
         vbox.getChildren().add(retourBtn);
         vbox.setAlignment(Pos.CENTER);
 
+
         // jouerBtn.setOnAction(e -> lancerNiveau(primaryStage, menuScene));
 
         retourBtn.setOnAction(e -> primaryStage.setScene(menuScene));
+        
 
         return new Scene(vbox, 1920, 1000);
     }
