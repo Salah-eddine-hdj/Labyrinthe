@@ -34,10 +34,12 @@ Alban Sonneville : Stylisation du labyrinthe (Ajout d'images adaptées au labyri
                    Et ajout du mode à vision limitée.
 
 Houaidj Salah-eddine : Scene pour création/chargement de profil mis en place mais non visible pour le momment.
+Abdelali Isshak :Implémentation du Labyrinthe Parfait (PerfectLab).
 
 ## Semaine 6 :
 
 Alban Sonneville : Ajout de la minimap dans le mode Libre.
+Abdelali Isshak :   Gestion de l'affichage du labyrinthe parfait. Calcul et intégration de la distance minimale (entre le joueur et la sortie) .
 
 
 Houaidj Salah-eddine : 
