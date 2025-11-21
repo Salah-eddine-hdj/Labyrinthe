@@ -4,7 +4,7 @@
     src: url('/ressources/fonts/StarJedi.ttf'); /*probleme de font qui charge pas */
 }
 .root {
-    -fx-background-image: url('/ressources/tenor.gif'); 
+    -fx-background-image: url('/ressources/fondMenu.gif'); 
     -fx-background-size: cover; 
     -fx-background-position: center center;
     -fx-background-repeat: no-repeat; 
