@@ -1,36 +1,30 @@
 package model.labyrinthe;
 
 import java.util.*;
+import model.Cells;
 
 public class PerfectLabyrinthe extends Labyrinthe {
 
-    // Tableau de vérité pour les murs verticaux (entre col et col+1)
     private final boolean[][] murVerticaux; 
-    // Tableau de vérité pour les murs horizontaux (entre ligne et ligne+1)
     private final boolean[][] murHorizontaux; 
-    
     private final Random rand = new Random();
-    private final int distanceMin; // La distance minimale souhaitée
+    private final int distanceMin;
 
-    // --- Constructeur 1 (Avec distance min) ---
     public PerfectLabyrinthe(int largeur, int hauteur, int distanceMin) {
         super(largeur, hauteur);
         this.distanceMin = distanceMin;
         
-        // Initialisation des tableaux de murs (entre les cellules)
         murVerticaux = new boolean[hauteur][largeur - 1];
         murHorizontaux = new boolean[hauteur - 1][largeur];
 
-        // Règle de génération : régénérer tant que la distance n'est pas atteinte.
-        // NOTE : checkMinDistance() retourne toujours true, car le calcul du chemin le plus court
-        // sur un labyrinthe généré est complexe et n'est pas implémenté ici (nécessite BFS).
         do {
             initialiserMurs();
-            this.generate();
+            this.genererLabyrinthe();
         } while (false); 
+        
+        placerJoueurEtSortie();
     }
 
-    // --- Constructeur 2 (Standard) ---
     public PerfectLabyrinthe(int largeur, int hauteur) {
         super(largeur, hauteur);
         this.distanceMin = 0; 
@@ -39,10 +33,17 @@ public class PerfectLabyrinthe extends Labyrinthe {
         murHorizontaux = new boolean[hauteur - 1][largeur];
 
         initialiserMurs();
-        this.generate();
+        this.genererLabyrinthe();
+        
+        placerJoueurEtSortie();
+    }
+    
+    private void placerJoueurEtSortie() {
+        this.setJoueurPosition(0, 0);
+        this.getCell(hauteur - 1, largeur - 1).setExit(true);
+        System.out.println("Joueur placé en (0, 0) et Sortie placée en (" + (hauteur-1) + ", " + (largeur-1) + ")");
     }
        
-    // Tous les murs sont initialement présents
     private void initialiserMurs() {
         for (int i = 0; i < hauteur; i++){
             Arrays.fill(murVerticaux[i], true);
@@ -52,13 +53,6 @@ public class PerfectLabyrinthe extends Labyrinthe {
         }
     }
 
-    // Vérification de la distance minimale
-    // Laisse à l'utilisateur la liberté d'implémenter l'algorithme BFS pour la distance
-    private boolean checkMinDistance() {
-        return true; 
-    }
-
-    // Recherche des voisins non visités (pour l'algorithme DFS)
     private List<int[]> voisinsNonVisites(int ligne, int colonne, boolean[][] visite) {
         List<int[]> v = new ArrayList<>();
 
@@ -74,30 +68,25 @@ public class PerfectLabyrinthe extends Labyrinthe {
         return v;
     }
 
-    // Retrait du mur entre deux cellules adjacentes
     private void enleverMur(int l1, int c1, int l2, int c2) {
-        if (l1 == l2) { // Mouvement horizontal
+        if (l1 == l2) {
             int murColIndex = Math.min(c1, c2);
-            // Vérification des limites
             if (l1 >= 0 && l1 < hauteur && murColIndex >= 0 && murColIndex < largeur - 1) {
                 murVerticaux[l1][murColIndex] = false;
             }
         }
-        else if (c1 == c2) { // Mouvement vertical
+        else if (c1 == c2) {
             int murLigneIndex = Math.min(l1, l2);
-             // Vérification des limites
             if (murLigneIndex >= 0 && murLigneIndex < hauteur - 1 && c1 >= 0 && c1 < largeur) {
                 murHorizontaux[murLigneIndex][c1] = false;
             }
         }
     }
 
-    // Algorithme de génération du labyrinthe (DFS)
-    public void generate() {
+    private void genererLabyrinthe() {
         boolean[][] visite = new boolean[hauteur][largeur];
         Stack<int[]> pile = new Stack<>();
 
-        // Départ en (0, 0)
         int ligne = 0;
         int colonne = 0;
 
@@ -123,7 +112,50 @@ public class PerfectLabyrinthe extends Labyrinthe {
         }
     }
 
-    // --- Getters nécessaires pour l'affichage dans NiveauLibre ---
+    public boolean deplacerJoueur(int deltaX, int deltaY) {
+        int joueurX = this.getJoueurX();
+        int joueurY = this.getJoueurY();
+        
+        int nouveauX = joueurX + deltaX;
+        int nouveauY = joueurY + deltaY;
+        
+        if (nouveauX < 0 || nouveauX >= hauteur || nouveauY < 0 || nouveauY >= largeur) {
+            System.out.println("Déplacement hors limites");
+            return false;
+        }
+        
+        boolean murBloque = false;
+        
+        if (deltaX == 1 && deltaY == 0) { 
+            murBloque = murHorizontaux[joueurX][joueurY];
+        } 
+        else if (deltaX == -1 && deltaY == 0) { 
+            murBloque = (nouveauX >= 0) && murHorizontaux[nouveauX][nouveauY];
+        } 
+        else if (deltaX == 0 && deltaY == 1) { 
+            murBloque = murVerticaux[joueurX][joueurY];
+        } 
+        else if (deltaX == 0 && deltaY == -1) { 
+            murBloque = (nouveauY >= 0) && murVerticaux[nouveauX][nouveauY];
+        }
+        
+        if (murBloque) {
+            System.out.println("Mur bloquant le passage !");
+            return false;
+        }
+        
+        if (getCell(nouveauX, nouveauY).isExit()) {
+            System.out.println("🎉 VICTOIRE ! Vous avez atteint Yoda !");
+        }
+        
+        getCell(joueurX, joueurY).setJoueur(false);
+        this.setJoueurPosition(nouveauX, nouveauY);
+        
+        notifierObservateurs();
+        
+        return true;
+    }
+
     public boolean[][] getMurHorizontaux(){
         return murHorizontaux;
     }
@@ -132,11 +164,9 @@ public class PerfectLabyrinthe extends Labyrinthe {
         return murVerticaux;
     }
 
-    // Méthode de test d'affichage console
     public void testConsole() {
         System.out.println("=== LABYRINTHE PARFAIT " + largeur + "x" + hauteur + " ===");
 
-        // Dessin de la bordure supérieure
         for (int col = 0; col < largeur; col++) {
             System.out.print("+---");
         }
@@ -144,14 +174,22 @@ public class PerfectLabyrinthe extends Labyrinthe {
 
         for (int row = 0; row < hauteur; row++) {
 
-            // Dessin de la bordure gauche et des murs verticaux
             System.out.print("|"); 
             for (int col = 0; col < largeur; col++) {
-                System.out.print("   "); // Chemin
+                Cells cell = getCell(row, col);
+                String contenu;
+                if (cell.isJoueur()) {
+                    contenu = " J ";
+                } else if (cell.isExit()) {
+                    contenu = " S ";
+                } else {
+                    contenu = "   ";
+                }
+                System.out.print(contenu);
 
                 boolean murDroit;
                 if (col == largeur - 1) {
-                    murDroit = true; // Mur à l'extrême droite
+                    murDroit = true;
                 } else {
                     murDroit = murVerticaux[row][col];
                 }
@@ -160,7 +198,6 @@ public class PerfectLabyrinthe extends Labyrinthe {
             }
             System.out.println();
 
-            // Dessin des murs horizontaux
             if (row < hauteur - 1) {
                 for (int col = 0; col < largeur; col++) {
                     boolean murBas = murHorizontaux[row][col];
@@ -172,7 +209,6 @@ public class PerfectLabyrinthe extends Labyrinthe {
             }
         }
 
-        // Dessin de la bordure inférieure
         for (int col = 0; col < largeur; col++) {
             System.out.print("+---");
         }
@@ -180,7 +216,7 @@ public class PerfectLabyrinthe extends Labyrinthe {
     }
 
     public static void main(String[] args) {
-        PerfectLabyrinthe lab = new PerfectLabyrinthe(10, 10);
+        PerfectLabyrinthe lab = new PerfectLabyrinthe(20, 20);
         lab.testConsole();
     }
 }
