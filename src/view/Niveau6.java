@@ -105,9 +105,7 @@ public class Niveau6 implements LabyrintheObservateur {
             for (int j = 0; j < w; j++) {
                 CellType t = lab.getCell(i, j).getType();
                 switch (t) {
-                    case MUR -> gc.setFill(Color.BLACK);
-                    case VIDE, CHEMIN -> gc.setFill(Color.WHITE);
-                    case SORTIE -> gc.setFill(Color.GREEN);
+                    case JOUEUR -> gc.setFill(Color.BLUE);
                     default -> gc.setFill(Color.WHITE);
                 }
                 gc.fillRect(j * cellW, i * cellH, cellW, cellH);

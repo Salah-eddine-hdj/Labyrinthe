@@ -21,16 +21,13 @@ public class Niveau5 implements LabyrintheObservateur {
     private final Labyrinthe labyrinthe;
     private final GameController controller;
 
-    private GridPane visionGrid;    // Vision limitée 3x3
-    private Canvas minimap;         // Mini-map
-    private Pane minimapPane;       // Conteneur mini-map
+    private GridPane visionGrid;// Vision limitée 3x3
 
     private Stage stage;
     private Scene menuScene;
 
     private final static int SCREEN_WIDTH = 1920;
     private final static int SCREEN_HEIGHT = 1080;
-    private final int MINIMAP_SIZE = 200;
 
     Image joueurImg = new Image(getClass().getResourceAsStream("/ressources/R2D2.png"));
     Image sortieImg = new Image(getClass().getResourceAsStream("/ressources/yoda.png"));
@@ -49,10 +46,6 @@ public class Niveau5 implements LabyrintheObservateur {
         this.controller = ctrl;
 
         this.labyrinthe.ajouterObservateur(this);
-
-        minimap = new Canvas(MINIMAP_SIZE, MINIMAP_SIZE);
-        minimapPane = new StackPane(minimap);
-        minimapPane.setStyle("-fx-background-color: rgba(0,0,0,0.6); -fx-padding: 5;");
     }
 
     public Scene createScene() {
@@ -75,13 +68,8 @@ public class Niveau5 implements LabyrintheObservateur {
     bottomBox.setSpacing(20);
     bottomBox.setStyle("-fx-padding: 10;");
 
-    VBox rightBox = new VBox(minimapPane);
-    rightBox.setStyle("-fx-padding: 20;");
-    rightBox.setAlignment(javafx.geometry.Pos.BOTTOM_RIGHT);
-
     root.setCenter(visionBox);
     root.setBottom(bottomBox);
-    root.setRight(rightBox);
 
     Scene scene = new Scene(root, SCREEN_WIDTH, SCREEN_HEIGHT);
     scene.setOnKeyPressed(controller::handleKeyPress);

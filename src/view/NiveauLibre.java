@@ -33,7 +33,7 @@ public class NiveauLibre implements LabyrintheObservateur {
     private boolean vueLimitee;
     private Canvas minimap;
     private Pane minimapPane;
-    private final int MINIMAP_SIZE = 200; // largeur et hauteur de la mini map
+    private final int MINIMAP_SIZE = 200; 
 
     private boolean fondFonceActive = false;
     
@@ -45,13 +45,11 @@ public class NiveauLibre implements LabyrintheObservateur {
     Image murImg2 = new Image(getClass().getResourceAsStream("/ressources/etoile_noire.png"));
     Image murImg3 = new Image(getClass().getResourceAsStream("/ressources/faucon_millenium.png"));
 
-    // Méthode Statique de Factory
     public static Scene getScene(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl, boolean vueLimitee) {
         NiveauLibre niveauLibre = new NiveauLibre(primaryStage, previousScene, lab, ctrl, vueLimitee);
         return niveauLibre.createScene();
     }
 
-    // Constructeur
     public NiveauLibre(Stage primaryStage, Scene previousScene, Labyrinthe lab, GameController ctrl, boolean vueLimitee) {
         this.stage = primaryStage;
         this.menuScene = previousScene;
@@ -61,57 +59,44 @@ public class NiveauLibre implements LabyrintheObservateur {
         this.labyrinthe.ajouterObservateur(this);
         this.minimap = new Canvas(MINIMAP_SIZE, MINIMAP_SIZE);
         this.minimapPane = new StackPane(minimap);
-        // Style de la minimap pour qu'elle ressorte bien
         minimapPane.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7); -fx-border-color: #00eaff; -fx-border-width: 1px;");
         if (this.controller != null) {
             this.controller.setView(this);
         }
     }
 
-    // --- MODIFICATIONS PRINCIPALES ICI ---
     public Scene createScene() {
-        // 1. Création des conteneurs
-        VBox vBoxInfomationsJeux = new VBox(15); // Espacement vertical dans la boite d'info
+        VBox vBoxInfomationsJeux = new VBox(15);
         VBox vBoxGlobale = new VBox(10);
-        HBox hBoxControles = new HBox(30); // Espacement entre Checkbox et Bouton
-        HBox hBoxEnBas = new HBox(20); // Espacement entre Info et Minimap
+        HBox hBoxControles = new HBox(30);
+        HBox hBoxEnBas = new HBox(20);
 
-        // 2. Configuration de la grille
         this.grid = new GridPane();
         grid.setAlignment(javafx.geometry.Pos.CENTER);
-        // IMPORTANT : Transparent par défaut pour voir le GIF
         grid.setStyle("-fx-background-color: transparent;"); 
 
-        // 3. Configuration du Label (Description)
         Label description = new Label("Utilisez les touches fléchées pour déplacer R2D2 jusqu'à Yoda !");
         description.setAlignment(javafx.geometry.Pos.CENTER);
-        // Style Star Wars : Police, couleur jaune, taille
         description.setStyle("-fx-font-family: 'StarJedi'; -fx-font-size: 20px; -fx-text-fill: #f5d86f; -fx-effect: dropshadow(gaussian, black, 2, 1, 0, 0);");
         description.setMaxWidth(Double.MAX_VALUE);
 
         update(labyrinthe);
 
-        // 4. CheckBox Mode Daltonien
         CheckBox checkboxFond = new CheckBox("Mode daltonien");
-        // Style du texte de la checkbox pour être lisible
         checkboxFond.setStyle("-fx-font-family: 'StarJedi'; -fx-font-size: 16px; -fx-text-fill: white;");
         
         checkboxFond.selectedProperty().addListener((obs, oldValue, newValue) -> {
             fondFonceActive = newValue;
             if (newValue) {
-                // Mode daltonien : Fond uni foncé
                 grid.setStyle("-fx-background-color: #1a1a1a;");
             } else {
-                // Mode normal : Fond transparent pour voir le GIF
                 grid.setStyle("-fx-background-color: transparent;");
             }
         });
 
-        // 5. Bouton Retour stylisé
         Button retourBtn = new Button("Retour");
-        retourBtn.getStyleClass().add("quitter-button"); // Utilise ton style CSS rouge
+        retourBtn.getStyleClass().add("quitter-button"); 
         
-        // Dimensions adaptées (similaires au menu mais peut-être un peu plus petit si besoin)
         retourBtn.setPrefWidth(250);
         retourBtn.setPrefHeight(60);
         
@@ -120,16 +105,13 @@ public class NiveauLibre implements LabyrintheObservateur {
             stage.setScene(menuScene);
         });
         
-        // 6. Assemblage des éléments du bas
         hBoxControles.setAlignment(javafx.geometry.Pos.CENTER);
         hBoxControles.getChildren().addAll(checkboxFond, retourBtn);
 
         vBoxInfomationsJeux.setAlignment(javafx.geometry.Pos.CENTER);
         vBoxInfomationsJeux.getChildren().addAll(description, hBoxControles);
         
-        // Application du style "menu-vbox" au conteneur d'info pour le cadre bleu/transparent
         vBoxInfomationsJeux.getStyleClass().add("menu-vbox");
-        // On écrase un peu le padding du CSS original pour gagner de la place si nécessaire
         vBoxInfomationsJeux.setStyle("-fx-padding: 15px 50px;"); 
 
         hBoxEnBas.setAlignment(javafx.geometry.Pos.CENTER);
@@ -140,8 +122,6 @@ public class NiveauLibre implements LabyrintheObservateur {
 
         Scene scene = new Scene(vBoxGlobale, SCREEN_WIDTH, SCREEN_HEIGHT);
 
-        // 7. Chargement du CSS
-        // Cela appliquera automatiquement le GIF sur le background via la classe .root
         scene.getStylesheets().add(getClass().getResource("/ressources/starwars.css").toExternalForm());
         
         scene.setOnKeyPressed(controller::handleKeyPress);
@@ -182,7 +162,6 @@ public class NiveauLibre implements LabyrintheObservateur {
         int largeur = lab.getLargeur();
 
         double margin = 40;
-        // Ajustement de l'espace disponible pour laisser la place au panneau du bas stylisé
         double availableWidth = SCREEN_WIDTH - margin;
         double availableHeight = SCREEN_HEIGHT - margin - 250; 
         

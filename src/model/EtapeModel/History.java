@@ -11,7 +11,7 @@ public class History {
         Etape e1 = EtapeInit.createEtapeOne();
         Etape e2 = EtapeInit.createEtapeTwo();
         Etape e3 = EtapeInit.createEtapeThree();
-        Etape e4 = EtapeInit.createPerfectEtape();
+        Etape e4 = EtapeInit.createEtapeFour();
         Etape e5 = EtapeInit.createEtapeFive();
         Etape e6 = EtapeInit.createEtapeSix();
 

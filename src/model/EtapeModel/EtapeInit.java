@@ -27,11 +27,13 @@ public class EtapeInit {
         configurations.add(new NiveauConfiguration("DIFFICILE", 20, 20, 0.60));
         return new Etape(configurations);
     }
-    // create an Etape with perfect labyrinth with a list of configurations
-    public static Etape createPerfectLabyrinth(List<NiveauConfiguration> config) {
+
+    public static Etape createEtapeFour() {
         ArrayList<NiveauConfiguration> configurations = new ArrayList<>();
-        configurations.addAll(config);
-        return new Etape(configurations, true);
+        configurations.add(new NiveauConfiguration("FACILE", 7, 10, 0.30));
+        configurations.add(new NiveauConfiguration("MOYEN", 10, 20, 0.40));
+        configurations.add(new NiveauConfiguration("DIFFICILE", 10, 20, 0.60));
+        return new Etape(configurations);
     }
     
     public static Etape createEtapeFive() {
